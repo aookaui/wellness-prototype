@@ -291,6 +291,7 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px;
   height: 460px; border-radius: var(--radius-lg); overflow: hidden;
   margin: 24px 0;
+  position: relative;
 }
 .partner-hero-main { grid-row: 1 / span 2; position: relative; }
 .partner-hero-thumb { position: relative; }
@@ -305,6 +306,20 @@ a { color: inherit; text-decoration: none; }
   content: '▶'; position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   background: rgba(14, 124, 94, 0.7); color: white; font-size: 32px;
+}
+.partner-hero-thumb.wide { grid-column: span 2; }
+.partner-hero-album-badge {
+  position: absolute;
+  bottom: 14px; right: 14px;
+  padding: 6px 12px;
+  background: white;
+  color: var(--primary);
+  border-radius: 6px;
+  font-weight: 700; font-size: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  z-index: 10;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .partner-layout {
@@ -415,29 +430,6 @@ a { color: inherit; text-decoration: none; }
 }
 .bp-field:focus { outline: none; border-color: var(--primary); }
 
-/* ========= PRICING TIERS ========= */
-.tier-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-.tier-option {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius);
-  cursor: pointer; transition: all 0.15s;
-}
-.tier-option:hover { border-color: var(--primary); }
-.tier-option.selected {
-  border-color: var(--primary); background: var(--primary-light);
-}
-.tier-info .name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-.tier-info .policy { font-size: 12px; color: var(--muted); }
-.tier-price { text-align: right; }
-.tier-price .amount { font-weight: 800; font-size: 16px; }
-.tier-price .delta { font-size: 11px; color: var(--muted); }
-.tier-badge {
-  font-size: 10px; font-weight: 700; padding: 2px 6px;
-  border-radius: 4px; margin-left: 6px;
-}
-.tier-badge.cheapest { background: #fff6d8; color: #8a6d1e; }
-.tier-badge.popular { background: var(--coral); color: white; }
-
 /* ========= CALENDAR ========= */
 .calendar-strip {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 18px;
@@ -509,6 +501,74 @@ a { color: inherit; text-decoration: none; }
   width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
   border-radius: var(--radius); background: white;
 }
+
+/* ========= BOOKING SUMMARY CARD (Agoda-style info) ========= */
+.bsc-card {
+  background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.bsc-title {
+  font-size: 16px; font-weight: 700; color: var(--text);
+  margin: 0 0 14px;
+}
+.bsc-section-label {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 4px;
+}
+.bsc-section-loc { color: var(--muted); font-weight: 500; }
+.bsc-place {
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.bsc-place img {
+  width: 56px; height: 56px; border-radius: 8px; object-fit: cover;
+  flex-shrink: 0;
+}
+.bsc-place-meta { flex: 1; min-width: 0; }
+.bsc-place-name {
+  font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.4;
+  margin-bottom: 4px;
+}
+.bsc-place-rating {
+  font-size: 12px; color: var(--text-soft);
+}
+.bsc-place-rating strong { color: var(--text); }
+.bsc-divider {
+  height: 1px; background: var(--border);
+  margin: 14px 0;
+}
+.bsc-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text);
+}
+.bsc-row-ico { font-size: 14px; }
+.bsc-program-block { font-size: 13px; line-height: 1.5; }
+.bsc-program-name {
+  color: var(--text); font-weight: 600;
+  margin-bottom: 8px;
+}
+.bsc-travelers {
+  font-size: 12px; color: var(--text-soft);
+  margin-bottom: 10px;
+}
+.bsc-included {
+  list-style: none; padding: 0; margin: 0;
+}
+.bsc-included li {
+  padding: 4px 0 4px 22px; position: relative;
+  font-size: 12px; color: var(--text-soft); line-height: 1.5;
+}
+.bsc-included li::before {
+  content: "✓"; color: var(--primary); font-weight: 800;
+  position: absolute; left: 4px; top: 4px;
+}
+.bsc-readmore {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px; font-weight: 700;
+  color: var(--primary); cursor: pointer;
+}
+.bsc-readmore:hover { text-decoration: underline; }
 
 .summary-card {
   background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
@@ -2920,78 +2980,111 @@ a { color: inherit; text-decoration: none; }
   backdrop-filter: blur(2px);
 }
 
-/* ========= PHOTO LIGHTBOX ========= */
+/* ========= PHOTO LIGHTBOX (Agoda-style dark modal) ========= */
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
-  background: rgba(8, 18, 16, 0.94);
-  display: none; flex-direction: column;
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  backdrop-filter: blur(2px);
 }
-.lightbox.open { display: flex; }
+.lightbox.open { display: block; }
+.lightbox-panel {
+  position: absolute;
+  inset: 24px 32px;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  gap: 8px;
+  min-height: 0;
+}
 .lightbox-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 24px; color: rgba(255,255,255,0.92);
+  padding: 4px 4px;
+  color: rgba(255,255,255,0.95);
   font-size: 14px; font-weight: 600;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-.lightbox-counter { letter-spacing: 0.02em; }
+.lightbox-counter { letter-spacing: 0.01em; color: rgba(255,255,255,0.85); }
 .lightbox-close {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(255,255,255,0.08); color: white;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); color: white;
+  border: none;
   display: flex; align-items: center; justify-content: center;
-  font-size: 22px; line-height: 1; transition: background 0.15s;
+  font-size: 16px; line-height: 1;
+  cursor: pointer; transition: background 0.15s;
 }
-.lightbox-close:hover { background: rgba(255,255,255,0.18); }
+.lightbox-close:hover { background: rgba(255,255,255,0.22); }
 .lightbox-stage {
-  flex: 1; position: relative;
+  position: relative;
+  min-height: 0; min-width: 0;
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center;
-  padding: 16px 72px; min-height: 0;
+  padding: 0 64px;
 }
 .lightbox-image-wrap {
-  max-width: 100%; max-height: 100%;
+  width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
+  min-height: 0; min-width: 0;
 }
 .lightbox-image {
   max-width: 100%; max-height: 100%;
   width: auto; height: auto;
-  border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  border-radius: 8px;
   object-fit: contain;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  display: block;
 }
 .lightbox-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 48px; height: 48px; border-radius: 50%;
-  background: rgba(255,255,255,0.12); color: white;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); color: white;
+  border: none;
   display: flex; align-items: center; justify-content: center;
-  font-size: 24px; transition: background 0.15s, transform 0.15s;
+  font-size: 22px; cursor: pointer;
+  transition: background 0.15s;
 }
-.lightbox-nav:hover { background: rgba(255,255,255,0.24); }
-.lightbox-nav.prev { left: 18px; }
-.lightbox-nav.next { right: 18px; }
+.lightbox-nav:hover { background: rgba(255,255,255,0.28); }
+.lightbox-nav.prev { left: 8px; }
+.lightbox-nav.next { right: 8px; }
 .lightbox-caption {
-  text-align: center; color: rgba(255,255,255,0.85);
-  font-size: 13px; padding: 8px 24px 4px; min-height: 28px;
+  text-align: center; color: rgba(255,255,255,0.7);
+  font-size: 12px; padding: 2px 24px; min-height: 16px;
 }
 .lightbox-thumbs {
-  display: flex; gap: 6px; padding: 12px 24px 20px;
-  overflow-x: auto; justify-content: flex-start;
-  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
+  display: flex; gap: 6px; padding: 4px 4px;
+  overflow-x: auto; justify-content: center;
+  scrollbar-width: thin;
 }
 .lightbox-thumbs::-webkit-scrollbar { height: 6px; }
 .lightbox-thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
 .lightbox-thumb {
-  flex: 0 0 64px; height: 64px; border-radius: 6px; overflow: hidden;
-  cursor: pointer; opacity: 0.5; transition: opacity 0.15s, transform 0.15s;
+  flex: 0 0 64px; height: 48px; border-radius: 6px; overflow: hidden;
+  cursor: pointer; opacity: 0.55; transition: opacity 0.15s, transform 0.15s;
   border: 2px solid transparent;
 }
 .lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .lightbox-thumb:hover { opacity: 0.85; }
-.lightbox-thumb.active { opacity: 1; border-color: var(--primary); }
+.lightbox-thumb.active { opacity: 1; border-color: white; }
+.lightbox-footer {
+  display: flex; justify-content: flex-end; align-items: center;
+  padding: 4px 4px;
+}
+.lightbox-cta {
+  padding: 11px 22px;
+  background: var(--primary); color: white;
+  border: none; border-radius: 8px;
+  font-weight: 700; font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: 0 4px 12px rgba(14,124,94,0.4);
+}
+.lightbox-cta:hover { background: var(--primary-dark); }
+
 @media (max-width: 720px) {
-  .lightbox-stage { padding: 12px 12px; }
-  .lightbox-nav { width: 40px; height: 40px; font-size: 20px; }
-  .lightbox-nav.prev { left: 8px; }
-  .lightbox-nav.next { right: 8px; }
-  .lightbox-thumb { flex-basis: 52px; height: 52px; }
+  .lightbox-panel { inset: 16px 12px; }
+  .lightbox-stage { padding: 0 48px; }
+  .lightbox-nav { width: 38px; height: 38px; font-size: 20px; }
+  .lightbox-nav.prev { left: 4px; }
+  .lightbox-nav.next { right: 4px; }
+  .lightbox-thumb { flex-basis: 52px; height: 40px; }
 }
 
 /* ========= CERTIFICATIONS DETAIL ========= */
@@ -3111,22 +3204,6 @@ a { color: inherit; text-decoration: none; }
 }
 .review-translate:hover { text-decoration: underline; }
 
-/* ========= BOOKING — WINDOW INFO ========= */
-.booking-window-info {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-  margin-bottom: 18px; padding: 14px;
-  background: linear-gradient(135deg, #fff8f3, #ffeee5);
-  border: 1px solid #ffd9c5; border-radius: var(--radius);
-}
-.bwi-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-.bwi-icon {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: white; display: flex; align-items: center; justify-content: center;
-  font-size: 17px; flex-shrink: 0;
-}
-.bwi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-.bwi-value { font-weight: 700; font-size: 14px; }
-
 /* ========= MONTH CALENDAR ========= */
 .month-cal-wrap { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: white; }
 .month-cal-head {
@@ -3171,54 +3248,6 @@ a { color: inherit; text-decoration: none; }
 .avail-dot.low { background: var(--coral-dark); }
 .avail-dot.none { background: var(--border-strong); }
 .month-cal-cell.selected .avail-dot { background: white !important; }
-
-.cal-legend {
-  display: flex; gap: 14px; margin-top: 14px; padding-top: 12px;
-  border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
-  flex-wrap: wrap;
-}
-.cal-legend-item { display: flex; align-items: center; gap: 5px; }
-.cal-legend-dot { width: 6px; height: 6px; border-radius: 50%; }
-
-/* ========= TIME SLOT ENHANCEMENT ========= */
-.time-slot-card {
-  padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius);
-  cursor: pointer; transition: all 0.12s; text-align: center; position: relative;
-}
-.time-slot-card:hover:not(.disabled) { border-color: var(--primary); }
-.time-slot-card.selected { background: var(--primary); color: white; border-color: var(--primary); }
-.time-slot-card.disabled { opacity: 0.4; cursor: not-allowed; }
-.time-slot-card .ts-time { font-weight: 700; font-size: 15px; }
-.time-slot-card .ts-spots { font-size: 11px; margin-top: 2px; }
-.time-slot-card .ts-spots.few { color: var(--coral-dark); font-weight: 600; }
-.time-slot-card .ts-spots.full { color: var(--muted); }
-.time-slot-card.selected .ts-spots { color: rgba(255,255,255,0.85); }
-.time-slot-card .ts-spots.few::before { content: '🔥 '; }
-.time-grid-enhanced { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
-
-/* ========= TIER ENHANCEMENTS ========= */
-.partner-tier-note {
-  background: var(--primary-light); border-left: 3px solid var(--primary);
-  padding: 10px 14px; border-radius: 8px; font-size: 13px;
-  color: var(--primary-dark); margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
-.tier-policy-callout {
-  background: white; border: 1.5px solid var(--primary);
-  border-radius: var(--radius); padding: 14px 18px; margin-top: 14px;
-  display: flex; gap: 14px; align-items: flex-start;
-}
-.tier-policy-icon {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--primary-light); display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.tier-policy-text { flex: 1; font-size: 13px; }
-.tier-policy-text strong { color: var(--primary-dark); display: block; margin-bottom: 4px; font-size: 14px; }
-.tier-policy-deadline {
-  display: inline-block; padding: 3px 8px; background: #fff6d8; color: #8a6d1e;
-  border-radius: 6px; font-weight: 600; font-size: 12px; margin-top: 4px;
-}
 
 /* ========= ACCOMMODATION INPUT ========= */
 .accommodation-block {
@@ -3358,24 +3387,6 @@ a { color: inherit; text-decoration: none; }
   text-align: center; display: flex; align-items: center; justify-content: center; gap: 4px;
   background: var(--bg); border-radius: 6px; margin: 4px;
 }
-
-/* ========= LANGUAGE COVERAGE BANNER ========= */
-.lang-coverage-banner {
-  position: fixed; top: 80px; right: 24px;
-  background: white; border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px 18px 14px 16px;
-  box-shadow: var(--shadow-lg); z-index: 80;
-  display: none; max-width: 340px;
-  border-left: 4px solid var(--coral);
-}
-.lang-coverage-banner.show { display: block; animation: slideIn 0.3s ease; }
-@keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-.lcb-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-.lcb-body { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
-.lcb-progress { margin-top: 10px; height: 5px; background: var(--bg); border-radius: 3px; overflow: hidden; }
-.lcb-progress-fill { height: 100%; background: var(--coral); transition: width 0.4s; }
-.lcb-close { position: absolute; top: 6px; right: 10px; cursor: pointer; color: var(--muted); font-size: 18px; }
-.lcb-close:hover { color: var(--text); }
 
 /* ========= CURRENCY SWITCHER ========= */
 .currency-switcher {
@@ -3984,21 +3995,12 @@ a { color: inherit; text-decoration: none; }
   .testimonial-card { padding: 18px; }
   .detail-grid { grid-template-columns: 1fr; }
 
-  /* Booking page */
+  /* Booking-related responsive (most booking-only classes deleted; keep checkout/month-cal) */
   .checkout-layout { grid-template-columns: 1fr; gap: 20px; padding: 16px 0; }
   .checkout-step { padding: 18px; margin-bottom: 14px; }
   .checkout-step h3 { font-size: 16px; flex-wrap: wrap; }
-  .booking-window-info { grid-template-columns: 1fr; gap: 8px; }
-  .booking-date-time-grid { grid-template-columns: 1fr !important; }
   .month-cal-wrap { padding: 10px; }
   .month-cal-cell { font-size: 12px; padding: 6px 2px; }
-  .time-grid-enhanced { grid-template-columns: repeat(2, 1fr); }
-  .tier-option { padding: 12px; }
-  .tier-info .name { font-size: 13px; }
-  .tier-info .policy { font-size: 11px; }
-  .tier-price .amount { font-size: 15px; }
-  .partner-tier-note { padding: 10px 12px; font-size: 12px; }
-  .tier-policy-callout { padding: 12px; }
 
   /* Checkout */
   .input-row { grid-template-columns: 1fr; gap: 10px; }
@@ -4122,9 +4124,6 @@ a { color: inherit; text-decoration: none; }
   .month-cal-grid { gap: 2px; }
   .month-cal-cell { font-size: 11px; }
   .month-cal-dow { font-size: 10px; }
-  .time-grid-enhanced { grid-template-columns: 1fr 1fr; }
-  .ts-time { font-size: 15px; }
-  .ts-spots { font-size: 11px; }
   .confirm-hero h2 { font-size: 22px; }
   .confirm-ref { font-size: 13px; padding: 6px 14px; }
   .review-summary { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
@@ -4141,596 +4140,418 @@ a { color: inherit; text-decoration: none; }
   .btn { min-height: 44px; }
   .filter-check { padding: 8px 0; min-height: 40px; }
   .cal-day, .month-cal-cell { min-height: 44px; }
-  .time-slot, .time-slot-card { min-height: 56px; }
+  .time-slot { min-height: 56px; }
   input, select, textarea { font-size: 16px !important; } /* prevent iOS zoom */
 }
 
-/* ============ AGODA-STYLE BOOKING PAGE ============ */
-:root {
-  --agd-blue: #1A6DBA;
-  --agd-blue-dark: #105391;
-  --agd-blue-soft: #e7f0fa;
-  --agd-orange: #FF6F00;
-  --agd-orange-dark: #E55F00;
-  --agd-orange-soft: #fff4e6;
-  --agd-red: #DC2842;
-  --agd-green: #00874C;
-  --agd-green-soft: #e6f4ec;
-  --agd-tile: #f4f8fc;
-}
-.agd-back {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13px; color: var(--muted); cursor: pointer;
-}
-.agd-back:hover { color: var(--agd-blue); }
+/* ============ AVAILABLE PROGRAMS — AGODA-STYLE ============ */
 
-/* Property header card */
-.agd-property-header {
-  display: grid;
-  grid-template-columns: 200px 1fr 220px;
-  gap: 20px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-  margin-top: 18px;
-}
-.agd-property-img img {
-  width: 100%; height: 100%; max-height: 200px;
-  object-fit: cover; border-radius: 10px;
-  display: block;
-}
-.agd-property-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.agd-prop-badges {
-  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;
-}
-.agd-badge-verified, .agd-badge-popular {
-  font-size: 10px; font-weight: 800; padding: 3px 8px;
-  border-radius: 4px; letter-spacing: 0.04em;
-}
-.agd-badge-verified { background: var(--agd-green-soft); color: var(--agd-green); }
-.agd-badge-popular { background: var(--agd-orange-soft); color: var(--agd-orange-dark); }
-.agd-prop-title {
-  font-size: 22px; font-weight: 800; line-height: 1.2;
-  letter-spacing: -0.01em; margin: 0 0 6px 0;
-}
-.agd-prop-meta {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  font-size: 13px; color: var(--muted);
-}
-.agd-score-badge {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: var(--agd-blue); color: white;
-  padding: 3px 8px; border-radius: 6px;
-  font-size: 13px; font-weight: 800;
-  line-height: 1;
-}
-.agd-score-mini {
-  background: var(--agd-blue); color: white;
-  padding: 2px 6px; border-radius: 4px;
-  font-size: 11px; font-weight: 800;
-}
-.agd-stars { color: #f5a623; font-size: 13px; letter-spacing: -1px; }
-.agd-reviews { color: var(--agd-blue); font-weight: 700; cursor: pointer; }
-.agd-reviews:hover { text-decoration: underline; }
-.agd-prop-features {
-  display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px;
-  font-size: 12px; color: var(--text-soft); font-weight: 600;
-}
-.agd-prop-features span { display: inline-flex; align-items: center; gap: 4px; }
-
-.agd-property-price {
-  background: linear-gradient(135deg, #fffaf0 0%, #fff4e6 100%);
-  border: 1px solid #ffe0b8;
-  padding: 16px; border-radius: 10px;
-  display: flex; flex-direction: column; justify-content: center;
-  text-align: right;
-}
-.agd-price-from {
-  font-size: 10px; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.06em;
-  font-weight: 700;
-}
-.agd-price-original {
-  font-size: 13px; color: var(--muted);
-  text-decoration: line-through; margin-top: 4px;
-}
-.agd-price-now {
-  font-size: 28px; font-weight: 900; color: var(--agd-red);
-  line-height: 1; margin-top: 4px; letter-spacing: -0.02em;
-}
-.agd-price-save {
-  font-size: 11px; font-weight: 800; color: var(--agd-green);
-  margin-top: 6px; letter-spacing: 0.03em;
-}
-.agd-price-tax { font-size: 11px; color: var(--muted); margin-top: 6px; }
-
-/* Step container */
-.agd-step {
-  background: white; border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 24px;
-  margin-bottom: 16px;
-}
-.agd-step-head {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 14px; flex-wrap: wrap;
-}
-.agd-step-head h3 { margin: 0; font-size: 18px; flex-shrink: 0; }
-.agd-step-num {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--agd-blue); color: white;
-  font-size: 14px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.agd-step-pill {
-  margin-left: auto; font-size: 11px;
-  padding: 4px 10px; background: var(--agd-blue-soft);
-  color: var(--agd-blue); border-radius: 999px;
-  font-weight: 700;
-}
-.agd-info-strip {
-  display: flex; gap: 18px; flex-wrap: wrap;
-  padding: 12px 14px; background: var(--agd-tile);
-  border: 1px solid #d4e3f3; border-radius: 8px;
-  font-size: 12px; color: var(--text); font-weight: 600;
-  margin-bottom: 18px;
-}
-
-/* Tier cards (Agoda Room Options style) */
-.agd-tier-table {
-  border: 1px solid var(--border); border-radius: 10px;
-  overflow: hidden; margin-bottom: 14px;
-}
-.tier-option.agd-tier-row {
-  display: grid;
-  grid-template-columns: 1fr 200px;
-  gap: 0;
-  padding: 18px;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  align-items: center;
-  position: relative;
-  background: white;
-}
-.tier-option.agd-tier-row:last-child { border-bottom: none; }
-.tier-option.agd-tier-row:hover {
-  background: #f9fbfd; border-color: transparent;
-}
-.tier-option.agd-tier-row.selected {
-  background: #f4f8fc;
-  border-color: transparent;
-  box-shadow: inset 4px 0 0 var(--agd-blue);
-}
-.agd-tier-name {
-  font-size: 16px; font-weight: 800; margin-bottom: 10px;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  color: var(--text);
-}
-.agd-tier-ribbon {
-  font-size: 10px; font-weight: 800; padding: 3px 8px;
-  background: var(--agd-orange); color: white;
-  border-radius: 4px; letter-spacing: 0.05em;
-}
-.agd-tier-ribbon.cheap { background: var(--agd-green); }
-.agd-tier-policy {
-  list-style: none; padding: 0; margin: 0;
-  font-size: 13px; color: var(--text-soft);
-  line-height: 1.7;
-}
-.agd-tier-policy li {
-  display: flex; align-items: flex-start; gap: 8px;
-}
-.agd-tier-policy li::before {
-  content: "✓"; color: var(--agd-green); font-weight: 800;
-  flex-shrink: 0; min-width: 12px;
-}
-.agd-tier-policy li.no::before { content: "✗"; color: var(--agd-red); }
-.agd-tier-side {
-  text-align: right; padding-left: 16px;
-  border-left: 1px dashed var(--border);
-  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-}
-.agd-tier-price-amount {
-  font-size: 22px; font-weight: 900;
-  color: var(--agd-red); line-height: 1;
-  letter-spacing: -0.01em;
-}
-.agd-tier-delta {
-  font-size: 11px; color: var(--text-soft);
-}
-.agd-tier-delta.save {
-  color: var(--agd-green); font-weight: 800;
-}
-.agd-select-btn {
-  margin-top: 4px;
-  background: var(--agd-blue); color: white;
-  font-size: 12px; font-weight: 800;
-  padding: 8px 16px; border-radius: 6px;
-  border: none; cursor: pointer; letter-spacing: 0.04em;
-  transition: background 0.15s;
-}
-.agd-select-btn:hover { background: var(--agd-blue-dark); }
-.tier-option.agd-tier-row.selected .agd-select-btn {
-  background: var(--agd-green);
-}
-.tier-option.agd-tier-row.selected .agd-select-btn::before {
-  content: "✓ ";
-}
-
-/* Sticky summary (Agoda style) */
-.summary-card.agd-summary {
-  padding: 0;
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.agd-summary-head {
-  display: flex; gap: 12px; padding: 16px;
-  background: #fafbfc; border-bottom: 1px solid var(--border);
-  align-items: flex-start;
-}
-.agd-summary-head img {
-  width: 64px; height: 64px; border-radius: 8px;
-  object-fit: cover; flex-shrink: 0;
-}
-.agd-sum-title { font-weight: 700; font-size: 14px; line-height: 1.3; }
-.agd-sum-meta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.agd-summary-body { padding: 14px 16px; }
-.agd-summary-body .summary-row {
-  display: flex; justify-content: space-between;
-  padding: 7px 0; font-size: 13px; margin: 0;
-  border-bottom: 1px dashed #eee;
-}
-.agd-summary-body .summary-row:last-child { border-bottom: none; }
-.agd-summary-price {
-  padding: 14px 16px; background: #fffaf0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.agd-price-line {
-  display: flex; justify-content: space-between;
-  font-size: 12px; color: var(--muted); margin-bottom: 6px;
-}
-.agd-summary-price .summary-total {
-  border: none; padding-top: 8px; margin-top: 8px;
-  border-top: 1px solid #fbe4b8;
-  align-items: baseline; font-size: 16px;
-}
-.agd-summary-price .summary-total span:last-child {
-  font-size: 24px; font-weight: 900;
-  color: var(--agd-red);
-}
-.agd-price-savings {
-  font-size: 12px; color: var(--agd-green);
-  font-weight: 800; margin-top: 8px;
-  display: flex; align-items: center; gap: 4px;
-}
-.agd-summary-cta {
-  padding: 14px 16px;
-  background: white;
-}
-.agd-book-btn {
-  width: 100%; padding: 14px;
-  background: var(--agd-orange); color: white;
-  border: none; border-radius: 8px;
-  font-size: 16px; font-weight: 900;
-  cursor: pointer; transition: all 0.15s;
-  letter-spacing: 0.01em;
-}
-.agd-book-btn:hover {
-  background: var(--agd-orange-dark);
-  box-shadow: 0 4px 12px rgba(255,111,0,0.3);
-  transform: translateY(-1px);
-}
-.agd-trust-row {
-  display: flex; justify-content: space-between;
-  margin-top: 10px; font-size: 11px;
-  color: var(--text-soft); font-weight: 600;
-}
-.agd-urgency {
-  margin-top: 10px; padding: 8px 10px;
-  background: #fff6d8; color: #8a6d1e;
-  border: 1px solid #f7e3a3; border-radius: 6px;
-  font-size: 12px; font-weight: 700;
-  text-align: center;
-}
-
-/* Gallery hero (Agoda activity page) */
-.agd-gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 220px 220px;
-  gap: 8px;
-  margin: 18px 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.agd-gallery > div { position: relative; overflow: hidden; }
-.agd-gallery .agd-main { grid-row: 1 / span 2; }
-.agd-gallery img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  cursor: pointer; transition: transform 0.4s;
-}
-.agd-gallery > div:hover img { transform: scale(1.04); }
-.agd-gallery-more::after {
-  content: "📷  +12 photos"; position: absolute;
-  bottom: 12px; right: 12px;
-  background: rgba(0,0,0,0.72); color: white;
-  padding: 7px 12px; border-radius: 8px;
-  font-size: 12px; font-weight: 700; pointer-events: none;
-}
-
-/* Title row */
-.agd-title-row {
-  display: flex; justify-content: space-between;
-  align-items: flex-start; gap: 16px;
-  margin: 8px 0 18px;
-}
-.agd-title-actions {
-  display: flex; gap: 8px; flex-shrink: 0;
-}
-.agd-icon-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 14px; background: white;
-  border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; font-weight: 700;
-  color: var(--text); cursor: pointer;
-  transition: all 0.15s;
-}
-.agd-icon-btn:hover { border-color: var(--agd-blue); color: var(--agd-blue); }
-
-/* Anchor tab nav */
-.agd-tab-nav {
-  position: sticky; top: 64px;
-  background: white; border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  z-index: 30; margin-bottom: 18px;
-}
-.agd-tab-nav-inner {
-  display: flex; gap: 0; padding: 0;
+/* Date strip (7-day horizontal) */
+.agdp-date-strip {
+  display: flex; gap: 8px;
   overflow-x: auto;
-  scrollbar-width: none;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
 }
-.agd-tab-nav-inner::-webkit-scrollbar { display: none; }
-.agd-tab {
-  padding: 14px 18px; font-size: 14px; font-weight: 700;
-  color: var(--muted); cursor: pointer;
-  border-bottom: 2.5px solid transparent;
-  white-space: nowrap;
-  text-decoration: none;
+.agdp-date-cell {
+  flex: 0 0 auto;
+  min-width: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
   transition: all 0.15s;
 }
-.agd-tab.active, .agd-tab:hover {
-  color: var(--agd-blue);
-  border-bottom-color: var(--agd-blue);
+.agdp-date-cell:hover { border-color: var(--primary); }
+.agdp-date-cell.active {
+  background: var(--primary); border-color: var(--primary); color: white;
 }
+.agdp-date-cell .mo {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase;
+}
+.agdp-date-cell.active .mo { color: rgba(255,255,255,0.9); }
+.agdp-date-cell .day {
+  font-size: 20px; font-weight: 800; margin-top: 2px; line-height: 1.1;
+}
+.agdp-date-cell .dow {
+  font-size: 10px; color: var(--muted); margin-top: 2px;
+}
+.agdp-date-cell.active .dow { color: rgba(255,255,255,0.85); }
+.agdp-date-cell.more {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--text-soft);
+}
+.agdp-date-cell.more .ico { font-size: 16px; margin-bottom: 4px; }
+.agdp-date-cell.more .lbl { font-size: 11px; font-weight: 600; }
 
-/* Section card */
-.agd-section {
-  background: white; border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 24px;
-  margin-bottom: 16px;
-  scroll-margin-top: 130px;
-}
-.agd-section h3 {
-  font-size: 18px; margin: 0 0 16px;
-  font-weight: 800; letter-spacing: -0.01em;
-  display: flex; align-items: center; gap: 8px;
-}
-.agd-section h3 .agd-section-pill {
-  margin-left: auto; font-size: 11px;
-  padding: 4px 10px; background: var(--agd-blue-soft);
-  color: var(--agd-blue); border-radius: 999px;
-  font-weight: 700;
-}
-.agd-section p { font-size: 14px; line-height: 1.7; color: var(--text-soft); margin: 0 0 12px; }
-.agd-section p:last-child { margin-bottom: 0; }
-
-/* Highlights with icons */
-.agd-highlights {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.agd-highlight-item {
-  display: flex; gap: 12px; align-items: flex-start;
-  padding: 6px 0;
-}
-.agd-highlight-icon {
-  width: 38px; height: 38px; border-radius: 10px;
-  background: var(--agd-blue-soft); color: var(--agd-blue);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.agd-highlight-text { font-size: 13px; line-height: 1.5; color: var(--text-soft); }
-.agd-highlight-text strong { display: block; margin-bottom: 2px; color: var(--text); font-size: 14px; }
-
-/* What's included / Not included */
-.agd-included-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-.agd-included-list { list-style: none; padding: 0; margin: 0; }
-.agd-included-list li {
-  display: flex; align-items: flex-start; gap: 8px;
-  padding: 7px 0; font-size: 13px; line-height: 1.5;
-}
-.agd-included-list li::before {
-  content: "✓"; color: var(--agd-green); font-weight: 800;
-  flex-shrink: 0; min-width: 14px;
-}
-.agd-included-list.not li::before { content: "✗"; color: var(--muted); }
-.agd-included-list.not li { color: var(--muted); }
-.agd-included-head {
-  font-size: 13px; font-weight: 800;
-  margin-bottom: 8px; padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  letter-spacing: 0.03em;
-}
-.agd-included-head.ok { color: var(--agd-green); }
-.agd-included-head.no { color: var(--muted); }
-
-/* Important info callout */
-.agd-important {
-  background: #fff8e6; border: 1px solid #f7e3a3;
-  border-radius: 10px; padding: 16px 18px;
-  font-size: 13px; color: var(--text-soft);
-}
-.agd-important ul { list-style: none; padding: 0; margin: 0; }
-.agd-important li {
-  padding: 5px 0 5px 22px; position: relative; line-height: 1.5;
-}
-.agd-important li::before {
-  content: "•"; color: #c98e1f; font-weight: 900;
-  position: absolute; left: 6px; top: 4px;
-}
-.agd-important strong { color: var(--text); }
-
-/* Reviews summary */
-.agd-reviews-summary {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 24px;
-  align-items: center;
-  padding: 16px;
-  background: var(--agd-blue-soft);
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-.agd-review-score-big { text-align: center; }
-.agd-review-score-big .num {
-  font-size: 42px; font-weight: 900;
-  color: var(--agd-blue); line-height: 1;
-}
-.agd-review-score-big .label {
-  font-size: 13px; font-weight: 800;
-  color: var(--text); margin-top: 6px;
-}
-.agd-review-score-big .count {
-  font-size: 11px; color: var(--muted);
-  margin-top: 4px;
-}
-.agd-review-bars { display: flex; flex-direction: column; gap: 8px; }
-.agd-review-bar {
-  display: grid;
-  grid-template-columns: 110px 1fr 36px;
-  gap: 10px; align-items: center;
-  font-size: 12px; color: var(--text-soft);
-}
-.agd-review-bar .bar {
-  height: 6px; background: rgba(0,0,0,0.08);
-  border-radius: 3px; overflow: hidden;
-}
-.agd-review-bar .bar > div {
-  height: 100%; background: var(--agd-blue);
-  border-radius: 3px;
-}
-.agd-review-bar .val { font-weight: 800; color: var(--text); text-align: right; }
-.agd-review-samples { display: flex; flex-direction: column; gap: 14px; }
-.agd-review-sample {
-  border-left: 3px solid var(--agd-blue-soft);
-  padding: 4px 0 4px 14px;
-}
-.agd-review-sample .head {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 12px; color: var(--muted); margin-bottom: 6px;
-}
-.agd-review-sample .head strong { color: var(--text); font-size: 13px; }
-.agd-review-sample .stars { color: #f5a623; }
-.agd-review-sample p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text); }
-
-/* Location map */
-.agd-map-placeholder {
-  height: 260px;
-  background:
-    radial-gradient(circle at 20% 30%, #f0f6ec 0%, transparent 40%),
-    radial-gradient(circle at 80% 70%, #e3eee2 0%, transparent 40%),
-    linear-gradient(135deg, #e8f0e8 0%, #d4e4d4 100%);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-soft); font-size: 13px;
-  position: relative; overflow: hidden;
+/* Program card (base) */
+.agdp-program-card {
   border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  margin-bottom: 14px;
+  overflow: hidden;
 }
-.agd-map-pin {
-  font-size: 48px;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
-  animation: agdPinBounce 1.6s ease-in-out infinite;
+.agdp-program-card.expanded {
+  border-color: var(--primary);
+  box-shadow: 0 2px 12px rgba(14,124,94,0.08);
 }
-@keyframes agdPinBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.agdp-program-card.agdp-clickable {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.agd-map-roads {
-  position: absolute; inset: 0; opacity: 0.25; pointer-events: none;
-  background-image:
-    linear-gradient(90deg, transparent 47%, #95a395 47%, #95a395 53%, transparent 53%),
-    linear-gradient(0deg, transparent 47%, #95a395 47%, #95a395 53%, transparent 53%);
-  background-size: 60px 60px;
+.agdp-program-card.agdp-clickable:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 10px rgba(14,124,94,0.08);
 }
-.agd-location-meta {
-  margin-top: 14px;
-  display: flex; gap: 16px; flex-wrap: wrap;
-  font-size: 13px; color: var(--text-soft);
-}
-.agd-location-meta strong { color: var(--text); }
 
-/* FAQ accordion */
-.agd-faq { border-top: 1px solid var(--border); }
-.agd-faq-item { border-bottom: 1px solid var(--border); }
-.agd-faq-q {
-  padding: 16px 0; cursor: pointer;
-  display: flex; justify-content: space-between;
-  align-items: center; gap: 12px;
-  font-weight: 700; font-size: 14px; color: var(--text);
+/* Card header (title + details link) */
+.agdp-card-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--text);
+  color: white;
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  margin: 14px 0 0 18px;
 }
-.agd-faq-q::after {
-  content: "+"; font-size: 22px; color: var(--agd-blue);
-  font-weight: 600; transition: transform 0.2s;
+.agdp-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 14px 18px;
+  gap: 12px;
+}
+.agdp-card-title {
+  font-size: 15px; font-weight: 700; color: var(--text);
+  line-height: 1.4; flex: 1;
+}
+.agdp-card-details-link {
+  font-size: 13px; font-weight: 600; color: var(--primary);
+  cursor: pointer; white-space: nowrap;
   flex-shrink: 0;
 }
-.agd-faq-item.open .agd-faq-q::after { content: "−"; }
-.agd-faq-a {
-  font-size: 13px; line-height: 1.7;
-  color: var(--text-soft); padding: 0 0 16px;
+.agdp-card-details-link:hover { text-decoration: underline; }
+.agdp-collapse-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: white; color: var(--text-soft);
+  cursor: pointer; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  padding: 0; line-height: 1;
+}
+.agdp-collapse-btn:hover {
+  border-color: var(--coral); color: var(--coral); background: white;
+}
+
+/* ============ PROGRAM DETAILS DRAWER (right side) ============ */
+.agdp-drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.agdp-drawer-backdrop.open {
+  opacity: 1; pointer-events: auto;
+}
+.agdp-drawer {
+  position: fixed; top: 0; right: 0;
+  height: 100vh; width: 440px; max-width: 92vw;
+  background: white;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex; flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+}
+.agdp-drawer-backdrop.open .agdp-drawer {
+  transform: translateX(0);
+}
+.agdp-drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.agdp-drawer-header h3 {
+  margin: 0; font-size: 16px; font-weight: 700; color: var(--text);
+}
+.agdp-drawer-close {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 50%; cursor: pointer;
+  font-size: 13px; color: var(--text-soft);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; line-height: 1;
+}
+.agdp-drawer-close:hover { border-color: var(--coral); color: var(--coral); }
+.agdp-drawer-body {
+  flex: 1; overflow-y: auto;
+  padding: 20px;
+}
+.agdp-drawer-title {
+  font-size: 16px; font-weight: 700; color: var(--text);
+  line-height: 1.4; margin-bottom: 14px;
+}
+.agdp-drawer-cancel-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--primary-dark);
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 24px;
+}
+.agdp-drawer-section { margin-bottom: 22px; }
+.agdp-drawer-section h4 {
+  font-size: 14px; font-weight: 700; color: var(--text);
+  margin: 0 0 10px;
+}
+.agdp-drawer-list {
+  list-style: none; padding: 0; margin: 0;
+}
+.agdp-drawer-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--text); line-height: 1.5;
+  padding: 4px 0;
+}
+.agdp-drawer-list li .ico {
+  flex-shrink: 0; margin-top: 2px; font-weight: 700;
+}
+.agdp-drawer-list li.included .ico { color: var(--primary); }
+.agdp-drawer-list li.excluded .ico { color: var(--coral); }
+.agdp-drawer-section-header {
+  font-size: 12px; font-weight: 700; color: var(--text-soft);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 24px 0 4px;
+}
+.agdp-drawer-accordion {
+  border-top: 1px solid var(--border);
+}
+.agdp-drawer-accordion:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.agdp-drawer-accordion-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--text);
+}
+.agdp-drawer-accordion-head:hover { color: var(--primary); }
+.agdp-drawer-accordion-body {
+  padding: 0 0 14px;
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
   display: none;
 }
-.agd-faq-item.open .agd-faq-a { display: block; }
+.agdp-drawer-accordion.open .agdp-drawer-accordion-body {
+  display: block;
+}
+.agdp-drawer-accordion-toggle {
+  font-size: 12px; color: var(--text-soft);
+  transition: transform 0.2s;
+}
+.agdp-drawer-accordion.open .agdp-drawer-accordion-toggle {
+  transform: rotate(180deg);
+}
+
+/* Expanded card body (2-column: calendar | options) */
+.agdp-expanded-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.agdp-expanded-side h5 {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin: 0 0 12px;
+}
+.agdp-expanded-side .side-sub {
+  font-size: 12px; color: var(--muted); margin-bottom: 12px;
+}
+
+/* Mini calendar */
+.agdp-mini-cal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.agdp-mini-cal-month {
+  font-size: 14px; font-weight: 700; color: var(--text);
+}
+.agdp-mini-cal-nav {
+  display: flex; gap: 4px;
+}
+.agdp-mini-cal-nav button {
+  width: 26px; height: 26px;
+  border: 1px solid var(--border); background: white;
+  border-radius: 6px; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: var(--text);
+}
+.agdp-mini-cal-nav button:hover { border-color: var(--primary); color: var(--primary); }
+.agdp-mini-cal-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+.agdp-mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.agdp-mini-cal-grid .dow-label {
+  text-align: center;
+  font-size: 10px; font-weight: 600; color: var(--muted);
+  padding: 4px 0;
+}
+.agdp-mini-cal-grid .day {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; cursor: pointer;
+  font-size: 12px; font-weight: 600; color: var(--text);
+  transition: background 0.1s;
+}
+.agdp-mini-cal-grid .day:hover { background: var(--primary-light); }
+.agdp-mini-cal-grid .day.active { background: var(--primary); color: white; }
+.agdp-mini-cal-grid .day.muted { opacity: 0; pointer-events: none; }
+.agdp-mini-cal-grid .day.past {
+  color: var(--muted); opacity: 0.4; cursor: not-allowed;
+  text-decoration: line-through;
+}
+.agdp-mini-cal-grid .day.past:hover { background: transparent; }
+
+/* Time chips */
+.agdp-time-chips {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.agdp-time-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text); background: white;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.agdp-time-chip:hover { border-color: var(--primary); }
+.agdp-time-chip.active {
+  background: var(--primary-light); border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+/* Quantity row */
+.agdp-qty-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  margin-bottom: 14px;
+}
+.agdp-qty-label {
+  font-size: 13px; font-weight: 600; color: var(--text);
+}
+.agdp-qty-sub {
+  font-size: 11px; color: var(--muted); margin-top: 2px;
+}
+.agdp-qty-ctrl {
+  display: flex; align-items: center; gap: 10px;
+}
+.agdp-qty-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: white; cursor: pointer;
+  font-size: 14px; font-weight: 700; color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.agdp-qty-btn:hover { border-color: var(--primary); color: var(--primary); }
+.agdp-qty-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.agdp-qty-count {
+  font-size: 15px; font-weight: 700; min-width: 22px; text-align: center;
+}
+
+/* Price block (with discount + strikethrough) */
+.agdp-price-block {
+  text-align: right;
+  margin-bottom: 12px;
+}
+.agdp-discount-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  background: var(--coral);
+  color: white;
+  border-radius: 4px;
+  font-size: 11px; font-weight: 700;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.agdp-orig-price {
+  text-decoration: line-through;
+  color: var(--muted);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.agdp-final-price {
+  font-size: 22px; font-weight: 800;
+  color: var(--coral);
+  margin-top: 2px;
+}
+
+/* Next button */
+.agdp-next-btn {
+  display: block; width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white; border: none;
+  border-radius: 8px;
+  font-weight: 700; font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.agdp-next-btn:hover { background: var(--primary-dark); }
+
+/* Collapsed program row */
+.agdp-collapsed-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+}
+.agdp-collapsed-title {
+  font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.4;
+}
+.agdp-collapsed-details {
+  font-size: 13px; font-weight: 600; color: var(--primary);
+  cursor: pointer; white-space: nowrap;
+}
+.agdp-collapsed-details:hover { text-decoration: underline; }
+.agdp-collapsed-price {
+  text-align: right;
+  min-width: 110px;
+}
+.agdp-collapsed-price .orig {
+  text-decoration: line-through; color: var(--muted); font-size: 12px;
+}
+.agdp-collapsed-price .final {
+  color: var(--coral); font-weight: 800; font-size: 18px;
+}
+.agdp-select-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-weight: 600; font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.agdp-select-btn:hover {
+  border-color: var(--primary); color: var(--primary);
+  background: var(--primary-light);
+}
 
 /* Responsive */
-@media (max-width: 900px) {
-  .agd-gallery {
-    grid-template-columns: 1fr;
-    grid-template-rows: 240px;
-    gap: 4px;
-  }
-  .agd-gallery > div:nth-child(n+3) { display: none; }
-  .agd-gallery .agd-main { grid-row: auto; }
-  .agd-title-row { flex-direction: column; }
-  .agd-title-actions { width: 100%; }
-  .agd-tab { padding: 12px 14px; font-size: 13px; }
-  .agd-highlights, .agd-included-grid { grid-template-columns: 1fr; gap: 12px; }
-  .agd-reviews-summary { grid-template-columns: 1fr; gap: 16px; text-align: center; }
-  .agd-review-bar { grid-template-columns: 90px 1fr 30px; }
-  .agd-property-header {
-    grid-template-columns: 1fr;
-    gap: 14px; padding: 14px;
-  }
-  .agd-property-img img { max-height: 180px; aspect-ratio: 16/9; }
-  .agd-property-price { text-align: left; }
-  .agd-price-now { font-size: 24px; }
-  .tier-option.agd-tier-row {
-    grid-template-columns: 1fr; padding: 14px;
-  }
-  .agd-tier-side {
-    border-left: none; border-top: 1px dashed var(--border);
-    padding-left: 0; padding-top: 12px; margin-top: 12px;
-    flex-direction: row; align-items: center; justify-content: space-between;
-    width: 100%;
-  }
-  .agd-tier-side .agd-tier-price-amount { font-size: 20px; }
+@media (max-width: 820px) {
+  .agdp-expanded-body { grid-template-columns: 1fr; gap: 16px; }
+  .agdp-collapsed-row { grid-template-columns: 1fr; text-align: left; }
+  .agdp-collapsed-price { text-align: left; }
 }
 </style>
 </head>
@@ -4825,9 +4646,9 @@ a { color: inherit; text-decoration: none; }
 <div class="mobile-sticky-cta" id="mobileStickyCta">
   <div class="price">
     <div class="from" data-i18n="mob.from">From</div>
-    <div class="amount">฿1,290</div>
+    <div class="amount" id="mobileStickyPrice">฿1,290</div>
   </div>
-  <button class="btn btn-primary" onclick="openBooking(101)" data-i18n="mob.book">Book now →</button>
+  <button class="btn btn-primary" onclick="showPage('checkout')" data-i18n="mob.book">Book now →</button>
 </div>
 
 <main>
@@ -4942,11 +4763,12 @@ a { color: inherit; text-decoration: none; }
   </div>
   <div class="container">
     <div class="partner-hero">
-      <div class="partner-hero-main"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&q=80" alt=""/></div>
-      <div class="partner-hero-thumb video"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=600&q=80" alt=""/></div>
-      <div class="partner-hero-thumb"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80" alt=""/></div>
-      <div class="partner-hero-thumb"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=600&q=80" alt=""/></div>
-      <div class="partner-hero-thumb"><img src="https://images.unsplash.com/photo-1532798442725-41036acc7489?w=600&q=80" alt=""/></div>
+      <div class="partner-hero-main" onclick="openLightbox('saenSabai', 4)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&q=80" alt=""/></div>
+      <div class="partner-hero-thumb" onclick="openLightbox('saenSabai', 1)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80" alt=""/></div>
+      <div class="partner-hero-thumb" onclick="openLightbox('saenSabai', 2)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=600&q=80" alt=""/></div>
+      <div class="partner-hero-thumb wide" onclick="openLightbox('saenSabai', 3)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1532798442725-41036acc7489?w=600&q=80" alt=""/></div>
+      <!-- Static "Photo album" badge — gallery container, bottom-right -->
+      <div class="partner-hero-album-badge">📷 อัลบั้มภาพ (24)</div>
     </div>
 
     <div class="partner-layout">
@@ -4975,7 +4797,6 @@ a { color: inherit; text-decoration: none; }
             <div class="story-tab" onclick="switchStoryTab(this, 'th')">🇹🇭 ไทย <span class="cms-flag">CMS</span></div>
             <div class="story-tab" onclick="switchStoryTab(this, 'zh')">🇨🇳 中文 <span class="cms-flag">CMS</span></div>
             <div class="story-tab" onclick="switchStoryTab(this, 'ko')">🇰🇷 한국어 <span class="cms-flag" style="background:#fff6d8;color:#8a6d1e;">DRAFT</span></div>
-            <div class="story-cms-note">📝 Rich text · Partner-editable via CMS</div>
           </div>
 
           <!-- EN Story -->
@@ -5039,137 +4860,17 @@ a { color: inherit; text-decoration: none; }
               <div class="video-player-duration">2:48</div>
             </div>
           </div>
-          <div class="video-tip">💡 Recommended length: ≤ 3 minutes · Auto-compressed to web-optimized HLS · Subtitles in 4 languages supported</div>
 
-          <!-- Photo Gallery -->
-          <h4 style="margin:8px 0 12px;font-size:16px;font-weight:700;">📸 Photo Gallery <span style="font-size:13px;font-weight:500;color:var(--muted);">(24 photos)</span></h4>
-          <div class="photo-gallery" id="saenSabaiGallery">
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 0)"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=300&q=70" alt="Tibetan singing bowls arranged for sound bath"/></div>
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 1)"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=300&q=70" alt="Herbal steam and healing setup"/></div>
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 2)"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=300&q=70" alt="Meditation hall with natural light"/></div>
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 3)"><img src="https://images.unsplash.com/photo-1532798442725-41036acc7489?w=300&q=70" alt="Crystal bowl healing session"/></div>
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 4)"><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=300&q=70" alt="Mae Rim sanctuary exterior"/></div>
-            <div class="photo-cell" onclick="openLightbox('saenSabai', 5)">
-              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=300&q=70" alt="Tea ceremony area"/>
-              <div class="more-overlay">+19 more</div>
-            </div>
-          </div>
         </div>
 
         <div class="partner-section">
           <h3 data-i18n="partner.programs">🌿 Available Programs</h3>
-          <div class="program-list-item" onclick="openBooking(101)">
-            <div class="program-list-thumb"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=400&q=80" alt=""/></div>
-            <div class="program-list-info">
-              <h4>Tibetan Sound Bath Session — 60 min</h4>
-              <div class="duration">⏱ 60 min · 👥 Up to 12 people · 🌐 EN · TH</div>
-              <div class="suitable-for">
-                <span>👤</span><strong>Program นี้เหมาะกับ:</strong> Stressed professionals · Light sleepers · First-time visitors · Age 18–70
-              </div>
-              <div style="margin-top:6px;font-size:12px;"><span style="color:var(--primary);font-weight:600;cursor:pointer;" onclick="event.stopPropagation();">⭐ 4.92 (94 program reviews) →</span></div>
-            </div>
-            <div class="program-list-price"><span class="from">From</span>฿1,290</div>
-          </div>
 
-          <div class="program-list-item" onclick="openBooking(102)">
-            <div class="program-list-thumb"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=400&q=80" alt=""/></div>
-            <div class="program-list-info">
-              <h4>Deep Healing Sound + Herbal Steam — 180 min</h4>
-              <div class="duration">⏱ 180 min · 👥 Private · 🌐 EN · TH · ZH</div>
-              <div class="suitable-for">
-                <span>👤</span><strong>Program นี้เหมาะกับ:</strong> Burnout recovery · Long-haul travelers · Couples · Premium-experience seekers
-              </div>
-              <div style="margin-top:6px;font-size:12px;"><span style="color:var(--primary);font-weight:600;cursor:pointer;" onclick="event.stopPropagation();">⭐ 4.95 (38 program reviews) →</span></div>
-            </div>
-            <div class="program-list-price"><span class="from">From</span>฿3,890</div>
-          </div>
+          <!-- Date strip (7-day) -->
+          <div class="agdp-date-strip" id="agdpDateStrip"></div>
 
-          <div class="program-list-item" onclick="openBooking(103)">
-            <div class="program-list-thumb"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=400&q=80" alt=""/></div>
-            <div class="program-list-info">
-              <h4>3-Day Reset Retreat (all-inclusive)</h4>
-              <div class="duration">⏱ 3 days · 👥 Up to 8 · 🌐 EN · TH</div>
-              <div class="suitable-for">
-                <span>👤</span><strong>Program นี้เหมาะกับ:</strong> Digital detox seekers · Career transitioners · Solo travelers · Spiritual journeyers
-              </div>
-              <div style="margin-top:6px;font-size:12px;"><span style="color:var(--primary);font-weight:600;cursor:pointer;" onclick="event.stopPropagation();">⭐ 4.97 (29 program reviews) →</span></div>
-            </div>
-            <div class="program-list-price"><span class="from">From</span>฿14,500</div>
-          </div>
-        </div>
-
-        <!-- §3.3 Certifications & Awards (dedicated section) -->
-        <div class="partner-section">
-          <h3 data-i18n="partner.certs">🏆 Certifications & Awards</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Uploaded and verified through Partner CMS · Click any badge to view certificate</p>
-          <div class="cert-grid">
-            <div class="cert-detail-card" onclick="alert('📜 View Certificate Image\\n\\nAsia Wellness Award 2025\\nFull resolution certificate scan available in Partner CMS.')">
-              <div class="cert-image">🏆</div>
-              <div class="cert-info">
-                <div class="cert-name">Asia Wellness Award 2025</div>
-                <div class="cert-issuer">Asia Wellness Federation</div>
-                <div class="cert-dates">Issued: 2025-08-12<br/>Valid: Lifetime</div>
-                <span class="cert-status lifetime">✓ Verified · Lifetime</span>
-              </div>
-            </div>
-            <div class="cert-detail-card" onclick="alert('📜 Public Health Standard\\nFull certificate available in Partner CMS.')">
-              <div class="cert-image shield">📜</div>
-              <div class="cert-info">
-                <div class="cert-name">Public Health Standard (PHS-2024)</div>
-                <div class="cert-issuer">Ministry of Public Health, Thailand</div>
-                <div class="cert-dates">Issued: 2024-03-15<br/>Expires: 2027-03-15</div>
-                <span class="cert-status valid">✓ Valid · 11 months left</span>
-              </div>
-            </div>
-            <div class="cert-detail-card" onclick="alert('📜 IICT Sound Therapy Certificate')">
-              <div class="cert-image">🎓</div>
-              <div class="cert-info">
-                <div class="cert-name">IICT Sound Therapy Certified</div>
-                <div class="cert-issuer">International Institute for Complementary Therapists</div>
-                <div class="cert-dates">Issued: 2023-11-02<br/>Expires: 2026-11-02</div>
-                <span class="cert-status expiring">⚠ Expiring · 6 months</span>
-              </div>
-            </div>
-            <div class="cert-detail-card" onclick="alert('📜 Yoga Alliance RYS-200')">
-              <div class="cert-image">🧘</div>
-              <div class="cert-info">
-                <div class="cert-name">Yoga Alliance RYS-200</div>
-                <div class="cert-issuer">Yoga Alliance International</div>
-                <div class="cert-dates">Issued: 2022-06-20<br/>Valid: Lifetime</div>
-                <span class="cert-status lifetime">✓ Verified · Lifetime</span>
-              </div>
-            </div>
-          </div>
-          <div style="margin-top:12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;">
-            <span>🔔</span>System auto-notifies Admin 90 days before any certification expires.
-          </div>
-        </div>
-
-        <div class="partner-section">
-          <h3 data-i18n="partner.specialists">👥 Specialists</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Each specialist has individual review scores · Reviews shown separately from Partner reviews</p>
-          <div class="specialist-list">
-            <div class="specialist-card">
-              <div class="specialist-photo"><img src="https://i.pravatar.cc/120?img=15" alt=""/></div>
-              <div class="specialist-card-flex">
-                <div class="specialist-name">Ajarn Niran Khamphan</div>
-                <div class="specialist-expertise">Lead Sound Healer · 12 years experience</div>
-                <div class="specialist-rating">⭐ 4.95 (142 reviews) <span class="specialist-reviews-link" onclick="event.stopPropagation();">Read reviews →</span></div>
-                <div class="specialist-langs">🌐 Speaks: EN · TH</div>
-                <div class="specialist-suits"><strong>Best for:</strong> First-time visitors · Deep relaxation seekers · Anxiety recovery</div>
-              </div>
-            </div>
-            <div class="specialist-card">
-              <div class="specialist-photo"><img src="https://i.pravatar.cc/120?img=44" alt=""/></div>
-              <div class="specialist-card-flex">
-                <div class="specialist-name">Mei Lin Zhao</div>
-                <div class="specialist-expertise">Meditation Specialist · 8 years · TCM-certified</div>
-                <div class="specialist-rating">⭐ 4.89 (76 reviews) <span class="specialist-reviews-link" onclick="event.stopPropagation();">Read reviews →</span></div>
-                <div class="specialist-langs">🌐 Speaks: EN · ZH · TH</div>
-                <div class="specialist-suits"><strong>Best for:</strong> Chinese-speaking guests · Spiritual seekers · Couples sessions</div>
-              </div>
-            </div>
-          </div>
+          <!-- Program list (rendered by JS — 1 expanded + others collapsed) -->
+          <div id="agdpProgramList"></div>
         </div>
 
         <div class="partner-section">
@@ -5249,672 +4950,98 @@ a { color: inherit; text-decoration: none; }
             </div>
           </div>
 
-          <div class="travel-mode-tabs">
-            <div class="travel-mode-tab active" onclick="selectTravelMode(this, 'drive')">
-              <div class="tm-icon">🚗</div>
-              <div class="tm-time">22 min</div>
-              <div class="tm-meta">By car · 12.4 km</div>
-            </div>
-            <div class="travel-mode-tab" onclick="selectTravelMode(this, 'walk')">
-              <div class="tm-icon">🚶</div>
-              <div class="tm-time">2h 45m</div>
-              <div class="tm-meta">Walking · uphill</div>
-            </div>
-            <div class="travel-mode-tab" onclick="selectTravelMode(this, 'transit')">
-              <div class="tm-icon">🚌</div>
-              <div class="tm-time">1h 10m</div>
-              <div class="tm-meta">Songthaew + walk</div>
-            </div>
-          </div>
-
         </div>
 
         <div class="partner-section">
           <h3 data-i18n="partner.reviews">💬 Reviews</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Verified reviews at 3 levels — choose what you'd like to read</p>
 
-          <!-- Review Tabs -->
-          <div class="review-tabs">
-            <div class="review-tab active" data-rtab="partner" onclick="switchReviewTab(this, 'partner')">🏢 Partner <span class="count">(218)</span></div>
-            <div class="review-tab" data-rtab="program" onclick="switchReviewTab(this, 'program')">🌿 Program <span class="count">(143)</span></div>
-            <div class="review-tab" data-rtab="specialist" onclick="switchReviewTab(this, 'specialist')">👤 Specialist <span class="count">(218)</span></div>
-          </div>
-
-          <!-- ===== PARTNER PANE (default) ===== -->
-          <div class="public-review-pane active" data-rpane="partner">
-            <div class="review-summary">
-              <div class="review-score-big">4.92</div>
-              <div class="review-distribution">
-                <div class="review-bar-row">⭐ 5 <div class="review-bar-track"><div class="review-bar-fill" style="width:88%"></div></div> 192</div>
-                <div class="review-bar-row">⭐ 4 <div class="review-bar-track"><div class="review-bar-fill" style="width:8%"></div></div> 17</div>
-                <div class="review-bar-row">⭐ 3 <div class="review-bar-track"><div class="review-bar-fill" style="width:3%"></div></div> 6</div>
-                <div class="review-bar-row">⭐ 2 <div class="review-bar-track"><div class="review-bar-fill" style="width:1%"></div></div> 2</div>
-                <div class="review-bar-row">⭐ 1 <div class="review-bar-track"><div class="review-bar-fill" style="width:0.5%"></div></div> 1</div>
-              </div>
-            </div>
-
-            <div style="background:#fff8f3;border:1px solid #ffd9c5;border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;font-size:14px;">
-              <strong>✨ Review Highlights:</strong> Guests consistently highlight <em>deep relaxation</em> (mentioned 187×), <em>welcoming atmosphere</em> (134×), and <em>profound improvement in sleep</em> within 2 nights (94×). 96% would return.
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Sarah K.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇬🇧 EN</span>
-                  <div class="review-author-meta">2 weeks ago · Singapore</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>The Sanctuary's atmosphere is unbeatable — quiet hills, clean shared spaces, beautiful tea garden. Worth coming to Chiang Mai just for Saen Sabai. Will return.</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Min-jun K.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇰🇷 KO</span>
-                  <div class="review-author-meta">1 month ago · Seoul</div>
-                </div>
-                <div class="review-stars">★★★★☆</div>
-              </div>
-              <p>분위기 너무 좋고 직원들 친절합니다 · 주차 공간이 조금 부족한 점이 아쉬워서 4점입니다.</p>
-              <div class="review-translate">🌐 Translate to English</div>
-            </div>
-
-            <div style="text-align:center;margin-top:16px;">
-              <button class="btn btn-outline btn-lg">Show all 218 reviews →</button>
+          <div class="review-summary">
+            <div class="review-score-big">4.92</div>
+            <div class="review-distribution">
+              <div class="review-bar-row">⭐ 5 <div class="review-bar-track"><div class="review-bar-fill" style="width:88%"></div></div> 192</div>
+              <div class="review-bar-row">⭐ 4 <div class="review-bar-track"><div class="review-bar-fill" style="width:8%"></div></div> 17</div>
+              <div class="review-bar-row">⭐ 3 <div class="review-bar-track"><div class="review-bar-fill" style="width:3%"></div></div> 6</div>
+              <div class="review-bar-row">⭐ 2 <div class="review-bar-track"><div class="review-bar-fill" style="width:1%"></div></div> 2</div>
+              <div class="review-bar-row">⭐ 1 <div class="review-bar-track"><div class="review-bar-fill" style="width:0.5%"></div></div> 1</div>
             </div>
           </div>
 
-          <!-- ===== PROGRAM PANE ===== -->
-          <div class="public-review-pane" data-rpane="program" style="display:none;">
-            <div class="review-summary">
-              <div class="review-score-big">4.95</div>
-              <div class="review-distribution">
-                <div class="review-bar-row">⭐ 5 <div class="review-bar-track"><div class="review-bar-fill" style="width:92%"></div></div> 131</div>
-                <div class="review-bar-row">⭐ 4 <div class="review-bar-track"><div class="review-bar-fill" style="width:6%"></div></div> 9</div>
-                <div class="review-bar-row">⭐ 3 <div class="review-bar-track"><div class="review-bar-fill" style="width:1.5%"></div></div> 2</div>
-                <div class="review-bar-row">⭐ 2 <div class="review-bar-track"><div class="review-bar-fill" style="width:0.5%"></div></div> 1</div>
-                <div class="review-bar-row">⭐ 1 <div class="review-bar-track"><div class="review-bar-fill" style="width:0%"></div></div> 0</div>
+          <div class="review-card">
+            <div class="review-head">
+              <div>
+                <span class="review-author">Sarah K.</span>
+                <span class="review-verified">✓ Verified Purchase</span>
+                <span class="review-lang-tag">🇬🇧 EN</span>
+                <div class="review-author-meta">2 weeks ago · Singapore</div>
               </div>
+              <div class="review-stars">★★★★★</div>
             </div>
-
-            <!-- Per-program quick ratings -->
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
-              <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:10px;">
-                <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=80&q=70" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;"/>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">Tibetan Sound Bath Session</div>
-                  <div style="font-size:11px;color:var(--muted);">60 min · ฿1,290</div>
-                </div>
-                <div style="text-align:right;"><div style="font-weight:800;color:var(--primary-dark);font-size:17px;line-height:1;">⭐ 4.95</div><div style="font-size:11px;color:var(--muted);">94 รีวิว</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:10px;">
-                <img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=80&q=70" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;"/>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">Deep Healing Sound + Herbal Steam</div>
-                  <div style="font-size:11px;color:var(--muted);">180 min · ฿3,890</div>
-                </div>
-                <div style="text-align:right;"><div style="font-weight:800;color:var(--primary-dark);font-size:17px;line-height:1;">⭐ 4.97</div><div style="font-size:11px;color:var(--muted);">38 รีวิว</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:10px;">
-                <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=80&q=70" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;"/>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">3-Day Reset Retreat (all-inclusive)</div>
-                  <div style="font-size:11px;color:var(--muted);">3 days · ฿14,500</div>
-                </div>
-                <div style="text-align:right;"><div style="font-weight:800;color:var(--primary-dark);font-size:17px;line-height:1;">⭐ 4.91</div><div style="font-size:11px;color:var(--muted);">11 รีวิว</div></div>
-              </div>
-            </div>
-
-            <div style="background:#fff8f3;border:1px solid #ffd9c5;border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;font-size:14px;">
-              <strong>✨ Review Highlights (Programs):</strong> Tibetan Sound Bath is most praised for <em>bowl tone selection</em> and <em>session flow</em>. Deep Healing stands out for <em>authentic Lanna herbs</em>. Guests note the 3-Day Retreat is <em>life-changing but intense</em>.
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Sarah K.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇬🇧 EN</span>
-                  <div class="review-author-meta">2 weeks ago · 🌿 Tibetan Sound Bath · 60 min</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>Ajarn Niran is incredible. I came stressed from work and left feeling I had reset something deep. The herbal tea after the session is a beautiful touch.</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Wei L.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇨🇳 ZH</span>
-                  <div class="review-author-meta">1 month ago · 🌿 Deep Healing Sound + Herbal Steam</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>三个小时的体验非常值得，特别是草药蒸汽部分。强烈推荐给来清迈旅游的朋友。</p>
-              <div class="review-translate">🌐 Translate to English</div>
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">ปรียา ส.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇹🇭 TH</span>
-                  <div class="review-author-meta">3 สัปดาห์ที่แล้ว · 🌿 3-Day Reset Retreat</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>เป็น 3 วันที่เปลี่ยนชีวิตจริง ๆ ค่ะ สมุนไพรล้านนาแท้ ๆ หาที่ไหนไม่ได้แล้ว นอนหลับสนิทตั้งแต่คืนแรก</p>
-              <div class="review-translate">🌐 Translate to English</div>
-            </div>
-
-            <div style="text-align:center;margin-top:16px;">
-              <button class="btn btn-outline btn-lg">Show all 143 program reviews →</button>
-            </div>
+            <p>The Sanctuary's atmosphere is unbeatable — quiet hills, clean shared spaces, beautiful tea garden. Worth coming to Chiang Mai just for Saen Sabai. Will return.</p>
           </div>
 
-          <!-- ===== SPECIALIST PANE ===== -->
-          <div class="public-review-pane" data-rpane="specialist" style="display:none;">
-            <div class="review-summary">
-              <div class="review-score-big">4.93</div>
-              <div class="review-distribution">
-                <div class="review-bar-row">⭐ 5 <div class="review-bar-track"><div class="review-bar-fill" style="width:90%"></div></div> 196</div>
-                <div class="review-bar-row">⭐ 4 <div class="review-bar-track"><div class="review-bar-fill" style="width:7%"></div></div> 16</div>
-                <div class="review-bar-row">⭐ 3 <div class="review-bar-track"><div class="review-bar-fill" style="width:2%"></div></div> 4</div>
-                <div class="review-bar-row">⭐ 2 <div class="review-bar-track"><div class="review-bar-fill" style="width:1%"></div></div> 1</div>
-                <div class="review-bar-row">⭐ 1 <div class="review-bar-track"><div class="review-bar-fill" style="width:0.5%"></div></div> 1</div>
+          <div class="review-card">
+            <div class="review-head">
+              <div>
+                <span class="review-author">Min-jun K.</span>
+                <span class="review-verified">✓ Verified Purchase</span>
+                <span class="review-lang-tag">🇰🇷 KO</span>
+                <div class="review-author-meta">1 month ago · Seoul</div>
               </div>
+              <div class="review-stars">★★★★☆</div>
             </div>
-
-            <!-- Per-specialist ratings -->
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
-              <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:10px;">
-                <img src="https://i.pravatar.cc/100?img=15" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;"/>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">อาจารย์นิรันดร์ คำพัน</div>
-                  <div style="font-size:11px;color:var(--muted);">หัวหน้า Sound Healer · 12 ปี · EN · TH</div>
-                </div>
-                <div style="text-align:right;"><div style="font-weight:800;color:var(--primary-dark);font-size:17px;line-height:1;">⭐ 4.95</div><div style="font-size:11px;color:var(--muted);">142 รีวิว</div></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg);border-radius:10px;">
-                <img src="https://i.pravatar.cc/100?img=44" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;"/>
-                <div style="flex:1;min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">Mei Lin Zhao</div>
-                  <div style="font-size:11px;color:var(--muted);">สมาธิ · TCM · 8 ปี · EN · ZH · TH</div>
-                </div>
-                <div style="text-align:right;"><div style="font-weight:800;color:var(--primary-dark);font-size:17px;line-height:1;">⭐ 4.89</div><div style="font-size:11px;color:var(--muted);">76 รีวิว</div></div>
-              </div>
-            </div>
-
-            <div style="background:#fff8f3;border:1px solid #ffd9c5;border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;font-size:14px;">
-              <strong>✨ Review Highlights (Specialists):</strong> Ajarn Niran is consistently praised for <em>reading the room</em> and <em>gentle guidance</em>. Mei Lin Zhao stands out for <em>multilingual fluency</em> and <em>TCM expertise</em>.
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Sarah K.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇬🇧 EN</span>
-                  <div class="review-author-meta">2 weeks ago · with Ajarn Niran Khamphan</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>Ajarn Niran reads the room intuitively. He adjusted the bowl tones to my breathing rhythm throughout — felt gently guided the entire session.</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Wei L.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇨🇳 ZH</span>
-                  <div class="review-author-meta">1 month ago · with Mei Lin Zhao</div>
-                </div>
-                <div class="review-stars">★★★★★</div>
-              </div>
-              <p>老师专业 中文交流完全没问题 · TCM 把脉精准 给出的疗后保养建议非常实用。</p>
-              <div class="review-translate">🌐 Translate to English</div>
-            </div>
-
-            <div class="review-card">
-              <div class="review-head">
-                <div>
-                  <span class="review-author">Min-jun K.</span>
-                  <span class="review-verified">✓ Verified Purchase</span>
-                  <span class="review-lang-tag">🇰🇷 KO</span>
-                  <div class="review-author-meta">2 months ago · with Ajarn Niran Khamphan</div>
-                </div>
-                <div class="review-stars">★★★★☆</div>
-              </div>
-              <p>치앙마이 여행 중 가장 기억에 남는 경험이었습니다. 4점인 이유는 한국어 가이드가 아직 없어서요 — 하지만 영어로도 충분히 따라갈 수 있었어요.</p>
-              <div class="review-translate">🌐 Translate to English</div>
-            </div>
-
-            <div style="text-align:center;margin-top:16px;">
-              <button class="btn btn-outline btn-lg">Show all 218 specialist reviews →</button>
-            </div>
+            <p>분위기 너무 좋고 직원들 친절합니다 · 주차 공간이 조금 부족한 점이 아쉬워서 4점입니다.</p>
+            <div class="review-translate">🌐 Translate to English</div>
           </div>
 
+          <div style="text-align:center;margin-top:16px;">
+            <button class="btn btn-outline btn-lg">Show all 218 reviews →</button>
+          </div>
         </div>
       </div>
 
-      <!-- Sticky booking panel -->
+      <!-- Sticky booking panel (Agoda-style summary card — populated by renderPartnerSidebar()) -->
       <aside>
-        <div class="booking-panel">
-          <div class="bp-price-row">
-            <div>
-              <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">From</div>
-              <div class="bp-price">฿1,290 <small>/ person</small></div>
+        <div class="booking-panel" style="padding:18px;">
+          <!-- Header: title (LEFT) + thumbnail (RIGHT) -->
+          <div style="display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px;">
+            <div id="psbTitle" style="flex:1;font-size:15px;font-weight:700;color:var(--text);line-height:1.4;">
+              Tibetan Sound Bath Session — 60 min
             </div>
-            <div style="text-align:right;">
-              <div style="font-size:13px;font-weight:700;">⭐ 4.92</div>
-              <div style="font-size:11px;color:var(--muted);">218 reviews</div>
-            </div>
-          </div>
-          <div class="bp-label">Program</div>
-          <select class="bp-field"><option>Tibetan Sound Bath — 60 min · ฿1,290</option><option>Deep Healing + Steam — 180 min · ฿3,890</option><option>3-Day Reset Retreat · ฿14,500</option></select>
-          <div class="bp-label">Date · Guests</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-            <input class="bp-field" type="date" value="2026-05-20" style="margin:0;"/>
-            <select class="bp-field" style="margin:0;"><option>2 people</option><option>1</option><option>3</option><option>4</option></select>
-          </div>
-          <button class="btn btn-primary btn-lg btn-block" onclick="openBooking(101)" data-i18n="partner.check">Check availability →</button>
-          <div style="margin-top:14px;font-size:12px;color:var(--muted);text-align:center;">
-            🛡 Reserve now, pay later · Free cancellation 24h
-          </div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BOOKING PAGE ============ -->
-<section class="page" data-page="booking">
-  <div class="container" style="padding-top:16px;">
-    <a onclick="showPage('partner')" class="agd-back" data-i18n="booking.back">← Back to property</a>
-  </div>
-
-  <!-- Gallery hero (Agoda style) -->
-  <div class="container">
-    <div class="agd-gallery">
-      <div class="agd-main"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=1200&q=80" alt=""/></div>
-      <div><img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&q=80" alt=""/></div>
-      <div><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=600&q=80" alt=""/></div>
-      <div><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=600&q=80" alt=""/></div>
-      <div class="agd-gallery-more"><img src="https://images.unsplash.com/photo-1532798442725-41036acc7489?w=600&q=80" alt=""/></div>
-    </div>
-  </div>
-
-  <!-- Title + actions -->
-  <div class="container">
-    <div class="agd-title-row">
-      <div style="min-width:0;flex:1;">
-        <div class="agd-prop-badges">
-          <span class="agd-badge-verified">✓ VERIFIED PARTNER</span>
-          <span class="agd-badge-popular">🔥 BOOKED 3 TIMES TODAY</span>
-        </div>
-        <h1 class="agd-prop-title">Tibetan Sound Bath Session</h1>
-        <div class="agd-prop-meta">
-          <span class="agd-score-badge">4.92</span>
-          <span class="agd-stars">★★★★★</span>
-          <span class="agd-reviews">218 verified reviews</span>
-          <span>· 📍 Saen Sabai Sanctuary, Mae Rim, Chiang Mai</span>
-        </div>
-        <div class="agd-prop-features" style="margin-top:10px;">
-          <span>⏱ 60 minutes</span>
-          <span>👥 Group up to 8</span>
-          <span>🟢 Live availability</span>
-          <span>🛡 Free cancellation*</span>
-          <span>🌐 EN · TH · ZH</span>
-        </div>
-      </div>
-      <div class="agd-title-actions">
-        <button type="button" class="agd-icon-btn" onclick="this.classList.toggle('saved');this.firstChild.textContent=this.classList.contains('saved')?'❤️ Saved':'♡ Save';">♡ Save</button>
-        <button type="button" class="agd-icon-btn">↗ Share</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Anchor tab nav -->
-  <div class="agd-tab-nav">
-    <div class="container">
-      <div class="agd-tab-nav-inner" id="bookingTabNav">
-        <a href="#overview" class="agd-tab active">Overview</a>
-        <a href="#whats-included" class="agd-tab">What's included</a>
-        <a href="#booking-options" class="agd-tab">Select option</a>
-        <a href="#reviews" class="agd-tab">Reviews</a>
-        <a href="#location" class="agd-tab">Location</a>
-        <a href="#faq" class="agd-tab">FAQ</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="checkout-layout">
-      <div>
-        <!-- Overview / About -->
-        <div class="agd-section" id="overview">
-          <h3>About this experience</h3>
-          <p>Immerse in a 60-minute <strong>Tibetan Sound Bath</strong> at Saen Sabai Sanctuary — a multi-award winning wellness studio nestled in the foothills of Mae Rim. Trained sound therapists guide you through layered resonance from Himalayan singing bowls, gongs, and chimes, calibrated to slow brain waves and release deep-seated tension.</p>
-          <p>Sessions are limited to 8 guests so each participant receives personal attention. Bring only yourself — mats, bolsters, blankets, and locally-grown herbal tea are provided. The studio is open-air with natural acoustics tuned by the surrounding bamboo grove.</p>
-        </div>
-
-        <!-- Highlights -->
-        <div class="agd-section">
-          <h3>Highlights</h3>
-          <div class="agd-highlights">
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">🌙</div>
-              <div class="agd-highlight-text"><strong>Better Sleep</strong>Deep relaxation techniques that support quality sleep for nights afterward</div>
-            </div>
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">😌</div>
-              <div class="agd-highlight-text"><strong>Stress Relief</strong>Measurable cortisol reduction reported by 96% of returning guests</div>
-            </div>
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">🧘</div>
-              <div class="agd-highlight-text"><strong>Mind Clarity</strong>Reset mental focus — clearer decision-making for days after</div>
-            </div>
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">🏆</div>
-              <div class="agd-highlight-text"><strong>Award-winning studio</strong>Chiang Mai Wellness Award 2025 · Public Health Std. certified</div>
-            </div>
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">🌐</div>
-              <div class="agd-highlight-text"><strong>Multilingual</strong>Sessions guided in Thai, English, and Mandarin</div>
-            </div>
-            <div class="agd-highlight-item">
-              <div class="agd-highlight-icon">🌿</div>
-              <div class="agd-highlight-text"><strong>All-inclusive setup</strong>Mat, bolster, blanket, eye pillow, and welcome herbal tea</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- What's included -->
-        <div class="agd-section" id="whats-included">
-          <h3>What's included</h3>
-          <div class="agd-included-grid">
-            <div>
-              <div class="agd-included-head ok">INCLUDED</div>
-              <ul class="agd-included-list">
-                <li>60-minute Tibetan sound bath session</li>
-                <li>Certified instructor (TH/EN/ZH)</li>
-                <li>Mat, bolster, blanket &amp; eye pillow</li>
-                <li>Welcome herbal tea (locally grown)</li>
-                <li>Locker storage during session</li>
-                <li>Pre-session wellness brief</li>
-                <li>Free WiFi in lounge area</li>
-              </ul>
-            </div>
-            <div>
-              <div class="agd-included-head no">NOT INCLUDED</div>
-              <ul class="agd-included-list not">
-                <li>Hotel pickup / drop-off</li>
-                <li>Meals or full-course snacks</li>
-                <li>Photography service during session</li>
-                <li>Personal hygiene items</li>
-                <li>Spa add-ons (book separately)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Important information -->
-        <div class="agd-section">
-          <h3>Important information</h3>
-          <div class="agd-important">
-            <ul>
-              <li>Wear <strong>comfortable, loose-fitting clothing</strong>. Changing rooms are available on-site.</li>
-              <li>Please <strong>arrive 10 minutes early</strong> for orientation. Late arrivals cannot be admitted after the session starts.</li>
-              <li><strong>Not suitable for:</strong> pregnancies in 1st trimester, those with pacemakers (consult organizer first).</li>
-              <li>Mobile phones must be set to <strong>silent</strong> and stored in lockers during the session.</li>
-              <li>Minimum age: <strong>12 years old</strong>. Under 18 must be accompanied by a guardian.</li>
-              <li>Service in <strong>Thai, English, Mandarin</strong>. Other languages on request (subject to availability).</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Booking options: Date + Time + Tier -->
-        <div class="agd-section" id="booking-options">
-          <h3>Select date &amp; option <span class="agd-section-pill">🟢 Live · sync 30s</span></h3>
-
-          <div class="agd-info-strip">
-            <span>⏱ <span data-i18n="booking.window.min">Min lead</span>: <strong data-i18n="booking.window.min.val">6 hours</strong></span>
-            <span>📅 <span data-i18n="booking.window.max">Window</span>: <strong data-i18n="booking.window.max.val">60 days</strong></span>
-            <span>🟢 <span data-i18n="booking.window.avail">Availability</span>: <strong data-i18n="booking.window.avail.val">Real-time</strong></span>
-          </div>
-
-          <div class="booking-date-time-grid" style="margin-top:8px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start;margin-bottom:22px;">
-            <div>
-              <label style="display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:8px;" data-i18n="booking.step1">📅 Select date</label>
-              <div class="month-cal-wrap" id="bookingCalendar">
-                <div class="month-cal-head">
-                  <h4 id="bookingCalLabel">—</h4>
-                  <div class="month-cal-nav">
-                    <button type="button" id="bookingCalPrev" onclick="changeBookingMonth(-1)" title="เดือนก่อนหน้า">‹</button>
-                    <button type="button" id="bookingCalNext" onclick="changeBookingMonth(1)" title="เดือนถัดไป">›</button>
-                  </div>
-                </div>
-                <div class="month-cal-grid" id="bookingCalDows"></div>
-                <div class="month-cal-grid" id="bookingCalCells"></div>
-                <div style="margin-top:10px;display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap;">
-                  <span><span class="avail-dot high" style="display:inline-block;vertical-align:middle;margin-right:4px;"></span>มีรอบให้จอง</span>
-                  <span><span class="avail-dot none" style="display:inline-block;vertical-align:middle;margin-right:4px;"></span>ไม่มีรอบ / นอก window</span>
-                </div>
-              </div>
-            </div>
-            <div>
-              <label style="display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:8px;">⏰ Select time slot</label>
-              <select id="bookingTimeSelect" onchange="onBookingTimeSelect(this)"
-                      style="width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-weight:600;background:white;cursor:pointer;">
-                <option value="" disabled selected>-- เลือกวันก่อน --</option>
-              </select>
-              <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;" id="bookingSlotHint">
-                📅 วัน/รอบ ที่แสดงมาจากตารางเวลาที่พาร์ตเนอร์ตั้งไว้ · ระบบ sync ทุก 30 วินาที · จองล่วงหน้าได้ 6 ชม. – 60 วัน
-              </p>
-              <p style="font-size:13px;color:var(--text-soft);margin-top:8px;">
-                เลือกแล้ว: <strong id="selectedSlotLabel">— กรุณาเลือกวันและรอบ —</strong>
-              </p>
+            <div style="flex:0 0 70px;width:70px;height:70px;border-radius:8px;overflow:hidden;background:#eee;">
+              <img id="psbThumb" src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=300&q=80" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"/>
             </div>
           </div>
 
-          <h4 style="font-size:15px;font-weight:800;margin:6px 0 6px;" data-i18n="booking.step2">Choose your option</h4>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;" data-i18n="booking.policy.note">Cancellation policy is locked at booking. Lower flexibility = lower price.</p>
-
-          <div class="agd-tier-table tier-list">
-            <div class="tier-option agd-tier-row" onclick="selectTier(this, 'flexible', 1490)">
-              <div>
-                <div class="agd-tier-name">
-                  <span data-i18n="tier.flex">Flexible</span>
-                  <span class="agd-tier-ribbon" data-i18n="tier.recommended">RECOMMENDED</span>
-                </div>
-                <ul class="agd-tier-policy">
-                  <li>Free cancellation up to <strong>24 hours</strong> before</li>
-                  <li>Full refund — no penalty</li>
-                  <li>Date change allowed once</li>
-                </ul>
-              </div>
-              <div class="agd-tier-side">
-                <div class="agd-tier-price-amount">฿1,490</div>
-                <div class="agd-tier-delta" data-i18n="tier.flex.delta">Maximum flexibility</div>
-                <button type="button" class="agd-select-btn">SELECT</button>
-              </div>
-            </div>
-
-            <div class="tier-option agd-tier-row selected" onclick="selectTier(this, 'semi', 1390)">
-              <div>
-                <div class="agd-tier-name">
-                  <span data-i18n="tier.semi">Semi-Flexible</span>
-                </div>
-                <ul class="agd-tier-policy">
-                  <li>Free cancellation up to <strong>7 days</strong> before</li>
-                  <li>Full refund if cancelled in time</li>
-                  <li class="no">No date change after booking</li>
-                </ul>
-              </div>
-              <div class="agd-tier-side">
-                <div class="agd-tier-price-amount">฿1,390</div>
-                <div class="agd-tier-delta save" data-i18n="tier.semi.delta">Save ฿100</div>
-                <button type="button" class="agd-select-btn">SELECT</button>
-              </div>
-            </div>
-
-            <div class="tier-option agd-tier-row" onclick="selectTier(this, 'best', 1290)">
-              <div>
-                <div class="agd-tier-name">
-                  <span data-i18n="tier.best">Best Price</span>
-                  <span class="agd-tier-ribbon cheap" data-i18n="tier.cheapest">CHEAPEST</span>
-                </div>
-                <ul class="agd-tier-policy">
-                  <li class="no">Non-refundable</li>
-                  <li class="no">No date change</li>
-                  <li>Best deal if your plans are firm</li>
-                </ul>
-              </div>
-              <div class="agd-tier-side">
-                <div class="agd-tier-price-amount">฿1,290</div>
-                <div class="agd-tier-delta save" data-i18n="tier.best.delta">Save ฿200</div>
-                <button type="button" class="agd-select-btn">SELECT</button>
-              </div>
-            </div>
+          <!-- Date + Time -->
+          <div style="font-size:13px;color:var(--text);margin-bottom:6px;">
+            วันที่: <span id="psbDate">20 พ.ค. 2569</span>
+          </div>
+          <div style="font-size:13px;color:var(--text);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+            เวลา: <span id="psbTime">14:00</span>
           </div>
 
-          <div class="tier-policy-callout" id="tierCallout">
-            <div class="tier-policy-icon">🛡</div>
-            <div class="tier-policy-text">
-              <strong id="tierCalloutTitle">Semi-Flexible — Free cancellation until May 13, 2026</strong>
-              <div id="tierCalloutBody">Cancel for free anytime before <span class="tier-policy-deadline">May 13, 2026 · 14:00</span> (7 days before activity). After this deadline, the booking becomes non-refundable.</div>
-              <div style="margin-top:6px;color:var(--muted);font-size:12px;">📧 Full cancellation policy will be included in your confirmation email.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Reviews -->
-        <div class="agd-section" id="reviews">
-          <h3>Guest reviews <span class="agd-section-pill">218 verified reviews</span></h3>
-          <div class="agd-reviews-summary">
-            <div class="agd-review-score-big">
-              <div class="num">4.92</div>
-              <div class="label">Exceptional</div>
-              <div class="count">218 reviews</div>
-            </div>
-            <div class="agd-review-bars">
-              <div class="agd-review-bar"><span>Atmosphere</span><div class="bar"><div style="width:99%;"></div></div><span class="val">5.0</span></div>
-              <div class="agd-review-bar"><span>Instructor</span><div class="bar"><div style="width:98%;"></div></div><span class="val">4.9</span></div>
-              <div class="agd-review-bar"><span>Cleanliness</span><div class="bar"><div style="width:97%;"></div></div><span class="val">4.9</span></div>
-              <div class="agd-review-bar"><span>Value for money</span><div class="bar"><div style="width:93%;"></div></div><span class="val">4.7</span></div>
-              <div class="agd-review-bar"><span>Booking process</span><div class="bar"><div style="width:96%;"></div></div><span class="val">4.8</span></div>
-            </div>
+          <!-- นักเดินทาง -->
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text);margin-bottom:10px;">
+            <span>นักเดินทาง</span>
+            <span id="psbPriceLine">฿ 1,290 X 2</span>
           </div>
 
-          <div class="agd-review-samples">
-            <div class="agd-review-sample">
-              <div class="head"><strong>Sarah K.</strong> · Singapore · <span class="stars">★★★★★</span> · 2 weeks ago · ✓ Verified</div>
-              <p>"The 5-day sound bath retreat completely shifted how I sleep. I came for stress but found so much more. Ajarn Niran reads the room beautifully — the session flow was unmatched."</p>
-            </div>
-            <div class="agd-review-sample">
-              <div class="head"><strong>ปรียา ส.</strong> · กรุงเทพฯ · <span class="stars">★★★★★</span> · 1 month ago · ✓ Verified</div>
-              <p>"คุณภาพระดับสปาห้าดาว แต่ในบรรยากาศแบบล้านนาแท้ๆ จองง่ายผ่านมือถือ ใบเสร็จส่งมาในอีเมลทันที พนักงานเป็นกันเองมาก"</p>
-            </div>
-            <div class="agd-review-sample">
-              <div class="head"><strong>Wei L.</strong> · Shanghai · <span class="stars">★★★★★</span> · 1 month ago · ✓ Verified</div>
-              <p>"清迈的瑜伽体验非常棒，老师讲中文，可以用支付宝付款，强烈推荐！The bowl tone selection was incredible."</p>
-            </div>
+          <!-- Discount badge + strikethrough original price -->
+          <div id="psbDiscountRow" style="text-align:right;margin-bottom:10px;">
+            <span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">ลด 10%</span>
+            <span style="text-decoration:line-through;color:var(--muted);font-size:13px;">฿ 2,866</span>
           </div>
 
-          <div style="margin-top:14px;text-align:center;">
-            <a class="agd-icon-btn">See all 218 reviews →</a>
+          <!-- ยอดรวม (red/coral) -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text);">ยอดรวม:</span>
+            <span id="psbTotal" style="font-size:22px;font-weight:800;color:var(--coral);">฿ 2,580</span>
           </div>
-        </div>
 
-        <!-- Location -->
-        <div class="agd-section" id="location">
-          <h3>Location</h3>
-          <div class="agd-map-placeholder">
-            <div class="agd-map-roads"></div>
-            <span class="agd-map-pin">📍</span>
-          </div>
-          <div class="agd-location-meta">
-            <span>📍 <strong>Saen Sabai Sanctuary</strong>, 88 Mae Rim-Samoeng Rd, Mae Rim, Chiang Mai 50180</span>
-            <span>🚗 25 min from Chiang Mai Old City</span>
-            <span>🚖 Grab/Taxi: ~฿250 one-way</span>
-            <span>🅿️ Free parking on-site</span>
-          </div>
-        </div>
-
-        <!-- FAQ -->
-        <div class="agd-section" id="faq">
-          <h3>Frequently asked questions</h3>
-          <div class="agd-faq">
-            <div class="agd-faq-item open" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">Do I need any prior meditation or yoga experience?</div>
-              <div class="agd-faq-a">No experience required. The instructor adapts the session to all levels, from complete beginners to experienced practitioners. Just come with an open mind and comfortable clothing.</div>
-            </div>
-            <div class="agd-faq-item" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">What should I bring?</div>
-              <div class="agd-faq-a">Just yourself — and arrive in comfortable, loose clothing. We provide the mat, bolster, blanket, eye pillow, and welcome herbal tea. Bring a refillable water bottle if you like (free refill station on-site).</div>
-            </div>
-            <div class="agd-faq-item" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">Can I cancel or change my booking?</div>
-              <div class="agd-faq-a">Cancellation policy depends on the tier you choose. <strong>Flexible</strong> = free cancel up to 24h before. <strong>Semi-Flexible</strong> = free cancel up to 7 days before. <strong>Best Price</strong> = non-refundable. See "Select option" section above for full details.</div>
-            </div>
-            <div class="agd-faq-item" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">Is photography allowed during the session?</div>
-              <div class="agd-faq-a">Photography is not allowed during the session to preserve the meditative atmosphere. Photos may be taken in the lobby and outdoor lounge area. A complimentary group photo can be arranged before or after the session on request.</div>
-            </div>
-            <div class="agd-faq-item" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">What languages are supported?</div>
-              <div class="agd-faq-a">Sessions are conducted in Thai, English, or Mandarin. Korean instruction can be arranged on request (subject to specialist availability — please contact us at least 48 hours in advance).</div>
-            </div>
-            <div class="agd-faq-item" onclick="this.classList.toggle('open')">
-              <div class="agd-faq-q">How do I get there?</div>
-              <div class="agd-faq-a">The sanctuary is about 25 minutes by car from Chiang Mai Old City. Grab/Bolt taxis are widely available (≈฿250 one-way). Free parking is available on-site. We do not currently offer hotel pickup.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticky right summary (Agoda style) -->
-      <aside>
-        <div class="summary-card agd-summary">
-          <div class="agd-summary-head">
-            <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=80" alt=""/>
-            <div>
-              <div class="agd-sum-title">Tibetan Sound Bath Session</div>
-              <div class="agd-sum-meta">
-                <span class="agd-score-mini">4.92</span>
-                <span>Saen Sabai · 60 min · ✓ Verified</span>
-              </div>
-            </div>
-          </div>
-          <div class="agd-summary-body">
-            <div class="summary-row"><span data-i18n="booking.date">Date</span><strong>May 20, 2026</strong></div>
-            <div class="summary-row"><span data-i18n="booking.time">Time</span><strong>14:00 (60 min)</strong></div>
-            <div class="summary-row"><span data-i18n="booking.guests">Guests</span><strong>2 adults</strong></div>
-            <div class="summary-row"><span data-i18n="booking.tier">Tier</span><strong id="summaryTier">Semi-Flexible</strong></div>
-          </div>
-          <div class="agd-summary-price">
-            <div class="agd-price-line"><span>2 × ฿1,390</span><span>฿2,780</span></div>
-            <div class="agd-price-line"><span>Original price</span><span style="text-decoration:line-through;">฿2,980</span></div>
-            <div class="summary-total"><span data-i18n="booking.subtotal">Total</span><span id="summarySubtotal">฿2,780</span></div>
-            <div class="agd-price-savings">💰 You save ฿200 with this tier</div>
-          </div>
-          <div class="agd-summary-cta">
-            <button class="agd-book-btn" onclick="showPage('checkout')" data-i18n="booking.continue">Continue to payment →</button>
-            <div class="agd-trust-row">
-              <span>🔒 Secure payment</span>
-              <span>✓ Best price guaranteed</span>
-            </div>
-            <div class="agd-urgency">⚠ Only 4 slots left at this price · 8 viewing now</div>
-          </div>
+          <!-- CTA → checkout -->
+          <button onclick="agdpNext()" style="display:block;width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
+            ขั้นตอนต่อไป
+          </button>
         </div>
       </aside>
     </div>
@@ -5924,7 +5051,7 @@ a { color: inherit; text-decoration: none; }
 <!-- ============ CHECKOUT PAGE ============ -->
 <section class="page" data-page="checkout">
   <div class="container" style="padding-top:24px;">
-    <a onclick="showPage('booking')" style="font-size:13px;color:var(--muted);cursor:pointer;" data-i18n="checkout.back">← Back</a>
+    <a onclick="showPage('partner')" style="font-size:13px;color:var(--muted);cursor:pointer;" data-i18n="checkout.back">← Back</a>
   </div>
   <div class="container">
     <div class="checkout-layout">
@@ -5967,17 +5094,6 @@ a { color: inherit; text-decoration: none; }
         <div class="checkout-step">
           <h3><span class="step-num">2</span> <span data-i18n="checkout.step.payment">Choose payment method</span></h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;" data-i18n="checkout.pay.note">PCI DSS compliant · End-to-end encrypted · Auto Tax Invoice issued after payment</p>
-
-          <!-- Currency Switcher -->
-          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-soft);margin-bottom:8px;" data-i18n="checkout.pay.currency">💱 Pay in your currency</div>
-          <div class="currency-switcher" id="currencySwitcher">
-            <div class="currency-option active" data-c="THB" onclick="setCurrency('THB')">🇹🇭 THB <small style="opacity:0.7;font-weight:500;">Default</small></div>
-            <div class="currency-option" data-c="USD" onclick="setCurrency('USD')">🇺🇸 USD</div>
-            <div class="currency-option" data-c="CNY" onclick="setCurrency('CNY')">🇨🇳 CNY</div>
-          </div>
-          <div class="currency-rate-note" id="currencyRateNote">
-            <span>ℹ️</span><span>Exchange rate: 1 USD = ฿36.50 · 1 CNY = ฿5.05 · Locked at payment time</span>
-          </div>
 
           <!-- Group: Thai Payment Methods -->
           <div class="payment-group">
@@ -6054,20 +5170,6 @@ a { color: inherit; text-decoration: none; }
             </div>
           </div>
 
-          <!-- Future gateways -->
-          <div class="future-gateways">
-            <strong data-i18n="checkout.pay.future">🔮 More gateways coming soon</strong><br/>
-            <span>Architecture supports adding new payment providers without core system changes</span>
-            <div class="future-icons">
-              <span title="Apple Pay">🍎</span>
-              <span title="Google Pay">🅖</span>
-              <span title="Stripe">S</span>
-              <span title="Omise">O</span>
-              <span title="2C2P">2</span>
-              <span title="Buy Now Pay Later">BNPL</span>
-            </div>
-          </div>
-
           <!-- Payment Detail Panel (expands based on selection) -->
           <div class="payment-detail-wrap show" id="paymentDetailWrap">
             <div class="payment-detail-panel" id="paymentDetailPanel">
@@ -6108,35 +5210,80 @@ a { color: inherit; text-decoration: none; }
       </div>
 
       <aside>
+        <!-- Booking summary (Agoda-style info card) -->
+        <div class="bsc-card">
+          <h4 class="bsc-title">สรุปข้อมูลการจอง</h4>
+
+          <div class="bsc-section">
+            <div class="bsc-section-label">🏨 สถานที่ท่องเที่ยว <span class="bsc-section-loc">(เชียงใหม่)</span></div>
+            <div class="bsc-place">
+              <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=80" alt=""/>
+              <div class="bsc-place-meta">
+                <div class="bsc-place-name">Tibetan Sound Bath Session — 60 min</div>
+                <div class="bsc-place-rating">★ <strong>4.92</strong> · 218 รีวิว</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bsc-divider"></div>
+
+          <div class="bsc-row">
+            <span class="bsc-row-ico">📅</span>
+            <span>พ., 20 พ.ค. 2569 · 14:00 น.</span>
+          </div>
+
+          <div class="bsc-divider"></div>
+
+          <div class="bsc-program-block">
+            <div class="bsc-program-name">เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที พร้อมชาสมุนไพรต้อนรับ</div>
+            <div class="bsc-travelers">👤 นักเดินทาง: 2 คน</div>
+            <ul class="bsc-included">
+              <li>ผู้เชี่ยวชาญที่ได้รับการรับรอง</li>
+              <li>ขันธ์ขับเสียงทิเบตของแท้</li>
+              <li>ชาสมุนไพร welcome herbal tea</li>
+              <li>เสื่อ · หมอน · กลิ่นอโรมา</li>
+              <li>ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi</li>
+            </ul>
+          </div>
+
+          <a class="bsc-readmore" onclick="openOfferDetailsModal()">อ่านเพิ่มเติม →</a>
+        </div>
+
         <div class="summary-card">
-          <h4 data-i18n="checkout.summary.title">Order summary</h4>
-          <div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">
-            <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=80" style="width:64px;height:64px;border-radius:8px;object-fit:cover;"/>
-            <div style="font-size:13px;">
-              <div style="font-weight:700;line-height:1.3;">Tibetan Sound Bath</div>
-              <div style="color:var(--muted);margin-top:2px;">May 20, 14:00</div>
-              <div style="color:var(--muted);">Semi-Flexible (7-day cancel)</div>
+          <h4 style="margin:0 0 16px;font-size:16px;font-weight:700;border:none;padding:0;">รายละเอียดราคา</h4>
+
+          <!-- Program line: title + meta + price -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;margin-bottom:14px;">
+            <div style="flex:1;min-width:0;">
+              <div style="color:var(--text);line-height:1.4;">Tibetan Sound Bath Session — 60 min</div>
+              <div style="color:var(--muted);font-size:12px;margin-top:4px;">20 พ.ค. · นักท่องเที่ยว <span id="checkoutGuestLabel">2</span> คน</div>
             </div>
+            <div id="checkoutSubtotal" style="font-weight:600;color:var(--text);white-space:nowrap;">฿2,780</div>
           </div>
 
-          <!-- Guest count stepper -->
-          <div class="guest-stepper-row">
-            <div class="guest-stepper-info">
-              <div class="guest-stepper-label">👥 <span data-i18n="checkout.guests.label">จำนวนผู้เข้าร่วม</span></div>
-              <div class="guest-stepper-hint" data-i18n="checkout.guests.hint">ปรับได้ขั้นต่ำ 1 · สูงสุด 10 คน</div>
+          <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+
+          <!-- Subtotal w/ strikethrough original -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;">
+            <div>
+              <div style="color:var(--text);">ราคารวมทั้งสิ้น</div>
+              <div style="color:var(--muted);font-size:11px;margin-top:2px;">รวมภาษีและค่าธรรมเนียม</div>
             </div>
-            <div class="guest-stepper">
-              <button type="button" class="gs-btn" id="gsMinus" onclick="setCheckoutGuests(-1)" aria-label="ลด">−</button>
-              <span class="gs-val" id="gsValue">2</span>
-              <button type="button" class="gs-btn" onclick="setCheckoutGuests(1)" aria-label="เพิ่ม">+</button>
-            </div>
+            <div id="checkoutOrigPrice" style="text-decoration:line-through;color:var(--muted);white-space:nowrap;">฿3,088</div>
           </div>
 
-          <div class="summary-row"><span>Program × <span id="checkoutGuestLabel">2</span></span><span id="checkoutSubtotal">฿2,780</span></div>
-          <div class="summary-row muted"><span>Currency</span><span>THB (default)</span></div>
-          <div class="summary-row" id="feeRow" style="display:none;"><span class="fee">Credit card fee (3%)</span><span class="fee" id="feeAmount">฿0</span></div>
-          <div class="summary-total"><span data-i18n="checkout.total">Total</span><span id="totalAmount">฿2,780</span></div>
-          <button class="btn btn-primary btn-lg btn-block" id="payBtn" style="margin-top:18px;" onclick="confirmBooking()">Pay ฿2,780 securely →</button>
+          <!-- Fee row (only shows for card payment) -->
+          <div class="summary-row" id="feeRow" style="display:none;margin-top:10px;"><span class="fee">Credit card fee (3%)</span><span class="fee" id="feeAmount">฿0</span></div>
+
+          <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+
+          <!-- Grand total (Coral, large) -->
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="font-size:14px;font-weight:700;color:var(--text);">จำนวนเงินทั้งหมดที่ต้องชำระ</div>
+            <div id="totalAmount" style="font-size:22px;font-weight:800;color:var(--coral);white-space:nowrap;">฿2,780</div>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="payBtn" style="margin-top:18px;" onclick="confirmBooking()">ชำระเงิน →</button>
           <div style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5;">
             By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.
           </div>
@@ -9171,8 +8318,57 @@ a { color: inherit; text-decoration: none; }
 
 </main>
 
+<!-- ============ PROGRAM DETAILS DRAWER (right side, partner page) ============ -->
+<div class="agdp-drawer-backdrop" id="agdpDrawerBackdrop" onclick="closeProgramDrawer()">
+  <aside class="agdp-drawer" onclick="event.stopPropagation()">
+    <header class="agdp-drawer-header">
+      <h3>รายละเอียด</h3>
+      <button class="agdp-drawer-close" onclick="closeProgramDrawer()" title="ปิด">✕</button>
+    </header>
+    <div class="agdp-drawer-body" id="agdpDrawerBody">
+      <!-- populated by openProgramDrawer() -->
+    </div>
+  </aside>
+</div>
+
 <!-- ============ ADMIN: TOAST / CONFIRM / EDIT / VIEW ============ -->
 <div class="toast-container" id="toastContainer"></div>
+
+<!-- Offer Details modal (from Booking Summary "อ่านเพิ่มเติม") -->
+<div class="modal-backdrop" id="offerDetailsModal" onclick="if(event.target===this)closeOfferDetailsModal()">
+  <div class="modal" style="max-width:600px;padding:28px 32px;">
+    <span class="modal-close" onclick="closeOfferDetailsModal()">×</span>
+    <h2 style="font-size:22px;margin-bottom:18px;">รายละเอียดข้อเสนอ</h2>
+
+    <div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:6px;">
+      เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที + welcome herbal tea
+    </div>
+    <div style="font-size:13px;color:var(--text-soft);margin-bottom:14px;">
+      นักท่องเที่ยว: <strong style="color:var(--text);">2 คน</strong>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:10px 14px;background:var(--bg);border-radius:8px;margin-bottom:18px;">
+      <span>📅</span><strong>พ., 20 พ.ค. 2569 · 14:00 น.</strong>
+    </div>
+
+    <ul class="bsc-included" style="font-size:13px;">
+      <li>เซสชั่นนำโดย Ajarn Niran Khamphan (Lead Sound Healer · 12 ปี)</li>
+      <li>ผู้เชี่ยวชาญที่ได้รับการรับรอง IICT / Yoga Alliance</li>
+      <li>ขันธ์ขับเสียงทิเบตของแท้ · หล่อด้วยมือตามภูมิปัญญาโลหะ 7 ชนิด</li>
+      <li>ชาสมุนไพร welcome herbal tea ก่อน–หลังเซสชั่น</li>
+      <li>กลิ่นอโรมา + อโรมาบำบัด</li>
+      <li>เสื่อ · หมอน · ผ้าห่ม · ผ้าปิดตา</li>
+      <li>ห้องน้ำสะอาด · ที่จอดรถฟรี · Free WiFi</li>
+      <li>ประกันภัยกลุ่มระหว่างเซสชั่น</li>
+      <li>คำแนะนำการดูแลตัวเองหลังเซสชั่น (PDF · 4 ภาษา)</li>
+      <li>ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น</li>
+    </ul>
+
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.6;">
+      💡 ไม่รวม: ค่ารถรับ-ส่งจากที่พัก · ทิปและสินน้ำใจ · ค่าใช้จ่ายส่วนตัวอื่นๆ
+    </div>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="confirmModal">
   <div class="modal confirm-modal">
@@ -11213,65 +10409,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
   </div>
 </div>
 
-<!-- ============ LANGUAGE COVERAGE BANNER ============ -->
-<div class="lang-coverage-banner" id="coverageBanner">
-  <span class="lcb-close" onclick="document.getElementById('coverageBanner').classList.remove('show');">×</span>
-  <div class="lcb-head">🌐 <span id="cbHead">Translation coverage</span></div>
-  <div class="lcb-body" id="cbBody"></div>
-  <div class="lcb-progress"><div class="lcb-progress-fill" id="cbFill"></div></div>
-</div>
-
-<!-- ============ CHATBOT WIDGET ============ -->
-<button class="chat-fab" onclick="toggleChat()">
-  <span class="chat-pulse"></span>
-  💬
-</button>
-<div class="chat-panel" id="chatPanel">
-  <div class="chat-header">
-    <div class="chat-avatar">🤖</div>
-    <div class="chat-header-info">
-      <h4>Wellness Assistant</h4>
-      <div class="status" id="chatStatus"><span class="status-dot"></span> <span id="chatStatusText">Loading…</span></div>
-    </div>
-    <span class="chat-close" onclick="toggleChat()">×</span>
-  </div>
-
-  <!-- Service Hours Banner (dynamic) -->
-  <div class="chat-service-banner" id="chatServiceBanner">
-    <span class="dot-anim"></span><span id="chatServiceBannerText">Human Agent online · Avg response 8 min · SLA 15 min</span>
-  </div>
-
-  <!-- Channel Switcher: continue on LINE/WhatsApp/WeChat -->
-  <div class="chat-channel-switcher">
-    <span>Continue in:</span>
-    <span class="chat-channel-btn" onclick="alert('Opening LINE @wellnaya')"><span class="logo-mini line">L</span> LINE</span>
-    <span class="chat-channel-btn" onclick="alert('Opening WhatsApp +66 99 XXX XXXX')"><span class="logo-mini whatsapp">📱</span> WhatsApp</span>
-    <span class="chat-channel-btn" onclick="alert('Opening WeChat — scan QR')"><span class="logo-mini wechat">微</span> WeChat</span>
-  </div>
-
-  <div class="chat-body" id="chatBody">
-    <div class="chat-msg bot"><div class="chat-bubble">👋 Hi! I'm the Wellness Assistant — I'm here 24/7 and answer in your language.<br/><br/>I can help with the items below, or escalate to a human agent when you need one.</div></div>
-
-    <!-- Capabilities preview -->
-    <div class="chat-capabilities">
-      <div class="chat-cap-head">⚡ I CAN ANSWER INSTANTLY:</div>
-      <div class="chat-cap-grid">
-        <div class="chat-cap-item" onclick="chatQuick('faq')">❓ FAQ</div>
-        <div class="chat-cap-item" onclick="chatQuick('booking')">📋 Booking status</div>
-        <div class="chat-cap-item" onclick="chatQuick('cancel')">❌ Cancellation policy</div>
-        <div class="chat-cap-item" onclick="chatQuick('partner')">🌿 Partner info</div>
-        <div class="chat-cap-item" onclick="chatQuick('payment')">💳 Payment methods</div>
-        <div class="chat-cap-item" onclick="chatQuick('recommend')">✨ Recommend program</div>
-      </div>
-      <div class="chat-escalate-btn" onclick="chatQuick('human')">👤 Talk to a Human Agent →</div>
-    </div>
-  </div>
-  <div class="chat-input">
-    <input id="chatInput" type="text" placeholder="Type your message in any language..." onkeydown="if(event.key==='Enter') sendChat()"/>
-    <button class="chat-send" onclick="sendChat()">→</button>
-  </div>
-</div>
-
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="container">
@@ -11293,19 +10430,24 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
 
 <!-- ============ PHOTO LIGHTBOX ============ -->
 <div class="lightbox" id="photoLightbox" onclick="lightboxBackdropClick(event)">
-  <div class="lightbox-header">
-    <div class="lightbox-counter"><span id="lightboxIndex">1</span> / <span id="lightboxTotal">1</span> · <span id="lightboxTitle">Photo Gallery</span></div>
-    <button class="lightbox-close" type="button" aria-label="Close gallery" onclick="closeLightbox()">×</button>
-  </div>
-  <div class="lightbox-stage">
-    <button class="lightbox-nav prev" type="button" aria-label="Previous photo" onclick="lightboxStep(-1)">‹</button>
-    <div class="lightbox-image-wrap">
-      <img class="lightbox-image" id="lightboxImage" src="" alt=""/>
+  <div class="lightbox-panel" onclick="event.stopPropagation()">
+    <div class="lightbox-header">
+      <div class="lightbox-counter"><span id="lightboxTitle">Photo Gallery</span> · <span id="lightboxIndex">1</span> / <span id="lightboxTotal">1</span></div>
+      <button class="lightbox-close" type="button" aria-label="Close gallery" onclick="closeLightbox()">✕</button>
     </div>
-    <button class="lightbox-nav next" type="button" aria-label="Next photo" onclick="lightboxStep(1)">›</button>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav prev" type="button" aria-label="Previous photo" onclick="lightboxStep(-1)">‹</button>
+      <div class="lightbox-image-wrap">
+        <img class="lightbox-image" id="lightboxImage" src="" alt=""/>
+      </div>
+      <button class="lightbox-nav next" type="button" aria-label="Next photo" onclick="lightboxStep(1)">›</button>
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    <div class="lightbox-footer">
+      <button class="lightbox-cta" type="button" onclick="closeLightbox();var t=document.getElementById('agdpDateStrip');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}">ดูตัวเลือกสำหรับการจอง →</button>
+    </div>
   </div>
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-  <div class="lightbox-thumbs" id="lightboxThumbs"></div>
 </div>
 
 <script>
@@ -11429,6 +10571,15 @@ const FX = {
   THB: { rate: 1, symbol: '฿', decimals: 0 },
   USD: { rate: 1/36.5, symbol: '$', decimals: 2 },
   CNY: { rate: 1/5.05, symbol: '¥', decimals: 2 },
+  KRW: { rate: 36, symbol: '₩', decimals: 0 },
+};
+
+// Auto-switch currency when language changes
+const LANG_TO_CURRENCY = {
+  en: 'USD',
+  th: 'THB',
+  zh: 'CNY',
+  ko: 'KRW',
 };
 
 function fmt(amountThb) {
@@ -11947,21 +11098,6 @@ function renderLangDropdown() {
     + '<div class="lang-arch-note">🔌 Plug-in architecture · i18next-compatible</div>';
 }
 
-function showCoverageBanner(L) {
-  const banner = document.getElementById('coverageBanner');
-  if (!banner) return;
-  if (L.coverage < 100) {
-    document.getElementById('cbHead').textContent = `Translation coverage: ${L.coverage}%`;
-    document.getElementById('cbBody').textContent = `Showing ${L.coverage}% in ${L.native}. Some content will appear in English while translation is in progress. Help us translate via Partner Portal.`;
-    document.getElementById('cbFill').style.width = L.coverage + '%';
-    banner.classList.add('show');
-    clearTimeout(banner._t);
-    banner._t = setTimeout(() => banner.classList.remove('show'), 6000);
-  } else {
-    banner.classList.remove('show');
-  }
-}
-
 function formatLocalDate(date, opts) {
   const lang = state.lang;
   const withDow = opts && opts.withDow;
@@ -11998,186 +11134,6 @@ function updateLocalizedDates() {
   dateEl.innerHTML = `${formatLocalDate(d, { withDow: true })} · <span style="color:var(--muted);">${diffDays} ${dayWord} ${fromWord}</span>`;
 }
 
-function onBookingDateChange() {
-  // Legacy hook · superseded by onBookingSlotChange. Kept as a stub for safety.
-}
-
-/* The booking page is rendered for a specific program · default 101 (Tibetan Sound Bath) */
-let bookingActiveProgramId = 101;
-
-/**
- * Cached state for the booking calendar widget.
- * - slots: all schedule slots returned by generateSlotOptions (next 60 days)
- * - availableDates: Set of ISO date strings (YYYY-MM-DD) that have slots
- * - dateLabels: ISO → display label ("พุธ 20 พ.ค. 2569")
- * - selectedDate: currently picked ISO date
- * - viewYear/viewMonth: month currently shown in the calendar grid
- */
-let bookingSlotsCache = [];
-let bookingAvailableDates = new Set();
-let bookingDateLabels = {};
-let bookingSelectedDate = null;
-let bookingCalView = { year: TODAY.getFullYear(), month: TODAY.getMonth() };
-
-/**
- * Populate the calendar + time-slot dropdown using the program schedule.
- */
-function populateBookingSlotDropdown(programId) {
-  const calCells = document.getElementById('bookingCalCells');
-  const timeSel = document.getElementById('bookingTimeSelect');
-  if (!calCells || !timeSel) return;
-  programId = programId || bookingActiveProgramId;
-  const slots = (typeof generateSlotOptions === 'function') ? generateSlotOptions(programId, 60) : [];
-  bookingSlotsCache = slots;
-  bookingAvailableDates = new Set();
-  bookingDateLabels = {};
-  slots.forEach(s => {
-    bookingAvailableDates.add(s.date);
-    if (!bookingDateLabels[s.date]) bookingDateLabels[s.date] = s.value.split('·')[0].trim();
-  });
-
-  const lbl = document.getElementById('selectedSlotLabel');
-  if (slots.length === 0) {
-    bookingSelectedDate = null;
-    timeSel.innerHTML = `<option value="" disabled selected>—</option>`;
-    if (lbl) lbl.textContent = '— ไม่มี slot ว่าง · ติดต่อพาร์ตเนอร์ —';
-    buildBookingCalendar();
-    return;
-  }
-
-  // Default-select date ≈ 7 days from now if available, else earliest
-  const sorted = [...bookingAvailableDates].sort();
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const sevenDaysFromNow = new Date(today); sevenDaysFromNow.setDate(today.getDate() + 7);
-  const target = sevenDaysFromNow.toISOString().slice(0, 10);
-  bookingSelectedDate = sorted.includes(target) ? target : sorted[0];
-
-  // Move the calendar view to the month of the selected date
-  const [y, m] = bookingSelectedDate.split('-').map(Number);
-  bookingCalView = { year: y, month: m - 1 };
-
-  buildBookingCalendar();
-  populateBookingTimeSelect(bookingSelectedDate);
-}
-
-/**
- * Render the booking calendar for the current bookingCalView month.
- * Disables: past dates, today (6h lead), > 60-day window, dates with no slots.
- */
-function buildBookingCalendar() {
-  const cellsEl = document.getElementById('bookingCalCells');
-  const dowsEl = document.getElementById('bookingCalDows');
-  const lblEl = document.getElementById('bookingCalLabel');
-  if (!cellsEl || !dowsEl || !lblEl) return;
-
-  const { year, month } = bookingCalView;
-  const lang = state.lang || 'en';
-  const yearLabel = lang === 'th' ? (year + 543) : year;
-  const yearSep = lang === 'zh' ? '年' : lang === 'ko' ? '년' : ' ';
-  const monthName = (lang === 'zh' || lang === 'ko')
-    ? `${yearLabel}${yearSep}${MONTH_NAMES[lang][month]}`
-    : `${MONTH_NAMES[lang][month]}${yearSep}${yearLabel}`;
-  lblEl.textContent = monthName;
-  dowsEl.innerHTML = DOW_NAMES[lang].map(d => `<div class="month-cal-dow">${d}</div>`).join('');
-
-  const minDate = new Date(TODAY); minDate.setDate(TODAY.getDate() + 1); // tomorrow earliest (6h lead)
-  const maxDate = new Date(TODAY); maxDate.setDate(TODAY.getDate() + 60);
-  const firstDow = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  let html = '';
-  for (let i = 0; i < firstDow; i++) html += '<div class="month-cal-cell empty"></div>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const cell = new Date(year, month, d);
-    const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const isToday = cell.toDateString() === TODAY.toDateString();
-    const isOutOfWindow = cell < minDate || cell > maxDate;
-    const hasSlots = bookingAvailableDates.has(iso);
-    const disabled = isOutOfWindow || !hasSlots;
-    const isSelected = iso === bookingSelectedDate;
-
-    const classes = ['month-cal-cell'];
-    if (isToday) classes.push('today');
-    if (disabled) classes.push('disabled');
-    if (isSelected) classes.push('selected');
-    const avail = hasSlots ? 'high' : 'none';
-    const onclick = disabled ? '' : `onclick="onBookingCalendarPick('${iso}')"`;
-    html += `<div class="${classes.join(' ')}" ${onclick}>
-      <span>${d}</span>
-      <span class="avail-dot ${avail}"></span>
-    </div>`;
-  }
-  cellsEl.innerHTML = html;
-
-  // Nav buttons: disable when outside booking window
-  const prevBtn = document.getElementById('bookingCalPrev');
-  const nextBtn = document.getElementById('bookingCalNext');
-  if (prevBtn) prevBtn.disabled = (year === TODAY.getFullYear() && month <= TODAY.getMonth());
-  if (nextBtn) {
-    const nextMonthStart = new Date(year, month + 1, 1);
-    nextBtn.disabled = nextMonthStart > maxDate;
-  }
-}
-
-function changeBookingMonth(delta) {
-  bookingCalView.month += delta;
-  if (bookingCalView.month > 11) { bookingCalView.month = 0; bookingCalView.year++; }
-  if (bookingCalView.month < 0)  { bookingCalView.month = 11; bookingCalView.year--; }
-  buildBookingCalendar();
-}
-
-function onBookingCalendarPick(iso) {
-  bookingSelectedDate = iso;
-  buildBookingCalendar();
-  populateBookingTimeSelect(iso);
-}
-
-/**
- * Populate the time-slot dropdown with the slots available on the given date.
- */
-function populateBookingTimeSelect(date) {
-  const timeSel = document.getElementById('bookingTimeSelect');
-  if (!timeSel) return;
-  const slotsForDate = bookingSlotsCache.filter(s => s.date === date);
-  if (slotsForDate.length === 0) {
-    timeSel.innerHTML = `<option value="" disabled selected>— ไม่มีรอบในวันนี้ —</option>`;
-    updateSelectedSlotSummary();
-    return;
-  }
-  timeSel.innerHTML = slotsForDate.map((s, i) => {
-    const timeLabel = `${s.start}–${s.end}${s.capacity ? ' · ' + s.capacity + ' ที่' : ''}`;
-    return `<option value="${s.value.replace(/"/g, '&quot;')}" data-start="${s.start}" data-end="${s.end}" ${i === 0 ? 'selected' : ''}>${timeLabel}</option>`;
-  }).join('');
-  updateSelectedSlotSummary();
-}
-
-function onBookingTimeSelect(sel) {
-  if (!sel) sel = document.getElementById('bookingTimeSelect');
-  if (!sel || !sel.value) return;
-  updateSelectedSlotSummary();
-}
-
-function updateSelectedSlotSummary() {
-  const timeSel = document.getElementById('bookingTimeSelect');
-  const lbl = document.getElementById('selectedSlotLabel');
-  if (!timeSel) return;
-  const dateText = bookingSelectedDate ? (bookingDateLabels[bookingSelectedDate] || '') : '';
-  const timeOpt = timeSel.options[timeSel.selectedIndex];
-  const timeText = timeOpt && !timeOpt.disabled ? timeOpt.textContent : '';
-  if (lbl) {
-    lbl.textContent = (dateText && timeText)
-      ? `${dateText} · ${timeText}`
-      : '— กรุณาเลือกวันและรอบ —';
-  }
-  // Sync to summary card aside
-  const summaryDate = document.querySelector('.summary-card [data-i18n="booking.date"]');
-  const summaryTime = document.querySelector('.summary-card [data-i18n="booking.time"]');
-  if (summaryDate && summaryDate.nextElementSibling && dateText) summaryDate.nextElementSibling.textContent = dateText;
-  if (summaryTime && summaryTime.nextElementSibling && timeOpt && timeOpt.dataset.start) {
-    summaryTime.nextElementSibling.textContent = `${timeOpt.dataset.start}–${timeOpt.dataset.end}`;
-  }
-}
-
 function setLang(lang) {
   state.lang = lang;
   const L = LANG_REGISTRY.find(x => x.code === lang) || LANG_REGISTRY[0];
@@ -12186,18 +11142,13 @@ function setLang(lang) {
   applyI18n();
   renderLangDropdown();
   renderMobileLangs();
-  showCoverageBanner(L);
   updateLocalizedDates();
-  // Re-localize dynamic JS-generated content
-  if (state.currency) setCurrency(state.currency);
-  updateTierCallout();
-  // Re-localize tier summary label
-  const summaryTier = document.getElementById('summaryTier');
-  if (summaryTier && state.selectedTier) {
-    const dict = i18n[state.lang] || i18n.en;
-    const labelKeyMap = { flexible: 'tier.flex', semi: 'tier.semi', best: 'tier.best' };
-    const key = labelKeyMap[state.selectedTier.id];
-    if (key && dict[key]) summaryTier.textContent = dict[key];
+  // Auto-switch currency to match the chosen language
+  const targetCurrency = LANG_TO_CURRENCY[lang];
+  if (targetCurrency && FX[targetCurrency]) {
+    setCurrency(targetCurrency);
+  } else if (state.currency) {
+    setCurrency(state.currency);
   }
   closeAllDropdowns();
 }
@@ -12294,13 +11245,13 @@ function showPage(name) {
   // Close any open mobile drawers on navigation
   const sb = document.querySelector('.adm-sidebar');
   if (sb) sb.classList.remove('open');
-  // Populate booking slot dropdown when entering booking page (uses partner-set schedule)
-  if (name === 'booking' && typeof populateBookingSlotDropdown === 'function') {
-    populateBookingSlotDropdown();
-  }
   // Sync stepper + totals when entering checkout
   if (name === 'checkout' && typeof updateCheckoutTotal === 'function') {
     updateCheckoutTotal();
+  }
+  // Render Available Programs section (Agoda-style)
+  if (name === 'partner' && typeof initAgdpPrograms === 'function') {
+    initAgdpPrograms();
   }
 }
 
@@ -12414,36 +11365,6 @@ function sortPrograms(arr) {
   return sorted;
 }
 
-// Agoda-style tab nav: update active tab on click + scroll spy
-document.addEventListener('click', function(e) {
-  const tab = e.target.closest('.agd-tab-nav .agd-tab');
-  if (!tab) return;
-  tab.parentElement.querySelectorAll('.agd-tab').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-});
-(function bookingTabScrollSpy(){
-  let ticking = false;
-  function update() {
-    const nav = document.getElementById('bookingTabNav');
-    if (!nav || !document.querySelector('[data-page="booking"].active')) { ticking = false; return; }
-    const tabs = Array.from(nav.querySelectorAll('.agd-tab'));
-    const top = 140;
-    let activeId = null;
-    for (const t of tabs) {
-      const id = t.getAttribute('href').slice(1);
-      const sec = document.getElementById(id);
-      if (sec && sec.getBoundingClientRect().top <= top) activeId = id;
-    }
-    if (activeId) {
-      tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + activeId));
-    }
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-})();
-
 function selectCategoryTile(tile, catValue) {
   const cb = document.querySelector(`.filter-panel input[type="checkbox"][data-fg="cat"][data-fv="${catValue}"]`);
   if (!cb) return;
@@ -12523,7 +11444,6 @@ function clearBrowseFilters() {
 }
 
 function openPartner(id) { showPage('partner'); }
-function openBooking(id) { showPage('booking'); }
 
 function switchStoryTab(el, lang) {
   document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
@@ -12561,40 +11481,6 @@ function switchReviewTab(el, kind) {
     p.classList.toggle('active', match);
     p.style.display = match ? '' : 'none';
   });
-}
-
-function selectTier(el, id, price) {
-  document.querySelectorAll('.tier-option').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  const dict = i18n[state.lang] || i18n.en;
-  const labelKeyMap = { flexible: 'tier.flex', semi: 'tier.semi', best: 'tier.best' };
-  const label = dict[labelKeyMap[id]] || i18n.en[labelKeyMap[id]] || id;
-  state.selectedTier = { id, price, label };
-  document.getElementById('summaryTier').textContent = label;
-  const subtotal = price * state.guests;
-  document.getElementById('summarySubtotal').textContent = `฿${subtotal.toLocaleString()}`;
-  updateTierCallout();
-  updateCheckoutTotal();
-}
-
-function updateTierCallout() {
-  const tier = state.selectedTier;
-  const title = document.getElementById('tierCalloutTitle');
-  const body = document.getElementById('tierCalloutBody');
-  if (!title || !body) return;
-  if (tier.id === 'flexible') {
-    title.textContent = 'Flexible — Free cancellation up to 24h before';
-    body.innerHTML = `Cancel for free anytime before <span class="tier-policy-deadline">May 19, 2026 · 14:00</span> (24 hours before activity). Full refund issued within 5 business days.<div style="margin-top:6px;color:var(--muted);font-size:12px;">📧 Full cancellation policy will be included in your confirmation email.</div>`;
-    state.cancellationDeadline = 'May 19, 2026 · 14:00';
-  } else if (tier.id === 'semi') {
-    title.textContent = 'Semi-Flexible — Free cancellation up to 7 days before';
-    body.innerHTML = `Cancel for free anytime before <span class="tier-policy-deadline">May 13, 2026 · 14:00</span> (7 days before activity). After this deadline, the booking becomes non-refundable.<div style="margin-top:6px;color:var(--muted);font-size:12px;">📧 Full cancellation policy will be included in your confirmation email.</div>`;
-    state.cancellationDeadline = 'May 13, 2026 · 14:00';
-  } else {
-    title.textContent = 'Best Price — Non-refundable';
-    body.innerHTML = `This tier offers the lowest price but <strong>cannot be cancelled or refunded</strong>. Choose this only if your plans are firm. Modifications also not allowed.<div style="margin-top:6px;color:var(--muted);font-size:12px;">📧 Full policy details will be in your confirmation email.</div>`;
-    state.cancellationDeadline = 'Non-refundable';
-  }
 }
 
 const PAYMENT_LABELS = {
@@ -12807,6 +11693,11 @@ function setCurrency(c) {
   }
   renderPaymentDetail(state.selectedPayment.id);
   updateCheckoutTotal();
+  // Re-render partner page prices so they reflect new currency
+  if (typeof renderAgdpPrograms === 'function') renderAgdpPrograms();
+  if (typeof renderPartnerSidebar === 'function') renderPartnerSidebar();
+  const mobPriceEl = document.getElementById('mobileStickyPrice');
+  if (mobPriceEl) mobPriceEl.textContent = fmt(1290);
 }
 
 function updateNotifChannelDisplay() {
@@ -12855,8 +11746,11 @@ function updateCheckoutTotal() {
 
   const totalEl = document.getElementById('totalAmount');
   if (totalEl) totalEl.textContent = fmt(total);
+  // Strikethrough "original" price (10% markup mock to match Programs section)
+  const origEl = document.getElementById('checkoutOrigPrice');
+  if (origEl) origEl.textContent = fmt(Math.round(subtotal * 1.111));
   const payBtn = document.getElementById('payBtn');
-  if (payBtn) payBtn.textContent = `Pay ${fmt(total)} securely →`;
+  if (payBtn) payBtn.textContent = `ชำระเงิน ${fmt(total)} →`;
 
   // Update QR amount if visible
   const qrAmountEl = document.querySelector('#paymentDetailPanel .qr-amount');
@@ -12879,12 +11773,6 @@ function setCheckoutGuests(delta) {
   if (next === state.guests) return;
   state.guests = next;
   updateCheckoutTotal();
-}
-
-function selectTimeCard(el, spotsLeft) {
-  if (el.classList.contains('disabled')) return;
-  document.querySelectorAll('.time-slot-card').forEach(s => s.classList.remove('selected'));
-  el.classList.add('selected');
 }
 
 /* ===== Full month calendar with lead-time / max window enforcement ===== */
@@ -17898,6 +16786,560 @@ document.addEventListener('input', (e) => {
   if (e.target && e.target.id === 'pcmsRichText') pcmsUpdateCounts();
 });
 
+// ============ AVAILABLE PROGRAMS — AGODA-STYLE ============
+
+const AGDP_PROGRAMS = [
+  {
+    id: 101,
+    name: 'Tibetan Sound Bath Session — 60 min',
+    img: 'photo-1591228127791-8e2eaef098d3',
+    price: 1290,
+    originalPrice: 1433,
+    discountPct: 10,
+    times: ['10:00', '14:00', '16:00', '18:30'],
+    schedule: ['sun','mon','tue','wed','thu','fri','sat'],
+    badge: '★ ตอบรับด่วน',
+  },
+  {
+    id: 102,
+    name: 'Deep Healing Sound + Herbal Steam — 180 min',
+    img: 'photo-1593811167562-9cef47bfc4d7',
+    price: 3890,
+    originalPrice: 4322,
+    discountPct: 10,
+    times: ['09:00', '14:00'],
+    schedule: ['tue','thu','sat'],
+    badge: null,
+  },
+  {
+    id: 201,
+    name: 'Sunrise Crystal Bowl Meditation — 75 min',
+    img: 'photo-1532798442725-41036acc7489',
+    price: 1590,
+    originalPrice: 1990,
+    discountPct: 20,
+    times: ['05:30', '06:30'],
+    schedule: ['sat','sun'],
+    badge: '🌅 พิเศษเฉพาะวันหยุด',
+  },
+  {
+    id: 202,
+    name: 'Lanna Herbal Steam Therapy — 90 min',
+    img: 'photo-1599447421416-3414500d18a5',
+    price: 1890,
+    originalPrice: 2100,
+    discountPct: 10,
+    times: ['11:00', '15:00', '17:00'],
+    schedule: ['mon','wed','fri','sat','sun'],
+    badge: null,
+  },
+  {
+    id: 203,
+    name: 'Forest Bathing Walk & Tea — 120 min',
+    img: 'photo-1448375240586-882707db888b',
+    price: 1690,
+    originalPrice: 1690,
+    discountPct: 0,
+    times: ['07:00', '15:30'],
+    schedule: ['wed','thu','fri','sat','sun'],
+    badge: null,
+  },
+  {
+    id: 204,
+    name: 'Traditional Tea Ceremony & Mindfulness — 60 min',
+    img: 'photo-1540555700478-4be289fbecef',
+    price: 990,
+    originalPrice: 1190,
+    discountPct: 17,
+    times: ['10:00', '14:00', '16:30'],
+    schedule: ['mon','tue','wed','thu','fri','sat','sun'],
+    badge: '💚 ยอดนิยม',
+  },
+  {
+    id: 205,
+    name: 'Private Couples Half-Day Retreat — 4 hrs',
+    img: 'photo-1540555700478-4be289fbecef',
+    price: 6800,
+    originalPrice: 8500,
+    discountPct: 20,
+    times: ['09:00', '13:00'],
+    schedule: ['fri','sat','sun'],
+    badge: '💕 สำหรับคู่รัก',
+  },
+  {
+    id: 105,
+    name: '3-Day Reset Retreat (all-inclusive)',
+    img: 'photo-1593811167562-9cef47bfc4d7',
+    price: 14500,
+    originalPrice: 16111,
+    discountPct: 10,
+    times: ['14:00'],
+    schedule: ['sun'],
+    badge: null,
+  },
+];
+
+const agdpState = {
+  selectedDate: null,       // date strip date — for filtering programs
+  bookingDate: null,        // mini-cal date — for right sidebar booking summary
+  selectedProgramId: null,  // currently expanded program (null = all collapsed)
+  sidebarProgramId: null,   // program shown in sidebar (persists when all collapsed)
+  selectedTime: null,
+  guests: 2,
+  calMonth: TODAY.getMonth(),
+  calYear: TODAY.getFullYear(),
+};
+
+const TH_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_DOW_SHORT = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const TH_MO_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+function initAgdpPrograms() {
+  if (!agdpState.selectedDate) agdpState.selectedDate = new Date(TODAY);
+  if (!agdpState.bookingDate) agdpState.bookingDate = new Date(agdpState.selectedDate);
+  if (!agdpState.selectedProgramId) agdpState.selectedProgramId = AGDP_PROGRAMS[0].id;
+  if (!agdpState.sidebarProgramId) agdpState.sidebarProgramId = AGDP_PROGRAMS[0].id;
+  if (!agdpState.selectedTime) agdpState.selectedTime = AGDP_PROGRAMS[0].times[0];
+  agdpState.calMonth = agdpState.bookingDate.getMonth();
+  agdpState.calYear = agdpState.bookingDate.getFullYear();
+  renderAgdpDateStrip();
+  renderAgdpPrograms();
+  renderPartnerSidebar();
+}
+
+function renderAgdpDateStrip() {
+  const strip = document.getElementById('agdpDateStrip');
+  if (!strip) return;
+  strip.innerHTML = '';
+  const sel = agdpState.selectedDate;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(TODAY);
+    d.setDate(TODAY.getDate() + i);
+    const isActive = sel && sel.toDateString() === d.toDateString();
+    const cell = document.createElement('div');
+    cell.className = 'agdp-date-cell' + (isActive ? ' active' : '');
+    cell.innerHTML =
+      '<div class="mo">' + TH_MO_SHORT[d.getMonth()] + '</div>' +
+      '<div class="day">' + d.getDate() + '</div>' +
+      '<div class="dow">' + TH_DOW_SHORT[d.getDay()] + '</div>';
+    const dCopy = new Date(d);
+    cell.onclick = () => selectAgdpDateFromStrip(dCopy);
+    strip.appendChild(cell);
+  }
+  // "วันที่อื่น" cell — focuses the in-card calendar
+  const moreCell = document.createElement('div');
+  moreCell.className = 'agdp-date-cell more';
+  moreCell.innerHTML = '<div class="ico">📅</div><div class="lbl">วันที่อื่น</div>';
+  moreCell.onclick = () => {
+    const cal = document.getElementById('agdpMiniCal');
+    if (cal) cal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  strip.appendChild(moreCell);
+}
+
+function selectAgdpDate(d) {
+  agdpState.selectedDate = new Date(d);
+  agdpState.bookingDate = new Date(d);   // sync booking date to filter date
+  agdpState.calMonth = d.getMonth();
+  agdpState.calYear = d.getFullYear();
+  renderAgdpDateStrip();
+  renderAgdpPrograms();
+  renderPartnerSidebar();
+}
+
+// Called when user clicks a date in the top date strip — auto-collapses any expanded card
+function selectAgdpDateFromStrip(d) {
+  agdpState.selectedProgramId = null;
+  selectAgdpDate(d);
+}
+
+// Called only from mini-calendar inside an expanded card
+// Updates RIGHT SIDEBAR only — does NOT touch the date strip or filter
+function selectAgdpBookingDate(d) {
+  agdpState.bookingDate = new Date(d);
+  agdpState.calMonth = d.getMonth();
+  agdpState.calYear = d.getFullYear();
+  renderAgdpPrograms();   // re-render expanded card so mini-cal highlights the new date
+  renderPartnerSidebar();
+}
+
+function expandAgdpProgram(id) {
+  agdpState.selectedProgramId = id;
+  agdpState.sidebarProgramId = id;  // sidebar follows the most recently expanded program
+  const p = AGDP_PROGRAMS.find(x => x.id === id);
+  if (p && (!agdpState.selectedTime || !p.times.includes(agdpState.selectedTime))) {
+    agdpState.selectedTime = p.times[0];
+  }
+  renderAgdpPrograms();
+  renderPartnerSidebar();
+}
+
+function collapseAgdpProgram() {
+  agdpState.selectedProgramId = null;
+  renderAgdpPrograms();
+  // sidebar stays — keep showing the last selected program
+}
+
+function selectAgdpTime(time) {
+  agdpState.selectedTime = time;
+  renderAgdpPrograms();
+  renderPartnerSidebar();
+}
+
+function changeAgdpGuests(delta) {
+  agdpState.guests = Math.max(1, Math.min(20, agdpState.guests + delta));
+  renderAgdpPrograms();
+  renderPartnerSidebar();
+}
+
+function changeAgdpCalMonth(delta) {
+  agdpState.calMonth += delta;
+  if (agdpState.calMonth > 11) { agdpState.calMonth = 0; agdpState.calYear++; }
+  else if (agdpState.calMonth < 0) { agdpState.calMonth = 11; agdpState.calYear--; }
+  renderAgdpPrograms();
+}
+
+function agdpNext() {
+  // Persist booking selection so checkout reflects it
+  if (typeof state !== 'undefined') {
+    if (agdpState.bookingDate) state.selectedDate = new Date(agdpState.bookingDate);
+    if (agdpState.guests) state.guests = agdpState.guests;
+  }
+  showPage('checkout');
+}
+
+function getAgdpAvailablePrograms() {
+  if (!agdpState.selectedDate) return AGDP_PROGRAMS;
+  const dow = ['sun','mon','tue','wed','thu','fri','sat'][agdpState.selectedDate.getDay()];
+  return AGDP_PROGRAMS.filter(p => p.schedule && p.schedule.includes(dow));
+}
+
+function renderAgdpPrograms() {
+  const list = document.getElementById('agdpProgramList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  const available = getAgdpAvailablePrograms();
+
+  // Empty state
+  if (available.length === 0) {
+    list.innerHTML =
+      '<div style="padding:40px 20px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--text-soft);">' +
+        '<div style="font-size:32px;margin-bottom:10px;">😔</div>' +
+        '<div style="font-weight:700;color:var(--text);margin-bottom:4px;">ไม่มี program ในวันที่เลือก</div>' +
+        '<div style="font-size:13px;">กรุณาเลือกวันอื่นจากแถบด้านบน</div>' +
+      '</div>';
+    return;
+  }
+
+  // If a program WAS expanded and it's not available on this date, switch to first available.
+  // If user explicitly collapsed (selectedProgramId === null), keep all collapsed.
+  if (agdpState.selectedProgramId !== null && !available.find(p => p.id === agdpState.selectedProgramId)) {
+    agdpState.selectedProgramId = available[0].id;
+    agdpState.selectedTime = available[0].times[0];
+  }
+
+  available.forEach(p => {
+    if (p.id === agdpState.selectedProgramId) {
+      list.appendChild(buildAgdpExpandedCard(p));
+    } else {
+      list.appendChild(buildAgdpCollapsedCard(p));
+    }
+  });
+}
+
+function buildAgdpExpandedCard(p) {
+  const card = document.createElement('div');
+  card.className = 'agdp-program-card expanded';
+
+  const guests = agdpState.guests;
+  const subtotal = p.price * guests;
+  const originalSubtotal = p.originalPrice * guests;
+  const sel = agdpState.selectedDate;
+
+  let html = '';
+  if (p.badge) {
+    html += '<div class="agdp-card-badge">' + p.badge + '</div>';
+  }
+  html +=
+    '<div class="agdp-card-header">' +
+      '<div class="agdp-card-title">' + p.name + '</div>' +
+      '<div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">' +
+        '<div class="agdp-card-details-link" onclick="openProgramDrawer(' + p.id + ')">รายละเอียด ›</div>' +
+        '<button class="agdp-collapse-btn" onclick="collapseAgdpProgram()" title="ปิด">✕</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="agdp-expanded-body">' +
+      // LEFT: calendar
+      '<div class="agdp-expanded-side">' +
+        '<h5>เลือกวันที่</h5>' +
+        '<div id="agdpMiniCal">' +
+          buildAgdpMiniCalendar() +
+        '</div>' +
+      '</div>' +
+      // RIGHT: options
+      '<div class="agdp-expanded-side">' +
+        '<h5>เลือกตัวเลือกที่ต้องการ</h5>' +
+        '<div class="side-sub">เลือกเวลา และจำนวนผู้เดินทาง</div>' +
+
+        '<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">เลือกเวลา</div>' +
+        '<div class="agdp-time-chips">' +
+          p.times.map(t =>
+            '<span class="agdp-time-chip' + (t === agdpState.selectedTime ? ' active' : '') + '" onclick="selectAgdpTime(\'' + t + '\')">' + t + '</span>'
+          ).join('') +
+        '</div>' +
+
+        '<div class="agdp-qty-row">' +
+          '<div>' +
+            '<div class="agdp-qty-label">นักเดินทาง</div>' +
+            '<div class="agdp-qty-sub">ขั้นต่ำ: นักท่องเที่ยว 1 คน</div>' +
+          '</div>' +
+          '<div class="agdp-qty-ctrl">' +
+            '<button class="agdp-qty-btn" onclick="changeAgdpGuests(-1)"' + (guests <= 1 ? ' disabled' : '') + '>−</button>' +
+            '<span class="agdp-qty-count">' + guests + '</span>' +
+            '<button class="agdp-qty-btn" onclick="changeAgdpGuests(1)">+</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="agdp-price-block">' +
+          '<div>' +
+            '<span class="agdp-discount-badge">ลด ' + p.discountPct + '%</span>' +
+            '<span class="agdp-orig-price">' + fmt(originalSubtotal) + '</span>' +
+          '</div>' +
+          '<div class="agdp-final-price">' + fmt(subtotal) + '</div>' +
+        '</div>' +
+
+        '<button class="agdp-next-btn" onclick="agdpNext()">ขั้นตอนต่อไป</button>' +
+      '</div>' +
+    '</div>';
+
+  card.innerHTML = html;
+  return card;
+}
+
+function buildAgdpCollapsedCard(p) {
+  const card = document.createElement('div');
+  card.className = 'agdp-program-card agdp-clickable';
+  card.onclick = () => expandAgdpProgram(p.id);
+  card.innerHTML =
+    '<div class="agdp-collapsed-row">' +
+      '<div class="agdp-collapsed-title">' + p.name + '</div>' +
+      '<div class="agdp-collapsed-price">' +
+        '<div class="orig">' + fmt(p.originalPrice) + '</div>' +
+        '<div class="final">' + fmt(p.price) + '</div>' +
+      '</div>' +
+      '<button class="agdp-select-btn" onclick="event.stopPropagation();expandAgdpProgram(' + p.id + ')">เลือก</button>' +
+    '</div>';
+  return card;
+}
+
+function buildAgdpMiniCalendar() {
+  const year = agdpState.calYear;
+  const month = agdpState.calMonth;
+  const monthDate = new Date(year, month, 1);
+  const monthLabel = TH_MONTHS[month] + ' ' + (year + 543);
+
+  let html =
+    '<div class="agdp-mini-cal-head">' +
+      '<div class="agdp-mini-cal-month">' + monthLabel + '</div>' +
+      '<div class="agdp-mini-cal-nav">' +
+        '<button onclick="changeAgdpCalMonth(-1)"' + (isPrevAgdpMonthDisabled() ? ' disabled' : '') + '>‹</button>' +
+        '<button onclick="changeAgdpCalMonth(1)">›</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="agdp-mini-cal-grid">';
+
+  ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(d => {
+    html += '<div class="dow-label">' + d + '</div>';
+  });
+
+  const firstDow = monthDate.getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayStripped = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+  const sel = agdpState.bookingDate;  // mini-cal highlights bookingDate (sidebar's date)
+
+  for (let i = 0; i < firstDow; i++) {
+    html += '<div class="day muted"></div>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, month, d);
+    let cls = 'day';
+    if (dt < todayStripped) cls += ' past';
+    if (sel && sel.toDateString() === dt.toDateString()) cls += ' active';
+    const isClickable = dt >= todayStripped;
+    // Mini-cal day click → selectAgdpBookingDate (updates sidebar only)
+    const handler = isClickable ? ('onclick="selectAgdpBookingDate(new Date(' + year + ',' + month + ',' + d + '))"') : '';
+    html += '<div class="' + cls + '" ' + handler + '>' + d + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+// ===== Render right sidebar (booking summary card) =====
+function renderPartnerSidebar() {
+  const titleEl = document.getElementById('psbTitle');
+  if (!titleEl) return;  // sidebar not in DOM (other page)
+
+  const id = agdpState.sidebarProgramId || (AGDP_PROGRAMS[0] && AGDP_PROGRAMS[0].id);
+  const p = AGDP_PROGRAMS.find(x => x.id === id);
+  if (!p) return;
+
+  const guests = agdpState.guests || 1;
+  const total = p.price * guests;
+  const origTotal = p.originalPrice * guests;
+  const bd = agdpState.bookingDate || TODAY;
+
+  // Title
+  titleEl.textContent = p.name;
+
+  // Thumbnail
+  const thumbEl = document.getElementById('psbThumb');
+  if (thumbEl) thumbEl.src = 'https://images.unsplash.com/' + p.img + '?w=300&q=80';
+
+  // Date — Thai format (BE year)
+  const dateEl = document.getElementById('psbDate');
+  if (dateEl) {
+    dateEl.textContent = bd.getDate() + ' ' + TH_MO_SHORT[bd.getMonth()] + ' ' + (bd.getFullYear() + 543);
+  }
+
+  // Time
+  const timeEl = document.getElementById('psbTime');
+  if (timeEl) {
+    timeEl.textContent = (agdpState.selectedTime && p.times.includes(agdpState.selectedTime))
+      ? agdpState.selectedTime
+      : p.times[0];
+  }
+
+  // Price line: ฿ X,XXX X N
+  const priceLineEl = document.getElementById('psbPriceLine');
+  if (priceLineEl) {
+    priceLineEl.textContent = fmt(p.price) + ' × ' + guests;
+  }
+
+  // Discount row (show only if discount > 0)
+  const discountRowEl = document.getElementById('psbDiscountRow');
+  if (discountRowEl) {
+    if (p.discountPct > 0) {
+      discountRowEl.style.display = '';
+      discountRowEl.innerHTML =
+        '<span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">ลด ' + p.discountPct + '%</span>' +
+        '<span style="text-decoration:line-through;color:var(--muted);font-size:13px;">' + fmt(origTotal) + '</span>';
+    } else {
+      discountRowEl.style.display = 'none';
+    }
+  }
+
+  // Total
+  const totalEl = document.getElementById('psbTotal');
+  if (totalEl) totalEl.textContent = fmt(total);
+}
+
+function isPrevAgdpMonthDisabled() {
+  const prevMonth = new Date(agdpState.calYear, agdpState.calMonth - 1, 1);
+  const todayMonth = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+  return prevMonth < todayMonth;
+}
+
+// ===== Program Details Drawer (right side) =====
+function openProgramDrawer(programId) {
+  const p = AGDP_PROGRAMS.find(x => x.id === programId);
+  if (!p) return;
+  const body = document.getElementById('agdpDrawerBody');
+  if (!body) return;
+
+  body.innerHTML =
+    '<div class="agdp-drawer-title">' + p.name + '</div>' +
+    '<div class="agdp-drawer-cancel-badge">✓ ยกเลิกการจองฟรี ภายใน 24 ชั่วโมง</div>' +
+
+    '<div class="agdp-drawer-section">' +
+      '<h4>บริการที่รวมอยู่ด้วย</h4>' +
+      '<ul class="agdp-drawer-list">' +
+        '<li class="included"><span class="ico">✓</span>เซสชั่นนำโดยผู้เชี่ยวชาญที่ได้รับการรับรอง</li>' +
+        '<li class="included"><span class="ico">✓</span>อุปกรณ์ที่ใช้ในเซสชั่น (ขันธ์ขับเสียง · สมุนไพร · เสื่อ · หมอน)</li>' +
+        '<li class="included"><span class="ico">✓</span>ชาสมุนไพร welcome herbal tea ก่อน-หลังเซสชั่น</li>' +
+        '<li class="included"><span class="ico">✓</span>กลิ่นอโรมา + อโรมาบำบัด</li>' +
+        '<li class="included"><span class="ico">✓</span>ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi</li>' +
+        '<li class="included"><span class="ico">✓</span>คำแนะนำการดูแลตัวเองหลังเซสชั่น</li>' +
+        '<li class="included"><span class="ico">✓</span>ประกันภัยกลุ่มระหว่างเซสชั่น</li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="agdp-drawer-section">' +
+      '<h4>ราคานี้ยังไม่รวม</h4>' +
+      '<ul class="agdp-drawer-list">' +
+        '<li class="excluded"><span class="ico">✗</span>ค่ารถรับ-ส่งจากที่พัก</li>' +
+        '<li class="excluded"><span class="ico">✗</span>ทิปและสินน้ำใจ</li>' +
+        '<li class="excluded"><span class="ico">✗</span>ค่าใช้จ่ายส่วนตัวอื่นๆ</li>' +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="agdp-drawer-section-header">สิ่งที่ควรรู้ก่อนจอง</div>' +
+
+    '<div class="agdp-drawer-accordion">' +
+      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>นโยบายการยกเลิกการจอง</span>' +
+        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
+      '</div>' +
+      '<div class="agdp-drawer-accordion-body">' +
+        'ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น · หลังจากนั้นถูกหักค่าจอง 50% · ผู้ไม่มาตามนัด (No-show) ไม่ได้รับเงินคืน' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="agdp-drawer-accordion">' +
+      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>ข้อควรทราบ</span>' +
+        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
+      '</div>' +
+      '<div class="agdp-drawer-accordion-body">' +
+        '• ผู้เข้าร่วมควรมาก่อนเวลาเซสชั่น 10–15 นาที<br>' +
+        '• สวมเสื้อผ้าหลวมๆ สบายๆ<br>' +
+        '• ไม่แนะนำสำหรับผู้ตั้งครรภ์ในช่วงไตรมาสแรก<br>' +
+        '• ผู้ที่มีปัญหาสุขภาพควรปรึกษาแพทย์ก่อนเข้าร่วม<br>' +
+        '• กรุณาปิดเครื่องมือสื่อสารทุกชนิดในห้องเซสชั่น' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="agdp-drawer-section-header">กำหนดการและสถานที่</div>' +
+
+    '<div class="agdp-drawer-accordion">' +
+      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>สถานที่ทำกิจกรรม</span>' +
+        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
+      '</div>' +
+      '<div class="agdp-drawer-accordion-body">' +
+        '<strong>Saen Sabai Sound Bath Sanctuary</strong><br>' +
+        '88/9 หมู่ 2 ต.แม่ริม อ.แม่ริม จ.เชียงใหม่ 50180<br>' +
+        '🚗 จากตัวเมืองเชียงใหม่ ~30 นาที · 12.4 กม.' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('agdpDrawerBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProgramDrawer() {
+  const bd = document.getElementById('agdpDrawerBackdrop');
+  if (bd) bd.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function openOfferDetailsModal() {
+  const m = document.getElementById('offerDetailsModal');
+  if (m) m.classList.add('open');
+}
+function closeOfferDetailsModal() {
+  const m = document.getElementById('offerDetailsModal');
+  if (m) m.classList.remove('open');
+}
+
+// ESC closes the drawer
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const bd = document.getElementById('agdpDrawerBackdrop');
+    if (bd && bd.classList.contains('open')) closeProgramDrawer();
+  }
+});
+
 // ============ INIT ============
 document.addEventListener('DOMContentLoaded', () => {
   renderGrids();
@@ -17905,6 +17347,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMobileLangs();
   applyI18n();
   updateLocalizedDates();
+  // Auto-sync currency to match default language on first load
+  const initialCurrency = LANG_TO_CURRENCY[state.lang];
+  if (initialCurrency && FX[initialCurrency]) setCurrency(initialCurrency);
   updateCheckoutTotal();
   computeServiceStatus();
   setInterval(computeServiceStatus, 60 * 1000);
