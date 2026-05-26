@@ -4210,10 +4210,10 @@ a { color: inherit; text-decoration: none; }
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="dropdown-menu">
-          <div class="dropdown-item active" onclick="setProvince('Chiang Mai')">📍 Chiang Mai <span style="margin-left:auto;font-size:11px;color:var(--primary);">Pilot</span></div>
-          <div class="dropdown-item" onclick="setProvince('Bangkok')">📍 Bangkok <span style="margin-left:auto;font-size:11px;color:var(--muted);">Soon</span></div>
-          <div class="dropdown-item" onclick="setProvince('Phuket')">📍 Phuket <span style="margin-left:auto;font-size:11px;color:var(--muted);">Soon</span></div>
-          <div class="dropdown-item" onclick="setProvince('Krabi')">📍 Krabi <span style="margin-left:auto;font-size:11px;color:var(--muted);">Soon</span></div>
+          <div class="dropdown-item active" onclick="setProvince('Chiang Mai')">📍 <span data-i18n="prov.cm">Chiang Mai</span> <span style="margin-left:auto;font-size:11px;color:var(--primary);" data-i18n="prov.pilot">Pilot</span></div>
+          <div class="dropdown-item" onclick="setProvince('Bangkok')">📍 <span data-i18n="prov.bkk">Bangkok</span> <span style="margin-left:auto;font-size:11px;color:var(--muted);" data-i18n="prov.soon">Soon</span></div>
+          <div class="dropdown-item" onclick="setProvince('Phuket')">📍 <span data-i18n="prov.phuket">Phuket</span> <span style="margin-left:auto;font-size:11px;color:var(--muted);" data-i18n="prov.soon">Soon</span></div>
+          <div class="dropdown-item" onclick="setProvince('Krabi')">📍 <span data-i18n="prov.krabi">Krabi</span> <span style="margin-left:auto;font-size:11px;color:var(--muted);" data-i18n="prov.soon">Soon</span></div>
         </div>
       </div>
       <div class="dropdown" id="langDropdown">
@@ -4223,7 +4223,7 @@ a { color: inherit; text-decoration: none; }
         </button>
         <div class="dropdown-menu lang-dropdown-menu" id="langMenu"></div>
       </div>
-      <button class="btn btn-ghost" onclick="enterAdmin()" title="หลังบ้าน Super Admin" style="background:#0d2820;color:white;padding:8px 14px;">⚙️ Admin</button>
+      <button class="btn btn-ghost" onclick="enterAdmin()" title="หลังบ้าน Super Admin" style="background:#0d2820;color:white;padding:8px 14px;">⚙️ <span data-i18n="nav.admin">Admin</span></button>
     </div>
     <button class="nav-mobile-toggle" onclick="openMobileDrawer()" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -4299,7 +4299,12 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="hero-search-field">
           <label data-i18n="hero.field.where">Where</label>
-          <select><option>Chiang Mai, Thailand</option><option>Old City</option><option>Mae Rim</option><option>Doi Suthep area</option></select>
+          <select id="heroWhereSelect">
+            <option data-i18n="where.cm">Chiang Mai, Thailand</option>
+            <option data-i18n="where.oldcity">Old City</option>
+            <option data-i18n="where.maerim">Mae Rim</option>
+            <option data-i18n="where.doisuthep">Doi Suthep area</option>
+          </select>
         </div>
         <div class="hero-search-field">
           <label data-i18n="hero.field.when">When</label>
@@ -4338,30 +4343,30 @@ a { color: inherit; text-decoration: none; }
         <aside class="filter-panel">
           <div class="filter-group">
             <h4 data-i18n="browse.filter.category">Category</h4>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Yoga,Meditation" onchange="applyBrowseFilters()"/> Yoga & Meditation <span class="count" data-ccount="Yoga,Meditation">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Sound Bath" onchange="applyBrowseFilters()"/> Sound Bath <span class="count" data-ccount="Sound Bath">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Nutrition" onchange="applyBrowseFilters()"/> Nutrition <span class="count" data-ccount="Nutrition">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Spa" onchange="applyBrowseFilters()"/> Spa & Massage <span class="count" data-ccount="Spa">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Forest" onchange="applyBrowseFilters()"/> Forest Bathing <span class="count" data-ccount="Forest">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Tea" onchange="applyBrowseFilters()"/> Tea Ceremony <span class="count" data-ccount="Tea">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Herbal" onchange="applyBrowseFilters()"/> Herbal Therapy <span class="count" data-ccount="Herbal">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Retreat" onchange="applyBrowseFilters()"/> Retreats <span class="count" data-ccount="Retreat">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Yoga,Meditation" onchange="applyBrowseFilters()"/> <span data-i18n="cat.yoga">Yoga & Meditation</span> <span class="count" data-ccount="Yoga,Meditation">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Sound Bath" onchange="applyBrowseFilters()"/> <span data-i18n="cat.sound">Sound Bath</span> <span class="count" data-ccount="Sound Bath">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Nutrition" onchange="applyBrowseFilters()"/> <span data-i18n="cat.nutrition">Nutrition</span> <span class="count" data-ccount="Nutrition">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Spa" onchange="applyBrowseFilters()"/> <span data-i18n="cat.spa">Spa & Massage</span> <span class="count" data-ccount="Spa">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Forest" onchange="applyBrowseFilters()"/> <span data-i18n="cat.forest">Forest Bathing</span> <span class="count" data-ccount="Forest">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Tea" onchange="applyBrowseFilters()"/> <span data-i18n="cat.tea">Tea Ceremony</span> <span class="count" data-ccount="Tea">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Herbal" onchange="applyBrowseFilters()"/> <span data-i18n="cat.herbal">Herbal Therapy</span> <span class="count" data-ccount="Herbal">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cat" data-fv="Retreat" onchange="applyBrowseFilters()"/> <span data-i18n="cat.retreat">Retreats</span> <span class="count" data-ccount="Retreat">0</span></label>
           </div>
           <div class="filter-group">
             <h4 data-i18n="browse.filter.price">Price (THB)</h4>
-            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="0-999" onchange="applyBrowseFilters()"/> Under 1,000 <span class="count" data-pcount="0-999">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="1000-3000" onchange="applyBrowseFilters()"/> 1,000 – 3,000 <span class="count" data-pcount="1000-3000">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="3000-6000" onchange="applyBrowseFilters()"/> 3,000 – 6,000 <span class="count" data-pcount="3000-6000">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="6000+" onchange="applyBrowseFilters()"/> 6,000+ <span class="count" data-pcount="6000+">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="0-999" onchange="applyBrowseFilters()"/> <span data-i18n="price.under1k">Under 1,000</span> <span class="count" data-pcount="0-999">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="1000-3000" onchange="applyBrowseFilters()"/> <span data-i18n="price.1k3k">1,000 – 3,000</span> <span class="count" data-pcount="1000-3000">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="3000-6000" onchange="applyBrowseFilters()"/> <span data-i18n="price.3k6k">3,000 – 6,000</span> <span class="count" data-pcount="3000-6000">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="price" data-fv="6000+" onchange="applyBrowseFilters()"/> <span data-i18n="price.6kplus">6,000+</span> <span class="count" data-pcount="6000+">0</span></label>
           </div>
           <div class="filter-group">
             <h4 data-i18n="browse.filter.cert">Certification</h4>
-            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="award" onchange="applyBrowseFilters()"/> 🏆 Award winners <span class="count" data-ccount="award">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="health" onchange="applyBrowseFilters()"/> ✓ Public Health Std. <span class="count" data-ccount="health">0</span></label>
-            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="verified" onchange="applyBrowseFilters()"/> ✓ Verified <span class="count" data-ccount="verified">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="award" onchange="applyBrowseFilters()"/> 🏆 <span data-i18n="cert.award">Award winners</span> <span class="count" data-ccount="award">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="health" onchange="applyBrowseFilters()"/> ✓ <span data-i18n="cert.health">Public Health Std.</span> <span class="count" data-ccount="health">0</span></label>
+            <label class="filter-check"><input type="checkbox" data-fg="cert" data-fv="verified" onchange="applyBrowseFilters()"/> ✓ <span data-i18n="cert.verified">Verified</span> <span class="count" data-ccount="verified">0</span></label>
           </div>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <button class="adm-btn secondary" style="flex:1;font-size:12px;padding:8px 12px;" onclick="clearBrowseFilters()">↻ ล้างตัวกรอง</button>
+            <button class="adm-btn secondary" style="flex:1;font-size:12px;padding:8px 12px;" onclick="clearBrowseFilters()">↻ <span data-i18n="browse.clear">Clear filters</span></button>
           </div>
         </aside>
         <div>
@@ -8996,7 +9001,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <p class="footer-desc" data-i18n="footer.brand.desc">Asia's wellness marketplace. Curated retreats and certified specialists, starting from Chiang Mai.</p>
     </div>
     <div class="footer-bottom">
-      <div>© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand</div>
+      <div data-i18n="footer.copyright">© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand</div>
       <div class="footer-langs">
         <span onclick="setLang('en')">🇬🇧 English</span>
         <span onclick="setLang('th')">🇹🇭 ไทย</span>
@@ -9299,6 +9304,15 @@ const i18n = {
     'partner.reviews': '💬 Reviews',
     'partner.check': 'Check availability →',
     'mod.modify': 'Modify', 'mod.cancel': 'Cancel',
+    'nav.admin': 'Admin',
+    'prov.cm': 'Chiang Mai', 'prov.bkk': 'Bangkok', 'prov.phuket': 'Phuket', 'prov.krabi': 'Krabi',
+    'prov.pilot': 'Pilot', 'prov.soon': 'Soon',
+    'where.cm': 'Chiang Mai, Thailand', 'where.oldcity': 'Old City', 'where.maerim': 'Mae Rim', 'where.doisuthep': 'Doi Suthep area',
+    'price.under1k': 'Under 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000+',
+    'cert.award': 'Award winners', 'cert.health': 'Public Health Std.', 'cert.verified': 'Verified',
+    'browse.clear': 'Clear filters',
+    'footer.copyright': '© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand',
+    'card.from': 'From', 'card.verifiedPartner': 'Verified Partner', 'card.programs': 'programs',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9406,6 +9420,15 @@ const i18n = {
     'partner.reviews': '💬 รีวิว',
     'partner.check': 'เช็กความว่าง →',
     'mod.modify': 'แก้ไข', 'mod.cancel': 'ยกเลิก',
+    'nav.admin': 'หลังบ้าน',
+    'prov.cm': 'เชียงใหม่', 'prov.bkk': 'กรุงเทพฯ', 'prov.phuket': 'ภูเก็ต', 'prov.krabi': 'กระบี่',
+    'prov.pilot': 'นำร่อง', 'prov.soon': 'เร็วๆ นี้',
+    'where.cm': 'เชียงใหม่, ประเทศไทย', 'where.oldcity': 'เมืองเก่า', 'where.maerim': 'แม่ริม', 'where.doisuthep': 'ดอยสุเทพ',
+    'price.under1k': 'ต่ำกว่า 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000+',
+    'cert.award': 'ได้รับรางวัล', 'cert.health': 'มาตรฐานสาธารณสุข', 'cert.verified': 'ผ่านการตรวจสอบ',
+    'browse.clear': 'ล้างตัวกรอง',
+    'footer.copyright': '© 2026 Wellness · เป็นไปตาม PDPA · PCI DSS · 🇹🇭 ดำเนินการในประเทศไทย',
+    'card.from': 'เริ่มต้น', 'card.verifiedPartner': 'พาร์ตเนอร์ผ่านการตรวจสอบ', 'card.programs': 'โปรแกรม',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9510,6 +9533,15 @@ const i18n = {
     'partner.reviews': '💬 评价',
     'partner.check': '查看可用时段 →',
     'mod.modify': '修改', 'mod.cancel': '取消',
+    'nav.admin': '管理后台',
+    'prov.cm': '清迈', 'prov.bkk': '曼谷', 'prov.phuket': '普吉', 'prov.krabi': '甲米',
+    'prov.pilot': '试点', 'prov.soon': '即将开放',
+    'where.cm': '泰国清迈', 'where.oldcity': '古城区', 'where.maerim': '湄林', 'where.doisuthep': '素贴山地区',
+    'price.under1k': '低于 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000 以上',
+    'cert.award': '获奖商家', 'cert.health': '公共卫生标准', 'cert.verified': '已认证',
+    'browse.clear': '清除筛选',
+    'footer.copyright': '© 2026 Wellness · 符合 PDPA · PCI DSS · 🇹🇭 在泰国运营',
+    'card.from': '起价', 'card.verifiedPartner': '认证合作伙伴', 'card.programs': '个项目',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9614,6 +9646,15 @@ const i18n = {
     'partner.reviews': '💬 리뷰',
     'partner.check': '예약 가능 확인 →',
     'mod.modify': '수정', 'mod.cancel': '취소',
+    'nav.admin': '관리자',
+    'prov.cm': '치앙마이', 'prov.bkk': '방콕', 'prov.phuket': '푸켓', 'prov.krabi': '끄라비',
+    'prov.pilot': '시범 운영', 'prov.soon': '준비 중',
+    'where.cm': '치앙마이, 태국', 'where.oldcity': '구시가지', 'where.maerim': '매림', 'where.doisuthep': '도이수텝 지역',
+    'price.under1k': '1,000 미만', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000 이상',
+    'cert.award': '수상 업체', 'cert.health': '공중보건 표준', 'cert.verified': '인증 완료',
+    'browse.clear': '필터 초기화',
+    'footer.copyright': '© 2026 Wellness · PDPA 준수 · PCI DSS · 🇹🇭 태국 운영',
+    'card.from': '시작가', 'card.verifiedPartner': '인증 파트너', 'card.programs': '개 프로그램',
   }
 };
 
@@ -9629,6 +9670,17 @@ const LANG_REGISTRY = [
 const flagMap = Object.fromEntries(LANG_REGISTRY.map(L => [L.code, L.flag]));
 
 // ============ FUNCTIONS ============
+
+// i18n helper for JS-rendered templates
+function t(key, fallback) {
+  const dict = i18n[state.lang] || i18n.en;
+  return dict[key] || (i18n.en && i18n.en[key]) || fallback || key;
+}
+
+// Re-render hooks: called after setLang() to refresh JS-rendered content
+const I18N_RERENDER_HOOKS = [];
+function registerI18nRerender(fn) { if (typeof fn === 'function') I18N_RERENDER_HOOKS.push(fn); }
+function runI18nRerender() { I18N_RERENDER_HOOKS.forEach(fn => { try { fn(); } catch (e) {} }); }
 
 function applyI18n() {
   const dict = i18n[state.lang] || i18n.en;
@@ -9718,6 +9770,7 @@ function setLang(lang) {
   renderLangDropdown();
   renderMobileLangs();
   updateLocalizedDates();
+  runI18nRerender();
   // Auto-switch currency to match the chosen language
   const targetCurrency = LANG_TO_CURRENCY[lang];
   if (targetCurrency && FX[targetCurrency]) {
@@ -9853,7 +9906,7 @@ function buildCard(p) {
             <span class="count">(${p.reviews})</span>
           </div>
           <div class="card-price">
-            <div class="from">From</div>
+            <div class="from">${t('card.from','From')}</div>
             <div class="amount">฿${p.price.toLocaleString()}</div>
           </div>
         </div>
@@ -9867,7 +9920,7 @@ function buildPartnerCard(pa) {
     <div class="program-card" onclick="openPartner(${pa.id})">
       <div class="card-image">
         <img src="${imgUrl}" alt="${pa.name}" loading="lazy"/>
-        <span class="card-badge verified">✓ Verified Partner</span>
+        <span class="card-badge verified">✓ ${t('card.verifiedPartner','Verified Partner')}</span>
       </div>
       <div class="card-body">
         <div class="card-meta">📍 ${pa.loc}</div>
@@ -9878,7 +9931,7 @@ function buildPartnerCard(pa) {
             <span class="star">★</span><span class="score">${pa.rating}</span>
             <span class="count">(${pa.reviews})</span>
           </div>
-          <div style="font-size:13px;color:var(--primary);font-weight:600;">${pa.programs} programs →</div>
+          <div style="font-size:13px;color:var(--primary);font-weight:600;">${pa.programs} ${t('card.programs','programs')} →</div>
         </div>
       </div>
     </div>`;
@@ -9888,6 +9941,7 @@ function renderGrids() {
   document.getElementById('browseGrid').innerHTML = programs.map(buildCard).join('');
   updateBrowseFilterCounts();
 }
+registerI18nRerender(renderGrids);
 
 /* ===== BROWSE FILTERS — real-time filtering on ticked checkboxes ===== */
 function getCheckedFilters() {
