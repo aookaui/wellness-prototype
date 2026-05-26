@@ -4857,7 +4857,7 @@ a { color: inherit; text-decoration: none; }
 
           <div class="bsc-row">
             <span class="bsc-row-ico">📅</span>
-            <span>พ., 20 พ.ค. 2569 · 14:00</span>
+            <span id="bscBookingDate" data-i18n="bsc.date">Wed, 20 May 2026 · 14:00</span>
           </div>
 
           <div class="bsc-divider"></div>
@@ -5013,7 +5013,7 @@ a { color: inherit; text-decoration: none; }
           <div class="sub" data-i18n="confirm.notif.sub">Multi-channel delivery · Multi-language templates · Retry on failure</div>
         </div>
         <span style="font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <span id="notifSectionToggleText">แสดง</span>
+          <span id="notifSectionToggleText" data-i18n="notif.show">Show</span>
           <span id="notifSectionChevron" style="display:inline-block;transition:transform 0.2s;font-size:14px;">▾</span>
         </span>
       </div>
@@ -5022,25 +5022,22 @@ a { color: inherit; text-decoration: none; }
       <!-- 2-Stage Booking Flow Banner -->
       <div style="margin:14px 0 18px;padding:14px 18px;background:linear-gradient(135deg,#fff8f3 0%,#ffeee5 100%);border:1px solid #ffd9c5;border-radius:10px;font-size:13px;color:var(--text-soft);">
         <strong style="color:var(--coral-dark);display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          <span style="font-size:18px;">🔄</span> Booking Flow · 2 ขั้นตอน
+          <span style="font-size:18px;">🔄</span> <span data-i18n="notif.flowTitle">Booking Flow · 2 stages</span>
         </strong>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:white;border-radius:999px;border:1px solid #ffd9c5;font-size:12px;font-weight:700;color:var(--coral-dark);">
-            <span>📩</span> 1. รับเรื่องการจอง <span style="font-size:10px;font-weight:600;color:var(--muted);">(ส่งทันที)</span>
+            <span>📩</span> <span data-i18n="notif.step1">1. Booking received</span> <span style="font-size:10px;font-weight:600;color:var(--muted);" data-i18n="notif.step1meta">(sent immediately)</span>
           </span>
           <span style="color:var(--muted);">→</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:white;border-radius:999px;border:1px solid #ffd9c5;font-size:12px;font-weight:700;color:#8a6d1e;">
-            <span>🔍</span> 2. Admin ตรวจสอบการชำระเงิน <span style="font-size:10px;font-weight:600;color:var(--muted);">(~30 นาที)</span>
+            <span>🔍</span> <span data-i18n="notif.step2">2. Admin verifies payment</span> <span style="font-size:10px;font-weight:600;color:var(--muted);" data-i18n="notif.step2meta">(~30 min)</span>
           </span>
           <span style="color:var(--muted);">→</span>
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:white;border-radius:999px;border:1px solid var(--primary);font-size:12px;font-weight:700;color:var(--primary-dark);">
-            <span>✓</span> 3. Booking Confirmation <span style="font-size:10px;font-weight:600;color:var(--muted);">(หลัง Admin ยืนยัน)</span>
+            <span>✓</span> <span data-i18n="notif.step3">3. Booking Confirmation</span> <span style="font-size:10px;font-weight:600;color:var(--muted);" data-i18n="notif.step3meta">(after Admin confirms)</span>
           </span>
         </div>
-        <div style="margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6;">
-          ℹ ทันทีที่ลูกค้าจอง · ระบบส่งอีเมล <strong>"รับเรื่องการจอง"</strong> เพื่อแจ้งว่ากำลังตรวจสอบ ·
-          เมื่อ Admin ยืนยันการชำระเงินผ่านระบบ · จึงส่งอีเมล <strong>"Booking Confirmation"</strong> ฉบับสมบูรณ์ตามหลัง
-        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6;" data-i18n="notif.flowExplain">ℹ When the customer books, the system sends a "Booking received" email immediately to acknowledge it is under review · Once Admin verifies the payment, the full "Booking Confirmation" email follows.</div>
       </div>
 
       <!-- Tabs: Booking Received / Confirmation / Reminder / Cancellation -->
@@ -7583,35 +7580,31 @@ a { color: inherit; text-decoration: none; }
 <div class="modal-backdrop" id="offerDetailsModal" onclick="if(event.target===this)closeOfferDetailsModal()">
   <div class="modal" style="max-width:600px;padding:28px 32px;">
     <span class="modal-close" onclick="closeOfferDetailsModal()">×</span>
-    <h2 style="font-size:22px;margin-bottom:18px;">รายละเอียดข้อเสนอ</h2>
+    <h2 style="font-size:22px;margin-bottom:18px;" data-i18n="off.title">Offer details</h2>
 
-    <div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:6px;">
-      เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที + welcome herbal tea
-    </div>
+    <div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:6px;" data-i18n="off.programName">Tibetan sound bath session by a specialist · 60 minutes + welcome herbal tea</div>
     <div style="font-size:13px;color:var(--text-soft);margin-bottom:14px;">
-      นักท่องเที่ยว: <strong style="color:var(--text);">2 คน</strong>
+      <span data-i18n="off.travelers">Travelers:</span> <strong style="color:var(--text);"><span data-i18n="off.guests2">2 guests</span></strong>
     </div>
 
     <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:10px 14px;background:var(--bg);border-radius:8px;margin-bottom:18px;">
-      <span>📅</span><strong>พ., 20 พ.ค. 2569 · 14:00 น.</strong>
+      <span>📅</span><strong>พ., 20 พ.ค. 2569 · 14:00</strong>
     </div>
 
     <ul class="bsc-included" style="font-size:13px;">
-      <li>เซสชั่นนำโดย Ajarn Niran Khamphan (Lead Sound Healer · 12 ปี)</li>
-      <li>ผู้เชี่ยวชาญที่ได้รับการรับรอง IICT / Yoga Alliance</li>
-      <li>ขันธ์ขับเสียงทิเบตของแท้ · หล่อด้วยมือตามภูมิปัญญาโลหะ 7 ชนิด</li>
-      <li>ชาสมุนไพร welcome herbal tea ก่อน–หลังเซสชั่น</li>
-      <li>กลิ่นอโรมา + อโรมาบำบัด</li>
-      <li>เสื่อ · หมอน · ผ้าห่ม · ผ้าปิดตา</li>
-      <li>ห้องน้ำสะอาด · ที่จอดรถฟรี · Free WiFi</li>
-      <li>ประกันภัยกลุ่มระหว่างเซสชั่น</li>
-      <li>คำแนะนำการดูแลตัวเองหลังเซสชั่น (PDF · 4 ภาษา)</li>
-      <li>ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น</li>
+      <li data-i18n="off.incl1">Led by Ajarn Niran Khamphan (Lead Sound Healer · 12 years)</li>
+      <li data-i18n="off.incl2">Certified specialists (IICT / Yoga Alliance)</li>
+      <li data-i18n="off.incl3">Authentic Tibetan singing bowls · hand-forged 7-metal alloy</li>
+      <li data-i18n="off.incl4">Welcome herbal tea before & after the session</li>
+      <li data-i18n="off.incl5">Aromatherapy + essential oils</li>
+      <li data-i18n="off.incl6">Mat · cushion · blanket · eye pillow</li>
+      <li data-i18n="off.incl7">Clean restrooms · Free parking · Free WiFi</li>
+      <li data-i18n="off.incl8">Group insurance during the session</li>
+      <li data-i18n="off.incl9">After-session self-care guide (PDF · 4 languages)</li>
+      <li data-i18n="off.incl10">Free cancellation up to 24 hours before the session</li>
     </ul>
 
-    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.6;">
-      💡 ไม่รวม: ค่ารถรับ-ส่งจากที่พัก · ทิปและสินน้ำใจ · ค่าใช้จ่ายส่วนตัวอื่นๆ
-    </div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.6;" data-i18n="off.exclNote">💡 Not included: Hotel pickup/drop-off · Tips and gratuities · Other personal expenses</div>
   </div>
 </div>
 
@@ -7950,9 +7943,9 @@ a { color: inherit; text-decoration: none; }
 <div class="modal-backdrop" id="cancelBookingModal">
   <div class="modal" style="max-width:600px;">
     <span class="modal-close" onclick="closeCancelBooking()">×</span>
-    <div style="display:inline-flex;align-items:center;gap:6px;background:#fde9e1;color:var(--coral-dark);padding:4px 12px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:10px;">❌ ยกเลิกการจอง</div>
-    <h2 style="font-size:22px;margin-bottom:4px;">ยืนยันการยกเลิกการจอง?</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">การจองนี้จะถูกยกเลิกและเงินจะถูกคืนตามนโยบาย</p>
+    <div style="display:inline-flex;align-items:center;gap:6px;background:#fde9e1;color:var(--coral-dark);padding:4px 12px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:10px;" data-i18n="cb.pill">❌ Cancel Booking</div>
+    <h2 style="font-size:22px;margin-bottom:4px;" data-i18n="cb.title">Confirm booking cancellation?</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;" data-i18n="cb.sub">This booking will be cancelled and the refund issued per policy</p>
 
     <!-- Booking summary card -->
     <div style="display:flex;gap:14px;background:var(--bg);border-radius:10px;padding:14px;margin-bottom:14px;">
@@ -7960,59 +7953,59 @@ a { color: inherit; text-decoration: none; }
       <div style="flex:1;min-width:0;">
         <div style="font-weight:800;font-size:15px;margin-bottom:2px;">Tibetan Sound Bath Session — 60 min</div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Saen Sabai Sanctuary · Mae Rim, Chiang Mai</div>
-        <div style="font-size:12px;color:var(--text-soft);">📅 Wed · May 20, 2026 · 14:00 · 👥 2 guests · รหัส <code style="background:white;padding:1px 6px;border-radius:3px;font-family:monospace;font-size:11px;">WLN-CM-2026-058391</code></div>
+        <div style="font-size:12px;color:var(--text-soft);">📅 Wed · May 20, 2026 · 14:00 · 👥 <span data-i18n="cb.guests2">2 guests</span> · <span data-i18n="cb.refLabel">Ref</span> <code style="background:white;padding:1px 6px;border-radius:3px;font-family:monospace;font-size:11px;">WLN-CM-2026-058391</code></div>
       </div>
     </div>
 
     <!-- Refund policy -->
     <div style="background:#f0f9f4;border:1px solid var(--primary);border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-      <div style="font-weight:800;color:var(--primary-dark);font-size:14px;margin-bottom:6px;">✓ ยกเลิกฟรี (Free Cancellation)</div>
+      <div style="font-weight:800;color:var(--primary-dark);font-size:14px;margin-bottom:6px;" data-i18n="cb.freeTitle">✓ Free Cancellation</div>
       <div style="font-size:13px;color:var(--text-soft);line-height:1.5;">
-        วันนี้คือวันสุดท้ายของการยกเลิกฟรี · ตาม <strong>Semi-Flexible</strong> tier · กำหนดส่ง <strong>May 13, 14:00 ICT</strong>
+        <span data-i18n="cb.freeBefore">Today is the last day for free cancellation · per</span> <strong>Semi-Flexible</strong> tier · <span data-i18n="cb.freeDue">deadline</span> <strong>May 13, 14:00 ICT</strong>
       </div>
     </div>
 
     <!-- Refund breakdown -->
     <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:10px;">💰 รายละเอียดการคืนเงิน</div>
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:10px;" data-i18n="cb.refundBreakdown">💰 Refund breakdown</div>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;">
-        <div style="display:flex;justify-content:space-between;"><span>ค่าโปรแกรม (Service)</span><span>฿2,780</span></div>
-        <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>ค่าธรรมเนียมยกเลิก</span><span>—฿0 (0%)</span></div>
-        <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid var(--border);font-weight:800;font-size:15px;color:var(--primary-dark);"><span>คืนเงินรวม</span><span>฿2,780</span></div>
+        <div style="display:flex;justify-content:space-between;"><span data-i18n="cb.serviceFee">Program (Service)</span><span>฿2,780</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);"><span data-i18n="cb.cancelFee">Cancellation fee</span><span>—฿0 (0%)</span></div>
+        <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid var(--border);font-weight:800;font-size:15px;color:var(--primary-dark);"><span data-i18n="cb.totalRefund">Total refund</span><span>฿2,780</span></div>
       </div>
       <div style="margin-top:10px;padding:8px 12px;background:var(--primary-light);border-radius:6px;font-size:12px;color:var(--primary-dark);">
-        🔁 คืนเงินกลับช่องทางเดิม <strong>QR / PromptPay</strong> · ภายใน <strong>3–5 วันทำการ</strong>
+        🔁 <span data-i18n="cb.refundChannel">Refund to original channel</span> <strong>QR / PromptPay</strong> · <span data-i18n="cb.refundWithin">within</span> <strong data-i18n="cb.refundDays">3–5 business days</strong>
       </div>
     </div>
 
     <!-- Reason -->
     <div style="margin-bottom:14px;">
-      <label style="font-size:12px;font-weight:700;color:var(--text-soft);display:block;margin-bottom:6px;">เหตุผลที่ยกเลิก <span style="color:var(--coral);">*</span></label>
+      <label style="font-size:12px;font-weight:700;color:var(--text-soft);display:block;margin-bottom:6px;"><span data-i18n="cb.reason">Cancellation reason</span> <span style="color:var(--coral);">*</span></label>
       <select id="cancelReason" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:white;">
-        <option value="">— เลือกเหตุผล —</option>
-        <option>📅 แผนเปลี่ยน · ไปไม่ได้ตามวันที่จอง</option>
-        <option>🤒 เจ็บป่วย / ไม่สบาย</option>
-        <option>🚨 เหตุฉุกเฉิน / ภาระครอบครัว</option>
-        <option>✈ การเดินทางมีปัญหา</option>
-        <option>🔄 พบโปรแกรมอื่นที่เหมาะกว่า</option>
-        <option>💰 เรื่องค่าใช้จ่าย</option>
-        <option>❓ อื่นๆ (โปรดระบุด้านล่าง)</option>
+        <option value="" data-i18n="cb.reasonChoose">— Choose a reason —</option>
+        <option data-i18n="cb.reason1">📅 Plans changed · Can't attend on the booked date</option>
+        <option data-i18n="cb.reason2">🤒 Sick / Unwell</option>
+        <option data-i18n="cb.reason3">🚨 Emergency / Family obligation</option>
+        <option data-i18n="cb.reason4">✈ Travel issues</option>
+        <option data-i18n="cb.reason5">🔄 Found a better-fit program</option>
+        <option data-i18n="cb.reason6">💰 Cost concerns</option>
+        <option data-i18n="cb.reason7">❓ Other (please specify below)</option>
       </select>
     </div>
 
     <div style="margin-bottom:14px;">
-      <label style="font-size:12px;font-weight:700;color:var(--text-soft);display:block;margin-bottom:6px;">ความคิดเห็นเพิ่มเติม (ไม่บังคับ)</label>
-      <textarea id="cancelComment" rows="2" placeholder="ช่วยให้เราปรับปรุงบริการ..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
+      <label style="font-size:12px;font-weight:700;color:var(--text-soft);display:block;margin-bottom:6px;" data-i18n="cb.commentLabel">Additional comments (optional)</label>
+      <textarea id="cancelComment" rows="2" placeholder="Help us improve our service..." data-i18n-attr="placeholder" data-i18n-key="cb.commentPh" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;"></textarea>
     </div>
 
     <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;cursor:pointer;margin-bottom:18px;padding:12px 14px;background:#fff8f3;border:1px solid #ffd9c5;border-radius:8px;">
       <input type="checkbox" id="cancelAccept" style="margin-top:2px;"/>
-      <span>ฉันยืนยันการยกเลิกและเข้าใจว่าจะได้รับการคืนเงิน <strong>฿2,780</strong> ภายใน 3–5 วันทำการ · ไม่สามารถกู้คืนการจองนี้ได้</span>
+      <span><span data-i18n="cb.acceptPre">I confirm the cancellation and understand the refund of</span> <strong>฿2,780</strong> <span data-i18n="cb.acceptPost">will arrive within 3–5 business days · this booking cannot be restored</span></span>
     </label>
 
     <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--border);">
-      <button class="btn btn-outline" type="button" onclick="closeCancelBooking()">เก็บการจองไว้</button>
-      <button class="btn btn-primary" type="button" id="cancelBookingConfirmBtn" onclick="confirmCancelBooking()" style="background:var(--coral);">❌ ยืนยันยกเลิกการจอง</button>
+      <button class="btn btn-outline" type="button" onclick="closeCancelBooking()" data-i18n="cb.keep">Keep booking</button>
+      <button class="btn btn-primary" type="button" id="cancelBookingConfirmBtn" onclick="confirmCancelBooking()" style="background:var(--coral);" data-i18n="cb.confirm">❌ Confirm cancellation</button>
     </div>
   </div>
 </div>
@@ -9558,6 +9551,590 @@ const i18n = {
     'login.audit': 'All sign-ins are logged in the Audit Log · 2FA recommended in Production · Session timeout 30 minutes',
     'login.noSelfReg': '🚫 Self-registration is disabled',
     'login.contactSuper': 'Admin accounts can only be created by a Super Admin · Contact the system team at',
+
+    // ===== OFFER DETAILS MODAL =====
+    'mod.offer.title': 'Offer details',
+    'mod.offer.headline': 'Tibetan Sound Bath session with a certified specialist · 60 min + welcome herbal tea',
+    'mod.offer.guests': 'Travelers:',
+    'mod.offer.guestsVal': '<strong style="color:var(--text);">2 people</strong>',
+    'mod.offer.dateVal': '📅 <strong>Wed, May 20, 2026 · 14:00</strong>',
+    'mod.offer.inc1': 'Session led by Ajarn Niran Khamphan (Lead Sound Healer · 12 years)',
+    'mod.offer.inc2': 'IICT / Yoga Alliance certified specialist',
+    'mod.offer.inc3': 'Authentic Tibetan singing bowls · hand-poured 7-metal alloy',
+    'mod.offer.inc4': 'Welcome herbal tea before and after the session',
+    'mod.offer.inc5': 'Aromatherapy with natural incense',
+    'mod.offer.inc6': 'Mats · cushions · blankets · eye covers',
+    'mod.offer.inc7': 'Clean restrooms · free parking · free WiFi',
+    'mod.offer.inc8': 'Group insurance during the session',
+    'mod.offer.inc9': 'Post-session self-care guide (PDF · 4 languages)',
+    'mod.offer.inc10': 'Free cancellation up to 24 hours before the session',
+    'mod.offer.excludes': '💡 Not included: hotel pickup/drop-off · tips & gratuities · other personal expenses',
+
+    // ===== CONFIRM ACTION MODAL =====
+    'confirm.title': 'Confirm action',
+    'confirm.noteLabel': '📝 Note',
+    'confirm.notePlaceholder': 'Provide a reason / supporting note...',
+    'confirm.noteHint': 'Notes are saved in the Audit Log and attached to the customer email',
+    'confirm.cancel': 'Cancel',
+    'confirm.yes': 'Confirm',
+
+    // ===== ADMIN USER ADD/EDIT MODAL =====
+    'mod.aduser.titleAdd': '+ Add Admin user',
+    'mod.aduser.titleEdit': '✏ Edit Admin user',
+    'mod.aduser.sub': 'Created by Super Admin',
+    'mod.aduser.superWarn': '🔒 Super Admin account · role and status cannot be changed (prevents losing the last Super Admin)',
+    'mod.aduser.name': 'Full name',
+    'mod.aduser.namePh': 'e.g. Wattanarat Y.',
+    'mod.aduser.email': 'Email',
+    'mod.aduser.username': 'Username',
+    'mod.aduser.usernamePh': 'For sign-in',
+    'mod.aduser.password': 'Password',
+    'mod.aduser.passwordPh': 'Set initial password',
+    'mod.aduser.passwordHint': 'User can change their own password after first sign-in · system sends invitation email with a temporary link',
+    'mod.aduser.role': 'Role',
+    'mod.aduser.role.super': '👑 Super Admin · full rights',
+    'mod.aduser.role.admin': '⚙️ Admin · manages the system',
+    'mod.aduser.role.cs': '🤝 CS Agent · customer service',
+    'mod.aduser.province': 'Province',
+    'mod.aduser.prov.cnx': 'Chiang Mai',
+    'mod.aduser.prov.bkk': 'Bangkok',
+    'mod.aduser.prov.hkt': 'Phuket',
+    'mod.aduser.prov.all': 'All provinces',
+    'mod.aduser.status': 'Status',
+    'mod.aduser.status.active': '✓ Active',
+    'mod.aduser.status.disabled': '⏸ Disabled',
+    'mod.aduser.cancel': 'Cancel',
+    'mod.aduser.save': '💾 Save',
+
+    // ===== ADM EDIT MODAL =====
+    'mod.admEdit.title': 'Edit',
+    'mod.admEdit.manualBanner': '📝 <strong>Book on behalf of customer (Manual Entry)</strong> — for cases where the customer did not book online (Walk-in / phone / LINE / Partner direct) · the system records it as a regular booking + blocks the seat + sends a confirmation email to the customer (if email provided)',
+    'mod.admEdit.cancel': 'Cancel',
+    'mod.admEdit.save': '💾 Save',
+
+    // ===== ADM VIEW MODAL =====
+    'mod.admView.pill': '👁 View data',
+    'mod.admView.title': 'Details',
+    'mod.admView.close': 'Close',
+    'mod.admView.edit': '✏ Edit this record',
+
+    // ===== CERT DOC MODAL =====
+    'mod.certDoc.pill': '📄 Certificate document · Admin view',
+    'mod.certDoc.issuer': 'Issued by',
+    'mod.certDoc.issued': 'Issue date',
+    'mod.certDoc.expiry': 'Expiry date',
+    'mod.certDoc.download': '⬇ Download',
+    'mod.certDoc.expand': '⛶ Expand',
+    'mod.certDoc.toastDownload': 'Document (PDF) downloaded',
+    'mod.certDoc.toastExpand': 'Document opened in full size',
+    'mod.certDoc.notice': 'Viewing this document is for internal review only — <strong>no notification is sent to the Partner</strong> · the system records an audit log for compliance',
+    'mod.certDoc.close': 'Close',
+
+    // ===== PARTNER BOOKING DETAIL MODAL =====
+    'mod.pbook.pill': '📅 Booking details',
+    'mod.pbook.refLabel': 'Ref',
+    'mod.pbook.customer': 'Customer',
+    'mod.pbook.guests': 'Guests',
+    'mod.pbook.datetime': 'Date & time',
+    'mod.pbook.specialist': 'Specialist',
+    'mod.pbook.tier': 'Pricing Tier',
+    'mod.pbook.channel': 'Payment channel',
+    'mod.pbook.total': 'Total',
+    'mod.pbook.contact': '📞 Contact customer',
+    'mod.pbook.close': 'Close',
+    'mod.pbook.markDone': '✓ Mark as completed',
+    'mod.pbook.markDoneToast': '✓ Marked as completed · automatic review request sent to customer',
+
+    // ===== ADMIN BOOKING DETAIL MODAL =====
+    'mod.abook.pill': '📅 Booking details · Admin view',
+    'mod.abook.refLabel': 'Ref',
+    'mod.abook.partnerLabel': 'Partner:',
+    'mod.abook.customer': 'Customer',
+    'mod.abook.guests': 'Guests',
+    'mod.abook.classLabel': '(class)',
+    'mod.abook.datetime': '📅 Date · Time',
+    'mod.abook.specialist': 'Specialist',
+    'mod.abook.bookedAt': '🕐 Booked at',
+    'mod.abook.bookedAtMeta': '(timestamp recorded by customer/Admin)',
+    'mod.abook.tier': 'Tier',
+    'mod.abook.channel': 'Payment channel',
+    'mod.abook.source': '📥 Booking source',
+    'mod.abook.manualNote': 'Note:',
+    'mod.abook.total': 'Total',
+    'mod.abook.contact': '📞 Contact customer',
+    'mod.abook.taxLabel': '📋 Tax Invoice',
+    'mod.abook.cancelHead': '❌ Cancellation',
+    'mod.abook.cancelReason': 'Reason:',
+    'mod.abook.cancelRefund': 'Refund:',
+    'mod.abook.reviewHead': '⭐ Customer review · 3 levels',
+    'mod.abook.close': 'Close',
+    'mod.abook.resend': '📧 Resend receipt',
+    'mod.abook.edit': '✏ Edit',
+
+    // ===== TEMPLATE EDIT MODAL =====
+    'mod.tplEdit.pill': '✏ Edit email template',
+    'mod.tplEdit.fileLabel': 'File:',
+    'mod.tplEdit.varsHint': '· Use variables',
+    'mod.tplEdit.varsEtc': '· etc.',
+    'mod.tplEdit.subject': 'Subject (email subject)',
+    'mod.tplEdit.heading': 'Heading (content title)',
+    'mod.tplEdit.body': 'Body (main content)',
+    'mod.tplEdit.cta': 'CTA Label (button)',
+    'mod.tplEdit.footer': 'Footer text',
+    'mod.tplEdit.cancel': 'Cancel',
+    'mod.tplEdit.preview': '👁 Preview',
+    'mod.tplEdit.test': '📧 Send test',
+    'mod.tplEdit.save': '💾 Save',
+    'mod.tplEdit.testToast': '📧 Test email sent to your inbox',
+
+    // ===== TEMPLATE PREVIEW MODAL =====
+    'mod.tplPrev.pill': '👁 Email preview',
+    'mod.tplPrev.sub': 'A preview of what the customer will receive · variables are replaced with sample data',
+    'mod.tplPrev.close': 'Close',
+    'mod.tplPrev.edit': '✏ Edit this template',
+
+    // ===== CANCEL BOOKING MODAL =====
+    'mod.cancel.pill': '❌ Cancel booking',
+    'mod.cancel.title': 'Confirm cancellation?',
+    'mod.cancel.sub': 'This booking will be cancelled and refunded according to policy',
+    'mod.cancel.summaryTitle': 'Tibetan Sound Bath Session — 60 min',
+    'mod.cancel.summaryMeta': 'Saen Sabai Sanctuary · Mae Rim, Chiang Mai',
+    'mod.cancel.summaryDate': '📅 Wed · May 20, 2026 · 14:00 · 👥 2 guests · Ref',
+    'mod.cancel.freeHead': '✓ Free Cancellation',
+    'mod.cancel.freeBody': 'Today is the last day for free cancellation · per <strong>Semi-Flexible</strong> tier · deadline <strong>May 13, 14:00 ICT</strong>',
+    'mod.cancel.refundHead': '💰 Refund details',
+    'mod.cancel.refundService': 'Service (Program fee)',
+    'mod.cancel.refundFee': 'Cancellation fee',
+    'mod.cancel.refundTotal': 'Total refund',
+    'mod.cancel.refundMethod': '🔁 Refunded to <strong>QR / PromptPay</strong> · within <strong>3–5 business days</strong>',
+    'mod.cancel.reason': 'Reason for cancellation',
+    'mod.cancel.reasonPh': '— Select a reason —',
+    'mod.cancel.reason1': '📅 Plans changed · cannot make it on this date',
+    'mod.cancel.reason2': '🤒 Illness / not well',
+    'mod.cancel.reason3': '🚨 Emergency / family matters',
+    'mod.cancel.reason4': '✈ Travel issues',
+    'mod.cancel.reason5': '🔄 Found a more suitable program',
+    'mod.cancel.reason6': '💰 Cost-related',
+    'mod.cancel.reason7': '❓ Other (please specify below)',
+    'mod.cancel.commentLabel': 'Additional comments (optional)',
+    'mod.cancel.commentPh': 'Help us improve our service...',
+    'mod.cancel.confirmCheck': 'I confirm the cancellation and understand I will receive a refund of <strong>฿2,780</strong> within 3–5 business days · this booking cannot be restored',
+    'mod.cancel.keepBtn': 'Keep booking',
+    'mod.cancel.confirmBtn': '❌ Confirm cancellation',
+
+    // ===== SLOT ADD MODAL =====
+    'mod.slotAdd.pill': '🛡 ADMIN OVERRIDE',
+    'mod.slotAdd.title': '+ Add slot for a specific date',
+    'mod.slotAdd.sub': 'For cases where the Partner\'s slots are full or there is a special group · this slot only applies to the selected date and does not affect the Partner\'s regular schedule',
+    'mod.slotAdd.partner': '🏢 Partner',
+    'mod.slotAdd.partnerPh': '-- Select Partner --',
+    'mod.slotAdd.program': '🌿 Program',
+    'mod.slotAdd.programPh': '-- Select Partner first --',
+    'mod.slotAdd.date': '📅 Date',
+    'mod.slotAdd.capacity': '👥 Capacity (Seats)',
+    'mod.slotAdd.start': '⏰ Start time',
+    'mod.slotAdd.end': '⏰ End time',
+    'mod.slotAdd.reason': '📝 Reason (for Audit Log)',
+    'mod.slotAdd.reasonPh': 'e.g. group booking of 8 · regular slots full · special request',
+    'mod.slotAdd.info': 'Override slots show a <strong>"🛡 Admin"</strong> tag · customers see and book them like regular slots · the Partner is not automatically notified (they will see it when someone books)',
+    'mod.slotAdd.cancel': 'Cancel',
+    'mod.slotAdd.save': '💾 Save & add slot',
+
+    // ===== SLOT DETAIL MODAL =====
+    'mod.slotDet.pill': '🪑 Slot details',
+    'mod.slotDet.capacity': 'Total seats',
+    'mod.slotDet.booked': 'Booked',
+    'mod.slotDet.remaining': 'Available',
+    'mod.slotDet.bookings': '👥 Customers booked',
+    'mod.slotDet.delete': '🗑 Delete this Override slot',
+    'mod.slotDet.close': 'Close',
+
+    // ===== OMNICHANNEL MODAL =====
+    'mod.omni.pill': '🎛 ADMIN VIEW',
+    'mod.omni.title': 'Omnichannel Dashboard',
+    'mod.omni.sub': 'Customer messages from every channel unified into a single inbox for the Customer Service team',
+    'mod.omni.tab.inbox': '📥 Inbox',
+    'mod.omni.tab.queue': '⏰ Follow-up queue',
+    'mod.omni.tab.done': '✓ Resolved',
+    'mod.omni.stat.open': 'Open',
+    'mod.omni.stat.urgent': 'Urgent',
+    'mod.omni.stat.responseAvg': '12 min',
+    'mod.omni.stat.responseLabel': 'Avg. response',
+    'mod.omni.smart': '<strong style="color:var(--text);">✨ Smart Routing:</strong> The system auto-tags language, urgency and intent, then assigns to the right Agent · Quick reply templates available for instant responses',
+    'mod.omni.gotIt': 'Got it ✓',
+
+    // ===== ADMIN SLOTS PAGE =====
+    'adm.slots.banner.title': 'Admin only · Real-time Slot Manager',
+    'adm.slots.banner.sub': 'Aggregates slots from every Partner/Program · view occupancy · add Override slots for specific dates (when slots are full or for special groups) · Partners cannot see this page',
+    'adm.slots.liveText': 'Real-time · updated',
+    'adm.slots.kpi.total': '📅 Total slots (7 days)',
+    'adm.slots.kpi.full': '🔴 Full slots',
+    'adm.slots.kpi.hot': '🟡 Almost full (≥80%)',
+    'adm.slots.kpi.open': '🟢 Available slots',
+    'adm.slots.search': '🔍 Search Partner / Program...',
+    'adm.slots.allPartners': 'All Partners',
+    'adm.slots.allPrograms': 'All Programs',
+    'adm.slots.allStatuses': 'All statuses',
+    'adm.slots.status.full': '🔴 Full',
+    'adm.slots.status.hot': '🟡 Almost full',
+    'adm.slots.status.open': '🟢 Available',
+    'adm.slots.status.override': '🛡 Admin Override',
+    'adm.slots.sort.title': 'Sort order',
+    'adm.slots.sort.dateAsc': '📅 Nearest first',
+    'adm.slots.sort.dateDesc': '📅 Farthest first',
+    'adm.slots.sort.fillDesc': '📊 Highest fill %',
+    'adm.slots.sort.fullFirst': '🔴 Full slots first',
+    'adm.slots.reset': '↺ Reset filters',
+    'adm.slots.resetTitle': 'Clear all filters',
+    'adm.slots.refreshTitle': 'Manual refresh',
+    'adm.slots.addOverride': '+ Add slot (Override)',
+    'adm.slots.dateRange': '📅 Date range:',
+    'adm.slots.range7': 'Next 7 days',
+    'adm.slots.range14': 'Next 14 days',
+    'adm.slots.range30': 'Next 30 days',
+    'adm.slots.range60': 'Next 60 days (max)',
+    'adm.slots.rangeCustom': '🎯 Custom',
+    'adm.slots.orPick': 'or pick specific dates:',
+    'adm.slots.dateTo': 'to',
+    'adm.slots.clearDates': '↻ Clear dates',
+    'adm.slots.clearDatesTitle': 'Clear custom dates',
+    'adm.slots.toastRefreshed': '🔄 Slot data refreshed',
+
+    // ===== ADMIN TAX INVOICES PAGE =====
+    'adm.tax.bannerHead': 'Full tax invoices · VAT 7%',
+    'adm.tax.bannerBody': 'Requested by customers at checkout · Admin verifies info and issues the document (automatic when data is complete) · sent by email + kept in account history',
+    'adm.tax.report': '📊 VAT report',
+    'adm.tax.search': 'Search by booking ref / company / Tax ID...',
+    'adm.tax.statusAll': 'All statuses',
+    'adm.tax.status.pending': '⏳ Pending',
+    'adm.tax.status.issued': '✓ Issued',
+    'adm.tax.status.sent': '📧 Sent',
+    'adm.tax.status.cancelled': '✗ Cancelled',
+    'adm.tax.branchAll': 'All branch types',
+    'adm.tax.branchHead': 'Headquarters',
+    'adm.tax.branchSub': 'Branch',
+    'adm.tax.periodMonth': 'This month',
+    'adm.tax.periodLastMonth': 'Last month',
+    'adm.tax.periodYear': 'This year',
+    'adm.tax.exportCsv': '⬇ Export CSV',
+    'adm.tax.col.no': 'Invoice no.',
+    'adm.tax.col.booking': 'Booking',
+    'adm.tax.col.company': 'Company · Tax ID',
+    'adm.tax.col.branch': 'Branch',
+    'adm.tax.col.address': 'Address',
+    'adm.tax.col.amount': 'Amount · VAT 7%',
+    'adm.tax.col.status': 'Status',
+    'adm.tax.col.action': 'Actions',
+    'adm.tax.act.issue': '✓ Issue document',
+    'adm.tax.act.view': 'View',
+    'adm.tax.act.reject': 'Reject',
+    'adm.tax.act.viewPdf': 'View PDF',
+    'adm.tax.act.resend': '📧 Resend',
+    'adm.tax.pill.pending': '⏳ Pending',
+    'adm.tax.pill.sent': '✓ Sent',
+    'adm.tax.report.label': 'VAT report',
+    'adm.tax.csv.label': 'Tax invoice CSV',
+
+    // ===== ADMIN REVIEWS PAGE =====
+    'adm.reviews.banner': 'ℹ <strong>Review customer-submitted feedback</strong> · Verified purchases only · Auto-detects spam and unusual ratings',
+    'adm.reviews.filter.pending': 'Pending review (3)',
+    'adm.reviews.filter.spam': 'Suspected spam',
+    'adm.reviews.filter.low': 'Low rating',
+    'adm.reviews.allLangs': 'All languages',
+    'adm.reviews.bulkApprove': 'Bulk approve',
+    'adm.reviews.bulkLabel': 'selected reviews',
+    'adm.reviews.anon': 'Anonymous user #4421',
+    'adm.reviews.pill.spam': 'Suspected SPAM',
+    'adm.reviews.pill.low': 'Low rating',
+    'adm.reviews.pill.needTrans': 'Needs translation',
+    'adm.reviews.pill.hasUrl': 'Contains URL',
+    'adm.reviews.pill.mismatch': 'Score/text mismatch',
+    'adm.reviews.pill.newAccount': 'New account',
+    'adm.reviews.metaAgo3h': '3 hr ago',
+    'adm.reviews.metaAgo1d': 'Yesterday',
+    'adm.reviews.metaAgo2d': '2 days ago',
+    'adm.reviews.verifiedPurchase': 'Verified purchase',
+    'adm.reviews.translate': '🌐 Translate',
+    'adm.reviews.approve': '✓ Approve',
+    'adm.reviews.reject': '🗑 Reject',
+
+    // ===== ADMIN LANGUAGES PAGE =====
+    'adm.lang.intro': '🔌 Plug-in architecture · add languages without modifying the Core System',
+    'adm.lang.add': '+ Add language (Plug-in)',
+    'adm.lang.addLabel': 'New language',
+    'adm.lang.col.lang': 'Language',
+    'adm.lang.col.code': 'Code',
+    'adm.lang.col.file': 'Locale file',
+    'adm.lang.col.coverage': 'Coverage',
+    'adm.lang.col.updated': 'Last update',
+    'adm.lang.col.status': 'Status',
+    'adm.lang.col.action': 'Actions',
+    'adm.lang.name.en': 'English',
+    'adm.lang.name.th': 'Thai · ไทย',
+    'adm.lang.name.zh': 'Chinese (Simplified)',
+    'adm.lang.name.ko': 'Korean · 한국어',
+    'adm.lang.name.ja': 'Japanese · 日本語',
+    'adm.lang.status.default': 'Default',
+    'adm.lang.status.pilot': 'Pilot market',
+    'adm.lang.status.belowThreshold': 'Below threshold',
+    'adm.lang.status.draft': 'Draft',
+    'adm.lang.act.edit': 'Edit',
+    'adm.lang.act.sync': 'Sync',
+    'adm.lang.act.translate': 'Continue translation',
+    'adm.lang.act.activate': 'Activate',
+    'adm.lang.thisItem': 'this item',
+    'adm.lang.thisLang': 'this language',
+    'adm.lang.archHead': '🛡 Architecture:',
+    'adm.lang.archBody': 'Register languages via <code style="background:white;padding:2px 6px;border-radius:3px;">LANG_REGISTRY[]</code> + a JSON file · supports RTL languages via the <code style="background:white;padding:2px 6px;border-radius:3px;">rtl: true</code> flag',
+
+    // ===== ADMIN PAYMENTS PAGE =====
+    'adm.pay.intro': '💳 Configure Payment Providers',
+    'adm.pay.helpHead': 'ℹ Each channel has 2 switches',
+    'adm.pay.fee.head': '💰 Service fee (left switch):',
+    'adm.pay.fee.body': '<strong>On</strong> → enter the % fee charged on top of the payment amount (e.g. 3% for credit card) · customer sees it at checkout<br/><strong>Off</strong> → no fee · customer pays exactly the net amount',
+    'adm.pay.enable.head': '⚡ Enable gateway (right switch):',
+    'adm.pay.enable.body': '<strong>On</strong> → appears as an option at checkout · customer can pay via this channel<br/><strong>Off</strong> → hidden from checkout · settings are kept for future activation',
+    'adm.pay.col.fee': '💰 Service fee',
+    'adm.pay.col.enable': '⚡ Enable',
+    'adm.pay.default': 'Default',
+    'adm.pay.feeOff': 'No service fee',
+    'adm.pay.feeTbd': 'Not configured',
+    'adm.pay.toggleFeeTitle': 'Toggle service fee',
+    'adm.pay.toggleEnableTitle': 'Toggle gateway',
+    'adm.pay.qrName': 'QR Code / PromptPay',
+    'adm.pay.qrMeta': '🇹🇭 Thailand · 47% of transactions · Provider: 2C2P',
+    'adm.pay.bankName': 'Bank transfer',
+    'adm.pay.bankMeta': 'SCB · KBank · BBL · KTB · BAY · 12%',
+    'adm.pay.tmName': 'TrueMoney Wallet',
+    'adm.pay.tmMeta': 'e-Wallet · Provider: TrueMoney API · 8%',
+    'adm.pay.cardName': 'Credit / Debit card',
+    'adm.pay.cardMeta': 'VISA · MC · Amex · JCB · Discover · Maestro · Provider: Omise',
+    'adm.pay.alipayName': 'Alipay · 支付宝',
+    'adm.pay.alipayMeta': '🇨🇳 China market · CNY · Provider: Alipay International',
+    'adm.pay.wechatName': 'WeChat Pay · 微信支付',
+    'adm.pay.wechatMeta': '🇨🇳 China market · CNY · Provider: WeChat Pay API',
+    'adm.pay.rabbitName': 'Rabbit LINE Pay',
+    'adm.pay.rabbitMeta': 'e-Wallet · 🇹🇭 popular among LINE users',
+    'adm.pay.applePayName': 'Apple Pay',
+    'adm.pay.applePayMeta': 'Coming soon · awaiting Omise integration',
+    'adm.pay.gpayName': 'Google Pay',
+    'adm.pay.gpayMeta': 'Coming soon · awaiting Stripe integration',
+
+    // ===== ADMIN NOTIFICATIONS PAGE =====
+    'adm.notif.bannerHead': 'ℹ Customer email templates · 5 types × 4 languages (EN/TH/ZH/KO):',
+    'adm.notif.bannerBody': 'The system sends emails to customers in the language set in their account preference · click <strong>"Edit"</strong> to adjust Subject & Body · click <strong>"Preview"</strong> to see what the customer will see',
+    'adm.notif.flowHead': '🔄 Booking Email Flow:',
+    'adm.notif.flow.received': '📩 <strong>Booking received</strong>',
+    'adm.notif.flow.receivedMeta': '(sent immediately)',
+    'adm.notif.flow.verify': '🔍 <strong>Admin verifies payment</strong>',
+    'adm.notif.flow.verifyMeta': '(~30 min)',
+    'adm.notif.flow.confirm': '✉️ <strong>Booking confirmation</strong>',
+    'adm.notif.flow.receipt': '🧾 <strong>Receipt</strong>',
+    'adm.notif.flow.confirmMeta': '(after Admin confirms)',
+    'adm.notif.flow.reminder': '⏰ <strong>Activity reminder</strong>',
+    'adm.notif.flow.reminderMeta': '(24 hr before)',
+    'adm.notif.filter.all': 'All templates',
+    'adm.notif.filter.received': '📩 Booking received',
+    'adm.notif.filter.confirm': '✉️ Booking confirmation',
+    'adm.notif.filter.receipt': '🧾 Receipt',
+    'adm.notif.filter.reminder': '⏰ Activity reminder',
+    'adm.notif.filter.cancel': '❌ Cancellation confirmation',
+    'adm.notif.col.type': 'Type',
+    'adm.notif.col.lang': 'Language',
+    'adm.notif.col.tplName': 'Template name (file)',
+    'adm.notif.col.subject': 'Subject (sample)',
+    'adm.notif.col.updated': 'Last edit',
+    'adm.notif.col.status': 'Status',
+    'adm.notif.col.action': 'Actions',
+    'adm.notif.type.received': '📩 Booking received',
+    'adm.notif.type.receivedEn': 'Booking Received',
+    'adm.notif.type.receivedTrigger': 'Trigger: customer submits booking (before Admin verifies)',
+    'adm.notif.type.confirm': '✉️ Booking confirmation',
+    'adm.notif.type.confirmEn': 'Booking Confirmation',
+    'adm.notif.type.confirmTrigger': 'Trigger: Admin confirms payment',
+    'adm.notif.type.receipt': '🧾 Receipt',
+    'adm.notif.type.receiptEn': 'Payment Receipt',
+    'adm.notif.type.receiptTrigger': 'Trigger: sent together with Booking Confirmation after Admin verifies payment · PDF attached · VAT 7%',
+    'adm.notif.type.reminder': '⏰ Activity reminder',
+    'adm.notif.type.reminderEn': 'Activity Reminder',
+    'adm.notif.type.reminderTrigger': 'Trigger: 24 hr before the activity',
+    'adm.notif.type.cancel': '❌ Cancellation confirmation',
+    'adm.notif.type.cancelEn': 'Cancellation Confirmation',
+    'adm.notif.type.cancelTrigger': 'Trigger: customer confirms cancellation',
+    'adm.notif.pill.active': 'Active',
+    'adm.notif.act.edit': '✏ Edit',
+    'adm.notif.act.preview': '👁 Preview',
+    'adm.notif.placeholdersHead': '💡 <strong>Variables (placeholders) available:</strong>',
+    'adm.notif.placeholdersBooking': 'Booking:',
+    'adm.notif.placeholdersFinance': 'Finance:',
+    'adm.notif.placeholdersReceipt': 'Receipt only:',
+
+    // ===== ADMIN CERTS PAGE =====
+    'adm.certs.search': 'Search certificate / partner / issuer...',
+    'adm.certs.allStatus': 'All statuses',
+    'adm.certs.status.valid': 'Valid',
+    'adm.certs.status.near': 'Near expiry (<90 days)',
+    'adm.certs.status.expired': 'Expired',
+    'adm.certs.export': '⬇ Export',
+    'adm.certs.col.cert': 'Certificate',
+    'adm.certs.col.partner': 'Partner',
+    'adm.certs.col.issuer': 'Issued by',
+    'adm.certs.col.issued': 'Issue date',
+    'adm.certs.col.expiry': 'Expiry date',
+    'adm.certs.col.remaining': 'Days left',
+    'adm.certs.col.status': 'Status',
+    'adm.certs.col.action': 'Actions',
+    'adm.certs.lifetime': 'Lifetime',
+    'adm.certs.pill.lifetime': 'Lifetime',
+    'adm.certs.pill.valid': 'Valid',
+    'adm.certs.pill.near': '⚠ Near expiry',
+    'adm.certs.act.viewDoc': '📄 View document',
+    'adm.certs.thisCert': 'this certificate',
+    'adm.certs.publicHealth': 'Public Health Standard',
+    'adm.certs.publicHealthIssuer': 'Ministry of Public Health',
+    'adm.certs.spaName': 'Spa Standard',
+    'adm.certs.spaIssuer': 'Thailand Spa Association',
+    'adm.certs.docNoteHead': '📄 <strong>Document management:</strong>',
+    'adm.certs.docNoteBody': 'Admins can view every certificate document · certificates are automatically hidden from the public site when expired',
+    'adm.certs.exportLabel': 'Certificates',
+
+    // ===== ADMIN ADMIN USERS PAGE =====
+    'adm.adminUsers.bannerHead': 'Back-office users · Super Admin only',
+    'adm.adminUsers.bannerBody': 'Admin users <strong>cannot self-register</strong> · only a Super Admin can add accounts · edit permissions · or disable users',
+    'adm.adminUsers.addBtn': '+ Add user',
+    'adm.adminUsers.search': 'Search name / email / username...',
+    'adm.adminUsers.allRoles': 'All Roles',
+    'adm.adminUsers.role.super': '👑 Super Admin',
+    'adm.adminUsers.role.admin': '⚙️ Admin',
+    'adm.adminUsers.role.cs': '🤝 CS Agent',
+    'adm.adminUsers.allStatus': 'All statuses',
+    'adm.adminUsers.status.active': 'Active',
+    'adm.adminUsers.status.disabled': 'Disabled',
+    'adm.adminUsers.col.user': 'User',
+    'adm.adminUsers.col.username': 'Username',
+    'adm.adminUsers.col.role': 'Role',
+    'adm.adminUsers.col.province': 'Province',
+    'adm.adminUsers.col.lastLogin': 'Last login',
+    'adm.adminUsers.col.status': 'Status',
+    'adm.adminUsers.col.action': 'Actions',
+    'adm.adminUsers.roleHelpHead': '💡 <strong>Role descriptions:</strong>',
+    'adm.adminUsers.roleHelp.super': '<strong>👑 Super Admin</strong> — full rights · manages Admin users · system settings · content publishing',
+    'adm.adminUsers.roleHelp.admin': '<strong>⚙️ Admin</strong> — manages partners · programs · bookings · reviews · tax invoices (except the Admin Users menu)',
+    'adm.adminUsers.roleHelp.cs': '<strong>🤝 CS Agent</strong> — access limited to the Omnichannel Dashboard · view bookings · reply to customers (read-only)',
+    'adm.adminUsers.never': 'Never signed in',
+    'adm.adminUsers.act.edit': '✏ Edit',
+    'adm.adminUsers.act.disable': '⏸ Disable',
+    'adm.adminUsers.act.enable': '▶ Enable',
+    'adm.adminUsers.act.delete': '🗑 Delete',
+    'adm.adminUsers.act.locked': '🔒 Protected',
+
+    // ===== ADMIN CUSTOMERS PAGE =====
+    'adm.users.search': 'Search by name or email...',
+    'adm.users.allCountries': '🌐 All countries',
+    'adm.users.col.user': 'User',
+    'adm.users.col.country': 'Country',
+    'adm.users.col.lang': 'Language',
+    'adm.users.col.bookings': 'Bookings',
+    'adm.users.col.spend': 'Total spend',
+    'adm.users.col.lastBooking': 'Last booking',
+    'adm.users.country.sg': '🇸🇬 Singapore',
+    'adm.users.country.cn': '🇨🇳 Shanghai',
+    'adm.users.country.th': '🇹🇭 Bangkok',
+    'adm.users.country.kr': '🇰🇷 Seoul',
+    'adm.users.dateMay13': 'May 13, 2026',
+    'adm.users.dateMay11': 'May 11, 2026',
+    'adm.users.dateMay10': 'May 10, 2026',
+    'adm.users.dateMay05': 'May 5, 2026',
+
+    // ===== ADMIN SPECIALISTS PAGE =====
+    'adm.specs.search': 'Search specialists...',
+    'adm.specs.allPartners': 'All partners',
+    'adm.specs.col.specialist': 'Specialist',
+    'adm.specs.col.partner': 'Partner',
+    'adm.specs.col.expertise': 'Expertise',
+    'adm.specs.col.lang': 'Languages',
+    'adm.specs.col.exp': 'Experience',
+    'adm.specs.col.reviews': 'Reviews',
+    'adm.specs.col.status': 'Status',
+    'adm.specs.role.soundHealer': 'Lead Sound Healer',
+    'adm.specs.role.medTcm': 'Meditation · TCM',
+    'adm.specs.role.rdNutrition': 'RD · Clinical Nutrition',
+    'adm.specs.yrs': 'years',
+    'adm.specs.active': 'Active',
+
+    // ===== ADMIN SETTINGS PAGE =====
+    'adm.settings.province': '📍 Province / Market',
+    'adm.settings.prov.cnx': '🇹🇭 Chiang Mai',
+    'adm.settings.prov.cnxMeta': 'Pilot · launched 01/2026',
+    'adm.settings.prov.bkk': '🇹🇭 Bangkok',
+    'adm.settings.prov.bkkMeta': 'Q3 2026 launch',
+    'adm.settings.prov.hkt': '🇹🇭 Phuket',
+    'adm.settings.prov.hktMeta': 'Planned for 2027',
+    'adm.settings.prov.kbi': '🇹🇭 Krabi',
+    'adm.settings.prov.kbiMeta': 'Planned for 2027',
+    'adm.settings.pill.active': 'Active',
+    'adm.settings.pill.soon': 'Coming soon',
+    'adm.settings.pill.planned': 'Planned',
+    'adm.settings.cs': '🤝 Customer Service hours',
+    'adm.settings.cs.human': 'Human Agent',
+    'adm.settings.cs.humanMeta': 'Phase 1: Monday–Sunday',
+    'adm.settings.cs.standby': 'Team Standby',
+    'adm.settings.cs.standbyMeta': 'Urgent requests only',
+    'adm.settings.booking': '📅 Booking window',
+    'adm.settings.book.min': 'Min lead time',
+    'adm.settings.book.minMeta': 'Before activity start',
+    'adm.settings.book.max': 'Max lead time',
+    'adm.settings.book.maxMeta': 'From today',
+    'adm.settings.book.sync': 'Calendar sync frequency',
+    'adm.settings.book.syncMeta': 'Real-time availability',
+    'adm.settings.val.6h': '6 hours',
+    'adm.settings.val.60d': '60 days',
+    'adm.settings.val.30s': '30 seconds',
+    'cb.pill': '❌ Cancel Booking', 'cb.title': 'Confirm booking cancellation?',
+    'cb.sub': 'This booking will be cancelled and the refund issued per policy',
+    'cb.guests2': '2 guests', 'cb.refLabel': 'Ref',
+    'cb.freeTitle': '✓ Free Cancellation',
+    'cb.freeBefore': "Today is the last day for free cancellation · per",
+    'cb.freeDue': 'deadline',
+    'cb.refundBreakdown': '💰 Refund breakdown',
+    'cb.serviceFee': 'Program (Service)', 'cb.cancelFee': 'Cancellation fee',
+    'cb.totalRefund': 'Total refund',
+    'cb.refundChannel': 'Refund to original channel', 'cb.refundWithin': 'within',
+    'cb.refundDays': '3–5 business days',
+    'cb.reason': 'Cancellation reason', 'cb.reasonChoose': '— Choose a reason —',
+    'cb.reason1': "📅 Plans changed · Can't attend on the booked date",
+    'cb.reason2': '🤒 Sick / Unwell',
+    'cb.reason3': '🚨 Emergency / Family obligation',
+    'cb.reason4': '✈ Travel issues',
+    'cb.reason5': '🔄 Found a better-fit program',
+    'cb.reason6': '💰 Cost concerns',
+    'cb.reason7': '❓ Other (please specify below)',
+    'cb.commentLabel': 'Additional comments (optional)',
+    'cb.commentPh': 'Help us improve our service...',
+    'cb.acceptPre': 'I confirm the cancellation and understand the refund of',
+    'cb.acceptPost': 'will arrive within 3–5 business days · this booking cannot be restored',
+    'cb.keep': 'Keep booking', 'cb.confirm': '❌ Confirm cancellation',
+    'off.title': 'Offer details',
+    'off.programName': 'Tibetan sound bath session by a specialist · 60 minutes + welcome herbal tea',
+    'off.travelers': 'Travelers:', 'off.guests2': '2 guests',
+    'off.incl1': 'Led by Ajarn Niran Khamphan (Lead Sound Healer · 12 years)',
+    'off.incl2': 'Certified specialists (IICT / Yoga Alliance)',
+    'off.incl3': 'Authentic Tibetan singing bowls · hand-forged 7-metal alloy',
+    'off.incl4': 'Welcome herbal tea before & after the session',
+    'off.incl5': 'Aromatherapy + essential oils',
+    'off.incl6': 'Mat · cushion · blanket · eye pillow',
+    'off.incl7': 'Clean restrooms · Free parking · Free WiFi',
+    'off.incl8': 'Group insurance during the session',
+    'off.incl9': 'After-session self-care guide (PDF · 4 languages)',
+    'off.incl10': 'Free cancellation up to 24 hours before the session',
+    'off.exclNote': '💡 Not included: Hotel pickup/drop-off · Tips and gratuities · Other personal expenses',
+    'notif.show': 'Show', 'notif.hide': 'Hide',
+    'notif.flowTitle': 'Booking Flow · 2 stages',
+    'notif.step1': '1. Booking received', 'notif.step1meta': '(sent immediately)',
+    'notif.step2': '2. Admin verifies payment', 'notif.step2meta': '(~30 min)',
+    'notif.step3': '3. Booking Confirmation', 'notif.step3meta': '(after Admin confirms)',
+    'notif.flowExplain': 'ℹ When the customer books, the system sends a "Booking received" email immediately to acknowledge it is under review · Once Admin verifies the payment, the full "Booking Confirmation" email follows.',
+    'bsc.date': 'Wed, 20 May 2026 · 14:00',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9935,6 +10512,590 @@ const i18n = {
     'login.audit': 'การเข้าสู่ระบบทุกครั้งบันทึกใน Audit Log · มี 2FA แนะนำใน Production · Session timeout 30 นาที',
     'login.noSelfReg': '🚫 ไม่สามารถสมัครเองได้',
     'login.contactSuper': 'บัญชี Admin ต้องสร้างโดย Super Admin เท่านั้น · ติดต่อทีมระบบที่',
+
+    // ===== OFFER DETAILS MODAL =====
+    'mod.offer.title': 'รายละเอียดข้อเสนอ',
+    'mod.offer.headline': 'เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที + welcome herbal tea',
+    'mod.offer.guests': 'นักท่องเที่ยว:',
+    'mod.offer.guestsVal': '<strong style="color:var(--text);">2 คน</strong>',
+    'mod.offer.dateVal': '📅 <strong>พ., 20 พ.ค. 2569 · 14:00 น.</strong>',
+    'mod.offer.inc1': 'เซสชั่นนำโดย Ajarn Niran Khamphan (Lead Sound Healer · 12 ปี)',
+    'mod.offer.inc2': 'ผู้เชี่ยวชาญที่ได้รับการรับรอง IICT / Yoga Alliance',
+    'mod.offer.inc3': 'ขันธ์ขับเสียงทิเบตของแท้ · หล่อด้วยมือตามภูมิปัญญาโลหะ 7 ชนิด',
+    'mod.offer.inc4': 'ชาสมุนไพร welcome herbal tea ก่อน–หลังเซสชั่น',
+    'mod.offer.inc5': 'กลิ่นอโรมา + อโรมาบำบัด',
+    'mod.offer.inc6': 'เสื่อ · หมอน · ผ้าห่ม · ผ้าปิดตา',
+    'mod.offer.inc7': 'ห้องน้ำสะอาด · ที่จอดรถฟรี · Free WiFi',
+    'mod.offer.inc8': 'ประกันภัยกลุ่มระหว่างเซสชั่น',
+    'mod.offer.inc9': 'คำแนะนำการดูแลตัวเองหลังเซสชั่น (PDF · 4 ภาษา)',
+    'mod.offer.inc10': 'ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น',
+    'mod.offer.excludes': '💡 ไม่รวม: ค่ารถรับ-ส่งจากที่พัก · ทิปและสินน้ำใจ · ค่าใช้จ่ายส่วนตัวอื่นๆ',
+
+    // ===== CONFIRM ACTION MODAL =====
+    'confirm.title': 'ยืนยันการดำเนินการ',
+    'confirm.noteLabel': '📝 หมายเหตุ',
+    'confirm.notePlaceholder': 'ระบุเหตุผล / หมายเหตุประกอบ...',
+    'confirm.noteHint': 'หมายเหตุจะถูกบันทึกใน Audit Log + แนบในอีเมลแจ้งลูกค้า',
+    'confirm.cancel': 'ยกเลิก',
+    'confirm.yes': 'ยืนยัน',
+
+    // ===== ADMIN USER ADD/EDIT MODAL =====
+    'mod.aduser.titleAdd': '+ เพิ่มผู้ใช้งาน Admin',
+    'mod.aduser.titleEdit': '✏ แก้ไขผู้ใช้งาน Admin',
+    'mod.aduser.sub': 'Super Admin เป็นผู้สร้างบัญชี',
+    'mod.aduser.superWarn': '🔒 บัญชี Super Admin · ไม่สามารถเปลี่ยน Role หรือสถานะได้ (ป้องกันการสูญเสีย Super Admin สุดท้าย)',
+    'mod.aduser.name': 'ชื่อ-นามสกุล',
+    'mod.aduser.namePh': 'เช่น วัฒนรัฐ ย.',
+    'mod.aduser.email': 'อีเมล',
+    'mod.aduser.username': 'Username',
+    'mod.aduser.usernamePh': 'ใช้เข้าสู่ระบบ',
+    'mod.aduser.password': 'รหัสผ่าน',
+    'mod.aduser.passwordPh': 'กำหนดรหัสผ่านเริ่มต้น',
+    'mod.aduser.passwordHint': 'ผู้ใช้สามารถเปลี่ยนรหัสผ่านเองได้หลังเข้าสู่ระบบครั้งแรก · ระบบจะส่งอีเมลเชิญพร้อม temporary link',
+    'mod.aduser.role': 'Role',
+    'mod.aduser.role.super': '👑 Super Admin · สิทธิ์เต็ม',
+    'mod.aduser.role.admin': '⚙️ Admin · จัดการระบบ',
+    'mod.aduser.role.cs': '🤝 CS Agent · บริการลูกค้า',
+    'mod.aduser.province': 'จังหวัด',
+    'mod.aduser.prov.cnx': 'เชียงใหม่',
+    'mod.aduser.prov.bkk': 'กรุงเทพฯ',
+    'mod.aduser.prov.hkt': 'ภูเก็ต',
+    'mod.aduser.prov.all': 'ทุกจังหวัด',
+    'mod.aduser.status': 'สถานะ',
+    'mod.aduser.status.active': '✓ ใช้งาน',
+    'mod.aduser.status.disabled': '⏸ ปิดใช้งาน',
+    'mod.aduser.cancel': 'ยกเลิก',
+    'mod.aduser.save': '💾 บันทึก',
+
+    // ===== ADM EDIT MODAL =====
+    'mod.admEdit.title': 'แก้ไข',
+    'mod.admEdit.manualBanner': '📝 <strong>จองให้ลูกค้า (Manual Entry)</strong> — สำหรับเคสที่ลูกค้าไม่ได้จองผ่านเว็บ (Walk-in / โทร / LINE / Partner รับเอง) · ระบบจะบันทึกเป็นการจองปกติ + block ที่นั่ง + ส่งอีเมลยืนยันให้ลูกค้า (ถ้ามี email)',
+    'mod.admEdit.cancel': 'ยกเลิก',
+    'mod.admEdit.save': '💾 บันทึก',
+
+    // ===== ADM VIEW MODAL =====
+    'mod.admView.pill': '👁 มุมมองข้อมูล',
+    'mod.admView.title': 'รายละเอียด',
+    'mod.admView.close': 'ปิด',
+    'mod.admView.edit': '✏ แก้ไขข้อมูลนี้',
+
+    // ===== CERT DOC MODAL =====
+    'mod.certDoc.pill': '📄 เอกสารใบรับรอง · Admin View',
+    'mod.certDoc.issuer': 'หน่วยงานที่ออก',
+    'mod.certDoc.issued': 'วันที่ออก',
+    'mod.certDoc.expiry': 'วันหมดอายุ',
+    'mod.certDoc.download': '⬇ ดาวน์โหลด',
+    'mod.certDoc.expand': '⛶ ขยาย',
+    'mod.certDoc.toastDownload': 'ดาวน์โหลดเอกสาร (PDF) เรียบร้อย',
+    'mod.certDoc.toastExpand': 'เปิดเอกสารแบบเต็ม',
+    'mod.certDoc.notice': 'การเปิดดูเอกสารนี้เป็นการตรวจสอบภายในเท่านั้น <strong>ไม่มีการแจ้งเตือนไปยัง Partner</strong> · ระบบจะบันทึก Audit log สำหรับ Compliance',
+    'mod.certDoc.close': 'ปิด',
+
+    // ===== PARTNER BOOKING DETAIL MODAL =====
+    'mod.pbook.pill': '📅 รายละเอียดการจอง',
+    'mod.pbook.refLabel': 'รหัส',
+    'mod.pbook.customer': 'ลูกค้า',
+    'mod.pbook.guests': 'จำนวนผู้เข้าใช้บริการ',
+    'mod.pbook.datetime': 'วัน & เวลา',
+    'mod.pbook.specialist': 'ผู้เชี่ยวชาญ',
+    'mod.pbook.tier': 'Pricing Tier',
+    'mod.pbook.channel': 'ช่องทางชำระ',
+    'mod.pbook.total': 'ยอดรวม',
+    'mod.pbook.contact': '📞 ติดต่อลูกค้า',
+    'mod.pbook.close': 'ปิด',
+    'mod.pbook.markDone': '✓ ให้บริการเสร็จ',
+    'mod.pbook.markDoneToast': '✓ ทำเครื่องหมายว่าให้บริการเสร็จสมบูรณ์ · ขอรีวิวจากลูกค้าอัตโนมัติ',
+
+    // ===== ADMIN BOOKING DETAIL MODAL =====
+    'mod.abook.pill': '📅 รายละเอียดการจอง · มุมมอง Admin',
+    'mod.abook.refLabel': 'รหัส',
+    'mod.abook.partnerLabel': 'พาร์ตเนอร์:',
+    'mod.abook.customer': 'ลูกค้า',
+    'mod.abook.guests': 'จำนวนผู้เข้าใช้บริการ',
+    'mod.abook.classLabel': '(คลาส)',
+    'mod.abook.datetime': '📅 วัน · เวลา',
+    'mod.abook.specialist': 'ผู้เชี่ยวชาญ',
+    'mod.abook.bookedAt': '🕐 วันที่จอง',
+    'mod.abook.bookedAtMeta': '(เวลาที่ลูกค้า/Admin บันทึก)',
+    'mod.abook.tier': 'Tier',
+    'mod.abook.channel': 'ช่องทางชำระ',
+    'mod.abook.source': '📥 ที่มาของการจอง (Source)',
+    'mod.abook.manualNote': 'หมายเหตุ:',
+    'mod.abook.total': 'ยอดรวม',
+    'mod.abook.contact': '📞 ติดต่อลูกค้า',
+    'mod.abook.taxLabel': '📋 Tax Invoice (ใบกำกับภาษี)',
+    'mod.abook.cancelHead': '❌ การยกเลิก',
+    'mod.abook.cancelReason': 'เหตุผล:',
+    'mod.abook.cancelRefund': 'คืนเงิน:',
+    'mod.abook.reviewHead': '⭐ รีวิวจากลูกค้า · 3 ระดับ',
+    'mod.abook.close': 'ปิด',
+    'mod.abook.resend': '📧 ส่งใบเสร็จซ้ำ',
+    'mod.abook.edit': '✏ แก้ไข',
+
+    // ===== TEMPLATE EDIT MODAL =====
+    'mod.tplEdit.pill': '✏ แก้ไขเทมเพลตอีเมล',
+    'mod.tplEdit.fileLabel': 'ไฟล์:',
+    'mod.tplEdit.varsHint': '· ใช้ตัวแปร',
+    'mod.tplEdit.varsEtc': '· ฯลฯ',
+    'mod.tplEdit.subject': 'Subject (หัวข้ออีเมล)',
+    'mod.tplEdit.heading': 'Heading (หัวข้อในเนื้อหา)',
+    'mod.tplEdit.body': 'Body (เนื้อหาหลัก)',
+    'mod.tplEdit.cta': 'CTA Label (ปุ่ม)',
+    'mod.tplEdit.footer': 'Footer text',
+    'mod.tplEdit.cancel': 'ยกเลิก',
+    'mod.tplEdit.preview': '👁 ดูตัวอย่าง',
+    'mod.tplEdit.test': '📧 ส่งทดสอบ',
+    'mod.tplEdit.save': '💾 บันทึก',
+    'mod.tplEdit.testToast': '📧 ส่งทดสอบไปยังอีเมลคุณแล้ว',
+
+    // ===== TEMPLATE PREVIEW MODAL =====
+    'mod.tplPrev.pill': '👁 ตัวอย่างอีเมล',
+    'mod.tplPrev.sub': 'ตัวอย่างที่ลูกค้าจะได้รับ · ตัวแปรถูกแทนด้วยข้อมูลตัวอย่าง',
+    'mod.tplPrev.close': 'ปิด',
+    'mod.tplPrev.edit': '✏ แก้ไขเทมเพลตนี้',
+
+    // ===== CANCEL BOOKING MODAL =====
+    'mod.cancel.pill': '❌ ยกเลิกการจอง',
+    'mod.cancel.title': 'ยืนยันการยกเลิกการจอง?',
+    'mod.cancel.sub': 'การจองนี้จะถูกยกเลิกและเงินจะถูกคืนตามนโยบาย',
+    'mod.cancel.summaryTitle': 'Tibetan Sound Bath Session — 60 min',
+    'mod.cancel.summaryMeta': 'Saen Sabai Sanctuary · Mae Rim, Chiang Mai',
+    'mod.cancel.summaryDate': '📅 พ. · 20 พ.ค. 2569 · 14:00 · 👥 2 ท่าน · รหัส',
+    'mod.cancel.freeHead': '✓ ยกเลิกฟรี (Free Cancellation)',
+    'mod.cancel.freeBody': 'วันนี้คือวันสุดท้ายของการยกเลิกฟรี · ตาม <strong>Semi-Flexible</strong> tier · กำหนดส่ง <strong>13 พ.ค. 14:00 ICT</strong>',
+    'mod.cancel.refundHead': '💰 รายละเอียดการคืนเงิน',
+    'mod.cancel.refundService': 'ค่าโปรแกรม (Service)',
+    'mod.cancel.refundFee': 'ค่าธรรมเนียมยกเลิก',
+    'mod.cancel.refundTotal': 'คืนเงินรวม',
+    'mod.cancel.refundMethod': '🔁 คืนเงินกลับช่องทางเดิม <strong>QR / PromptPay</strong> · ภายใน <strong>3–5 วันทำการ</strong>',
+    'mod.cancel.reason': 'เหตุผลที่ยกเลิก',
+    'mod.cancel.reasonPh': '— เลือกเหตุผล —',
+    'mod.cancel.reason1': '📅 แผนเปลี่ยน · ไปไม่ได้ตามวันที่จอง',
+    'mod.cancel.reason2': '🤒 เจ็บป่วย / ไม่สบาย',
+    'mod.cancel.reason3': '🚨 เหตุฉุกเฉิน / ภาระครอบครัว',
+    'mod.cancel.reason4': '✈ การเดินทางมีปัญหา',
+    'mod.cancel.reason5': '🔄 พบโปรแกรมอื่นที่เหมาะกว่า',
+    'mod.cancel.reason6': '💰 เรื่องค่าใช้จ่าย',
+    'mod.cancel.reason7': '❓ อื่นๆ (โปรดระบุด้านล่าง)',
+    'mod.cancel.commentLabel': 'ความคิดเห็นเพิ่มเติม (ไม่บังคับ)',
+    'mod.cancel.commentPh': 'ช่วยให้เราปรับปรุงบริการ...',
+    'mod.cancel.confirmCheck': 'ฉันยืนยันการยกเลิกและเข้าใจว่าจะได้รับการคืนเงิน <strong>฿2,780</strong> ภายใน 3–5 วันทำการ · ไม่สามารถกู้คืนการจองนี้ได้',
+    'mod.cancel.keepBtn': 'เก็บการจองไว้',
+    'mod.cancel.confirmBtn': '❌ ยืนยันยกเลิกการจอง',
+
+    // ===== SLOT ADD MODAL =====
+    'mod.slotAdd.pill': '🛡 ADMIN OVERRIDE',
+    'mod.slotAdd.title': '+ เพิ่มรอบเฉพาะวัน',
+    'mod.slotAdd.sub': 'สำหรับเคสที่รอบของ Partner เต็ม หรือมีกรุ๊ปพิเศษ · รอบนี้จะใช้เฉพาะวันที่เลือก ไม่กระทบ schedule ปกติของ Partner',
+    'mod.slotAdd.partner': '🏢 Partner',
+    'mod.slotAdd.partnerPh': '-- เลือก Partner --',
+    'mod.slotAdd.program': '🌿 Program',
+    'mod.slotAdd.programPh': '-- เลือก Partner ก่อน --',
+    'mod.slotAdd.date': '📅 วันที่',
+    'mod.slotAdd.capacity': '👥 ที่นั่ง (Capacity)',
+    'mod.slotAdd.start': '⏰ เวลาเริ่ม',
+    'mod.slotAdd.end': '⏰ เวลาสิ้นสุด',
+    'mod.slotAdd.reason': '📝 เหตุผล (สำหรับ Audit Log)',
+    'mod.slotAdd.reasonPh': 'เช่น กรุ๊ปจองเหมา 8 ที่ · รอบปกติเต็ม · มี request พิเศษ',
+    'mod.slotAdd.info': 'รอบ Override จะแสดง <strong>"🛡 Admin"</strong> tag · ลูกค้าเห็นและจองได้เหมือน slot ปกติ · ไม่ส่ง notification ให้ Partner อัตโนมัติ (Partner จะเห็นเมื่อมีคนจองเข้า)',
+    'mod.slotAdd.cancel': 'ยกเลิก',
+    'mod.slotAdd.save': '💾 บันทึก & เพิ่มรอบ',
+
+    // ===== SLOT DETAIL MODAL =====
+    'mod.slotDet.pill': '🪑 รายละเอียดรอบ',
+    'mod.slotDet.capacity': 'ที่นั่งทั้งหมด',
+    'mod.slotDet.booked': 'จองแล้ว',
+    'mod.slotDet.remaining': 'ว่าง',
+    'mod.slotDet.bookings': '👥 รายชื่อลูกค้าที่จอง',
+    'mod.slotDet.delete': '🗑 ลบรอบ Override นี้',
+    'mod.slotDet.close': 'ปิด',
+
+    // ===== OMNICHANNEL MODAL =====
+    'mod.omni.pill': '🎛 มุมมอง ADMIN',
+    'mod.omni.title': 'Omnichannel Dashboard',
+    'mod.omni.sub': 'ข้อความลูกค้าจากทุกช่องทาง รวมเป็น Inbox เดียวสำหรับทีม Customer Service',
+    'mod.omni.tab.inbox': '📥 Inbox',
+    'mod.omni.tab.queue': '⏰ คิวรอติดตาม',
+    'mod.omni.tab.done': '✓ จัดการแล้ว',
+    'mod.omni.stat.open': 'เปิดอยู่',
+    'mod.omni.stat.urgent': 'ด่วน',
+    'mod.omni.stat.responseAvg': '12 นาที',
+    'mod.omni.stat.responseLabel': 'ตอบเฉลี่ย',
+    'mod.omni.smart': '<strong style="color:var(--text);">✨ Smart Routing:</strong> ระบบติด tag ภาษา ความด่วน และความตั้งใจของข้อความอัตโนมัติ พร้อมจ่ายงานให้ Agent ที่เหมาะสม · มี Quick reply template ให้ Agent กดส่งได้ทันที',
+    'mod.omni.gotIt': 'เข้าใจแล้ว ✓',
+
+    // ===== ADMIN SLOTS PAGE =====
+    'adm.slots.banner.title': 'เฉพาะ Admin · Real-time Slot Manager',
+    'adm.slots.banner.sub': 'รวมรอบจากทุก Partner/Program · ดูจำนวนคนจอง · เพิ่มรอบ Override เฉพาะวัน (กรณีรอบเต็มหรือมีกรุ๊ปพิเศษ) · Partner ไม่เห็นหน้านี้',
+    'adm.slots.liveText': 'Real-time · อัปเดต',
+    'adm.slots.kpi.total': '📅 รอบทั้งหมด (7 วัน)',
+    'adm.slots.kpi.full': '🔴 รอบที่เต็ม',
+    'adm.slots.kpi.hot': '🟡 ใกล้เต็ม (≥80%)',
+    'adm.slots.kpi.open': '🟢 รอบว่าง',
+    'adm.slots.search': '🔍 ค้นหา Partner / Program...',
+    'adm.slots.allPartners': 'ทุก Partner',
+    'adm.slots.allPrograms': 'ทุกโปรแกรม',
+    'adm.slots.allStatuses': 'ทุกสถานะ',
+    'adm.slots.status.full': '🔴 เต็ม',
+    'adm.slots.status.hot': '🟡 ใกล้เต็ม',
+    'adm.slots.status.open': '🟢 ว่าง',
+    'adm.slots.status.override': '🛡 Admin Override',
+    'adm.slots.sort.title': 'ลำดับการเรียง',
+    'adm.slots.sort.dateAsc': '📅 วันใกล้สุด → ไกล',
+    'adm.slots.sort.dateDesc': '📅 ล่าสุดขึ้นก่อน (ไกล → ใกล้)',
+    'adm.slots.sort.fillDesc': '📊 % เต็มสูงสุด',
+    'adm.slots.sort.fullFirst': '🔴 รอบที่เต็มก่อน',
+    'adm.slots.reset': '↺ ล้างตัวกรอง',
+    'adm.slots.resetTitle': 'ล้างตัวกรองทั้งหมด',
+    'adm.slots.refreshTitle': 'รีเฟรชแบบ Manual',
+    'adm.slots.addOverride': '+ เพิ่มรอบ (Override)',
+    'adm.slots.dateRange': '📅 ช่วงวันที่:',
+    'adm.slots.range7': '7 วันข้างหน้า',
+    'adm.slots.range14': '14 วันข้างหน้า',
+    'adm.slots.range30': '30 วันข้างหน้า',
+    'adm.slots.range60': '60 วันข้างหน้า (สูงสุด)',
+    'adm.slots.rangeCustom': '🎯 กำหนดเอง',
+    'adm.slots.orPick': 'หรือเลือกเฉพาะวัน:',
+    'adm.slots.dateTo': 'ถึง',
+    'adm.slots.clearDates': '↻ ล้างวันที่',
+    'adm.slots.clearDatesTitle': 'ล้างวันที่กำหนดเอง',
+    'adm.slots.toastRefreshed': '🔄 อัปเดตข้อมูลรอบเรียบร้อย',
+
+    // ===== ADMIN TAX INVOICES PAGE =====
+    'adm.tax.bannerHead': 'ใบกำกับภาษีเต็มรูปแบบ · VAT 7%',
+    'adm.tax.bannerBody': 'ลูกค้าขอจาก checkout · Admin ตรวจสอบข้อมูลและออกเอกสาร (อัตโนมัติเมื่อข้อมูลครบ) · ส่งทางอีเมล + เก็บใน account history',
+    'adm.tax.report': '📊 รายงาน VAT',
+    'adm.tax.search': 'ค้นหาด้วยรหัสจอง / ชื่อบริษัท / Tax ID...',
+    'adm.tax.statusAll': 'ทุกสถานะ',
+    'adm.tax.status.pending': '⏳ รอออก',
+    'adm.tax.status.issued': '✓ ออกแล้ว',
+    'adm.tax.status.sent': '📧 ส่งอีเมลแล้ว',
+    'adm.tax.status.cancelled': '✗ ยกเลิก',
+    'adm.tax.branchAll': 'ทุกประเภทสาขา',
+    'adm.tax.branchHead': 'สำนักงานใหญ่',
+    'adm.tax.branchSub': 'สาขา',
+    'adm.tax.periodMonth': 'เดือนนี้',
+    'adm.tax.periodLastMonth': 'เดือนที่แล้ว',
+    'adm.tax.periodYear': 'ปีนี้',
+    'adm.tax.exportCsv': '⬇ Export CSV',
+    'adm.tax.col.no': 'เลขที่',
+    'adm.tax.col.booking': 'การจอง',
+    'adm.tax.col.company': 'บริษัท · Tax ID',
+    'adm.tax.col.branch': 'สาขา',
+    'adm.tax.col.address': 'ที่อยู่',
+    'adm.tax.col.amount': 'ยอด · VAT 7%',
+    'adm.tax.col.status': 'สถานะ',
+    'adm.tax.col.action': 'การจัดการ',
+    'adm.tax.act.issue': '✓ ออกเอกสาร',
+    'adm.tax.act.view': 'ดู',
+    'adm.tax.act.reject': 'ปฏิเสธ',
+    'adm.tax.act.viewPdf': 'ดู PDF',
+    'adm.tax.act.resend': '📧 ส่งซ้ำ',
+    'adm.tax.pill.pending': '⏳ รอออก',
+    'adm.tax.pill.sent': '✓ ส่งแล้ว',
+    'adm.tax.report.label': 'รายงานภาษี',
+    'adm.tax.csv.label': 'CSV ใบกำกับภาษี',
+
+    // ===== ADMIN REVIEWS PAGE =====
+    'adm.reviews.banner': 'ℹ <strong>ตรวจสอบรีวิวที่ลูกค้าส่งเข้ามา</strong> · ยืนยันการซื้อแล้วเท่านั้น · มีระบบตรวจจับ Spam และคะแนนผิดปกติอัตโนมัติ',
+    'adm.reviews.filter.pending': 'รอตรวจสอบทั้งหมด (3)',
+    'adm.reviews.filter.spam': 'ต้องสงสัย spam',
+    'adm.reviews.filter.low': 'คะแนนต่ำ',
+    'adm.reviews.allLangs': 'ทุกภาษา',
+    'adm.reviews.bulkApprove': 'อนุมัติเป็นกลุ่ม',
+    'adm.reviews.bulkLabel': 'รีวิวที่เลือก',
+    'adm.reviews.anon': 'ผู้ใช้งานไม่ระบุชื่อ #4421',
+    'adm.reviews.pill.spam': 'ต้องสงสัย SPAM',
+    'adm.reviews.pill.low': 'คะแนนต่ำ',
+    'adm.reviews.pill.needTrans': 'ต้องการแปล',
+    'adm.reviews.pill.hasUrl': 'พบ URL',
+    'adm.reviews.pill.mismatch': 'คะแนน/ข้อความไม่ตรง',
+    'adm.reviews.pill.newAccount': 'บัญชีใหม่',
+    'adm.reviews.metaAgo3h': '3 ชม. ที่แล้ว',
+    'adm.reviews.metaAgo1d': 'เมื่อวาน',
+    'adm.reviews.metaAgo2d': '2 วันที่แล้ว',
+    'adm.reviews.verifiedPurchase': 'ยืนยันการซื้อ',
+    'adm.reviews.translate': '🌐 แปล',
+    'adm.reviews.approve': '✓ อนุมัติ',
+    'adm.reviews.reject': '🗑 ปฏิเสธ',
+
+    // ===== ADMIN LANGUAGES PAGE =====
+    'adm.lang.intro': '🔌 Plug-in architecture · เพิ่มภาษาได้โดยไม่ต้องแก้ Core System',
+    'adm.lang.add': '+ เพิ่มภาษา (Plug-in)',
+    'adm.lang.addLabel': 'ภาษาใหม่',
+    'adm.lang.col.lang': 'ภาษา',
+    'adm.lang.col.code': 'รหัส',
+    'adm.lang.col.file': 'ไฟล์ Locale',
+    'adm.lang.col.coverage': 'ความครอบคลุม',
+    'adm.lang.col.updated': 'อัปเดตล่าสุด',
+    'adm.lang.col.status': 'สถานะ',
+    'adm.lang.col.action': 'การจัดการ',
+    'adm.lang.name.en': 'English',
+    'adm.lang.name.th': 'ไทย',
+    'adm.lang.name.zh': 'จีน (Simplified)',
+    'adm.lang.name.ko': 'เกาหลี · 한국어',
+    'adm.lang.name.ja': 'ญี่ปุ่น · 日本語',
+    'adm.lang.status.default': 'ค่าเริ่มต้น',
+    'adm.lang.status.pilot': 'ตลาด Pilot',
+    'adm.lang.status.belowThreshold': 'ต่ำกว่าเกณฑ์',
+    'adm.lang.status.draft': 'ฉบับร่าง',
+    'adm.lang.act.edit': 'แก้ไข',
+    'adm.lang.act.sync': 'ซิงค์',
+    'adm.lang.act.translate': 'แปลต่อ',
+    'adm.lang.act.activate': 'เปิดใช้',
+    'adm.lang.thisItem': 'รายการนี้',
+    'adm.lang.thisLang': 'ภาษานี้',
+    'adm.lang.archHead': '🛡 สถาปัตยกรรม:',
+    'adm.lang.archBody': 'ลงทะเบียนภาษาผ่าน <code style="background:white;padding:2px 6px;border-radius:3px;">LANG_REGISTRY[]</code> + ไฟล์ JSON · รองรับภาษา RTL ผ่าน flag <code style="background:white;padding:2px 6px;border-radius:3px;">rtl: true</code>',
+
+    // ===== ADMIN PAYMENTS PAGE =====
+    'adm.pay.intro': '💳 ตั้งค่า Payment Provider',
+    'adm.pay.helpHead': 'ℹ การตั้งค่าแต่ละช่องทางมี 2 สวิตช์',
+    'adm.pay.fee.head': '💰 ค่าธรรมเนียม (สวิตช์ซ้าย):',
+    'adm.pay.fee.body': '<strong>เปิด</strong> → กรอก % ค่าธรรมเนียมที่จะคิดเพิ่มจากยอดชำระ (เช่น 3% สำหรับบัตรเครดิต) · ลูกค้าจะเห็นในขั้นตอน Checkout<br/><strong>ปิด</strong> → ไม่คิดค่าธรรมเนียม · ยอดที่ลูกค้าจ่ายเท่ากับยอดสุทธิ',
+    'adm.pay.enable.head': '⚡ เปิดใช้งาน Gateway (สวิตช์ขวา):',
+    'adm.pay.enable.body': '<strong>เปิด</strong> → ปรากฏเป็นตัวเลือกในหน้า Checkout · ลูกค้าเลือกชำระผ่านช่องทางนี้ได้<br/><strong>ปิด</strong> → ซ่อนจาก Checkout · เก็บการตั้งค่าไว้สำหรับเปิดใช้งานในอนาคต',
+    'adm.pay.col.fee': '💰 ค่าธรรมเนียม',
+    'adm.pay.col.enable': '⚡ เปิดใช้งาน',
+    'adm.pay.default': 'ค่าเริ่มต้น',
+    'adm.pay.feeOff': 'ไม่คิดค่าธรรมเนียม',
+    'adm.pay.feeTbd': 'ยังไม่กำหนด',
+    'adm.pay.toggleFeeTitle': 'เปิด/ปิดค่าธรรมเนียม',
+    'adm.pay.toggleEnableTitle': 'เปิด/ปิดการใช้งาน Gateway',
+    'adm.pay.qrName': 'QR Code / PromptPay',
+    'adm.pay.qrMeta': '🇹🇭 ไทย · 47% ของธุรกรรม · Provider: 2C2P',
+    'adm.pay.bankName': 'โอนผ่านธนาคาร',
+    'adm.pay.bankMeta': 'SCB · KBank · BBL · KTB · BAY · 12%',
+    'adm.pay.tmName': 'TrueMoney Wallet',
+    'adm.pay.tmMeta': 'e-Wallet · Provider: TrueMoney API · 8%',
+    'adm.pay.cardName': 'บัตรเครดิต / เดบิต',
+    'adm.pay.cardMeta': 'VISA · MC · Amex · JCB · Discover · Maestro · Provider: Omise',
+    'adm.pay.alipayName': 'Alipay · 支付宝',
+    'adm.pay.alipayMeta': '🇨🇳 ตลาดจีน · CNY · Provider: Alipay International',
+    'adm.pay.wechatName': 'WeChat Pay · 微信支付',
+    'adm.pay.wechatMeta': '🇨🇳 ตลาดจีน · CNY · Provider: WeChat Pay API',
+    'adm.pay.rabbitName': 'Rabbit LINE Pay',
+    'adm.pay.rabbitMeta': 'e-Wallet · 🇹🇭 ยอดนิยมในกลุ่มผู้ใช้ LINE',
+    'adm.pay.applePayName': 'Apple Pay',
+    'adm.pay.applePayMeta': 'เร็วๆ นี้ · รอ Omise integration',
+    'adm.pay.gpayName': 'Google Pay',
+    'adm.pay.gpayMeta': 'เร็วๆ นี้ · รอ Stripe integration',
+
+    // ===== ADMIN NOTIFICATIONS PAGE =====
+    'adm.notif.bannerHead': 'ℹ <strong>เทมเพลตอีเมลแจ้งเตือนลูกค้า · 5 ประเภท × 4 ภาษา (EN/TH/ZH/KO):</strong>',
+    'adm.notif.bannerBody': 'ระบบส่งอีเมลให้ลูกค้าตามภาษาที่ตั้งใน account preference · กดปุ่ม <strong>"แก้ไข"</strong> เพื่อปรับ Subject & Body · กดปุ่ม <strong>"ดูตัวอย่าง"</strong> เพื่อเห็นว่าลูกค้าจะเห็นยังไง',
+    'adm.notif.flowHead': '🔄 Booking Email Flow:',
+    'adm.notif.flow.received': '📩 <strong>รับเรื่องการจอง</strong>',
+    'adm.notif.flow.receivedMeta': '(ส่งทันที)',
+    'adm.notif.flow.verify': '🔍 <strong>Admin ตรวจสอบการชำระเงิน</strong>',
+    'adm.notif.flow.verifyMeta': '(~30 นาที)',
+    'adm.notif.flow.confirm': '✉️ <strong>ยืนยันการจอง</strong>',
+    'adm.notif.flow.receipt': '🧾 <strong>ส่งใบเสร็จ</strong>',
+    'adm.notif.flow.confirmMeta': '(หลัง Admin ยืนยัน)',
+    'adm.notif.flow.reminder': '⏰ <strong>เตือนกิจกรรม</strong>',
+    'adm.notif.flow.reminderMeta': '(24 ชม. ก่อน)',
+    'adm.notif.filter.all': 'เทมเพลตทั้งหมด',
+    'adm.notif.filter.received': '📩 รับเรื่องการจอง',
+    'adm.notif.filter.confirm': '✉️ ยืนยันการจอง',
+    'adm.notif.filter.receipt': '🧾 ส่งใบเสร็จ',
+    'adm.notif.filter.reminder': '⏰ เตือนกิจกรรม',
+    'adm.notif.filter.cancel': '❌ ยืนยันยกเลิก',
+    'adm.notif.col.type': 'ประเภท',
+    'adm.notif.col.lang': 'ภาษา',
+    'adm.notif.col.tplName': 'ชื่อเทมเพลต (file)',
+    'adm.notif.col.subject': 'Subject (ตัวอย่าง)',
+    'adm.notif.col.updated': 'แก้ไขล่าสุด',
+    'adm.notif.col.status': 'สถานะ',
+    'adm.notif.col.action': 'การจัดการ',
+    'adm.notif.type.received': '📩 รับเรื่องการจอง',
+    'adm.notif.type.receivedEn': 'Booking Received',
+    'adm.notif.type.receivedTrigger': 'Trigger: ลูกค้ากดจอง (ก่อน Admin ตรวจสอบ)',
+    'adm.notif.type.confirm': '✉️ ยืนยันการจอง',
+    'adm.notif.type.confirmEn': 'Booking Confirmation',
+    'adm.notif.type.confirmTrigger': 'Trigger: Admin ยืนยันการชำระเงิน',
+    'adm.notif.type.receipt': '🧾 ส่งใบเสร็จ',
+    'adm.notif.type.receiptEn': 'Payment Receipt',
+    'adm.notif.type.receiptTrigger': 'Trigger: ส่งทันทีหลัง Admin ยืนยันการชำระเงิน · พร้อม PDF แนบ · VAT 7%',
+    'adm.notif.type.reminder': '⏰ เตือนกิจกรรม',
+    'adm.notif.type.reminderEn': 'Activity Reminder',
+    'adm.notif.type.reminderTrigger': 'Trigger: 24 ชม. ก่อนกิจกรรม',
+    'adm.notif.type.cancel': '❌ ยืนยันยกเลิก',
+    'adm.notif.type.cancelEn': 'Cancellation Confirmation',
+    'adm.notif.type.cancelTrigger': 'Trigger: กดยืนยันยกเลิกการจอง',
+    'adm.notif.pill.active': 'ใช้งาน',
+    'adm.notif.act.edit': '✏ แก้ไข',
+    'adm.notif.act.preview': '👁 ดูตัวอย่าง',
+    'adm.notif.placeholdersHead': '💡 <strong>ตัวแปร (Placeholders) ที่ใช้ได้:</strong>',
+    'adm.notif.placeholdersBooking': 'การจอง:',
+    'adm.notif.placeholdersFinance': 'การเงิน:',
+    'adm.notif.placeholdersReceipt': 'ใบเสร็จ (Receipt only):',
+
+    // ===== ADMIN CERTS PAGE =====
+    'adm.certs.search': 'ค้นหาใบรับรอง / พาร์ตเนอร์ / หน่วยงานที่ออก...',
+    'adm.certs.allStatus': 'ทุกสถานะ',
+    'adm.certs.status.valid': 'ยังใช้ได้',
+    'adm.certs.status.near': 'ใกล้หมดอายุ (<90 วัน)',
+    'adm.certs.status.expired': 'หมดอายุ',
+    'adm.certs.export': '⬇ Export',
+    'adm.certs.col.cert': 'ใบรับรอง',
+    'adm.certs.col.partner': 'พาร์ตเนอร์',
+    'adm.certs.col.issuer': 'หน่วยงานที่ออก',
+    'adm.certs.col.issued': 'วันที่ออก',
+    'adm.certs.col.expiry': 'วันหมดอายุ',
+    'adm.certs.col.remaining': 'เหลือ (วัน)',
+    'adm.certs.col.status': 'สถานะ',
+    'adm.certs.col.action': 'การจัดการ',
+    'adm.certs.lifetime': 'ตลอดชีพ',
+    'adm.certs.pill.lifetime': 'ตลอดชีพ',
+    'adm.certs.pill.valid': 'ใช้ได้',
+    'adm.certs.pill.near': '⚠ ใกล้หมดอายุ',
+    'adm.certs.act.viewDoc': '📄 ดูเอกสาร',
+    'adm.certs.thisCert': 'ใบรับรองนี้',
+    'adm.certs.publicHealth': 'มาตรฐานสาธารณสุข',
+    'adm.certs.publicHealthIssuer': 'กระทรวงสาธารณสุข',
+    'adm.certs.spaName': 'มาตรฐานสปา',
+    'adm.certs.spaIssuer': 'สมาคมสปาแห่งประเทศไทย',
+    'adm.certs.docNoteHead': '📄 <strong>การจัดการเอกสาร:</strong>',
+    'adm.certs.docNoteBody': 'Admin สามารถดูเอกสารใบรับรองได้ทุกฉบับ · ใบรับรองจะซ่อนจากหน้าเว็บอัตโนมัติเมื่อหมดอายุ',
+    'adm.certs.exportLabel': 'ใบรับรอง',
+
+    // ===== ADMIN ADMIN USERS PAGE =====
+    'adm.adminUsers.bannerHead': 'ผู้ใช้งานหลังบ้าน · Super Admin only',
+    'adm.adminUsers.bannerBody': 'ผู้ใช้งาน Admin <strong>ไม่สามารถสมัครเองได้</strong> · ต้องให้ Super Admin เพิ่มบัญชี · แก้ไขสิทธิ์ · หรือปิดการใช้งานเท่านั้น',
+    'adm.adminUsers.addBtn': '+ เพิ่มผู้ใช้งาน',
+    'adm.adminUsers.search': 'ค้นหาชื่อ / อีเมล / username...',
+    'adm.adminUsers.allRoles': 'ทุก Role',
+    'adm.adminUsers.role.super': '👑 Super Admin',
+    'adm.adminUsers.role.admin': '⚙️ Admin',
+    'adm.adminUsers.role.cs': '🤝 CS Agent',
+    'adm.adminUsers.allStatus': 'ทุกสถานะ',
+    'adm.adminUsers.status.active': 'ใช้งาน',
+    'adm.adminUsers.status.disabled': 'ปิดใช้งาน',
+    'adm.adminUsers.col.user': 'ผู้ใช้งาน',
+    'adm.adminUsers.col.username': 'Username',
+    'adm.adminUsers.col.role': 'Role',
+    'adm.adminUsers.col.province': 'จังหวัด',
+    'adm.adminUsers.col.lastLogin': 'เข้าใช้ล่าสุด',
+    'adm.adminUsers.col.status': 'สถานะ',
+    'adm.adminUsers.col.action': 'การจัดการ',
+    'adm.adminUsers.roleHelpHead': '💡 <strong>คำอธิบาย Role:</strong>',
+    'adm.adminUsers.roleHelp.super': '<strong>👑 Super Admin</strong> — สิทธิ์เต็ม · จัดการผู้ใช้งาน Admin · ตั้งค่าระบบ · เผยแพร่เนื้อหา',
+    'adm.adminUsers.roleHelp.admin': '<strong>⚙️ Admin</strong> — จัดการพาร์ตเนอร์ · โปรแกรม · การจอง · รีวิว · ใบกำกับภาษี (ยกเว้นเมนูผู้ใช้งาน Admin)',
+    'adm.adminUsers.roleHelp.cs': '<strong>🤝 CS Agent</strong> — เข้าได้เฉพาะ Omnichannel Dashboard · ดูการจอง · ตอบลูกค้า (อ่านอย่างเดียว)',
+    'adm.adminUsers.never': 'ยังไม่เข้าใช้',
+    'adm.adminUsers.act.edit': '✏ แก้ไข',
+    'adm.adminUsers.act.disable': '⏸ ปิดใช้งาน',
+    'adm.adminUsers.act.enable': '▶ เปิดใช้งาน',
+    'adm.adminUsers.act.delete': '🗑 ลบ',
+    'adm.adminUsers.act.locked': '🔒 ป้องกัน',
+
+    // ===== ADMIN CUSTOMERS PAGE =====
+    'adm.users.search': 'ค้นหาด้วยชื่อ อีเมล...',
+    'adm.users.allCountries': '🌐 ทุกประเทศ',
+    'adm.users.col.user': 'ผู้ใช้',
+    'adm.users.col.country': 'ประเทศ',
+    'adm.users.col.lang': 'ภาษา',
+    'adm.users.col.bookings': 'จำนวนจอง',
+    'adm.users.col.spend': 'ใช้จ่ายรวม',
+    'adm.users.col.lastBooking': 'วันที่จองล่าสุด',
+    'adm.users.country.sg': '🇸🇬 สิงคโปร์',
+    'adm.users.country.cn': '🇨🇳 เซี่ยงไฮ้',
+    'adm.users.country.th': '🇹🇭 กรุงเทพฯ',
+    'adm.users.country.kr': '🇰🇷 โซล',
+    'adm.users.dateMay13': '13 พ.ค. 2569',
+    'adm.users.dateMay11': '11 พ.ค. 2569',
+    'adm.users.dateMay10': '10 พ.ค. 2569',
+    'adm.users.dateMay05': '05 พ.ค. 2569',
+
+    // ===== ADMIN SPECIALISTS PAGE =====
+    'adm.specs.search': 'ค้นหาผู้เชี่ยวชาญ...',
+    'adm.specs.allPartners': 'ทุกพาร์ตเนอร์',
+    'adm.specs.col.specialist': 'ผู้เชี่ยวชาญ',
+    'adm.specs.col.partner': 'พาร์ตเนอร์',
+    'adm.specs.col.expertise': 'ความเชี่ยวชาญ',
+    'adm.specs.col.lang': 'ภาษา',
+    'adm.specs.col.exp': 'ประสบการณ์',
+    'adm.specs.col.reviews': 'รีวิว',
+    'adm.specs.col.status': 'สถานะ',
+    'adm.specs.role.soundHealer': 'หัวหน้า Sound Healer',
+    'adm.specs.role.medTcm': 'สมาธิ · TCM',
+    'adm.specs.role.rdNutrition': 'RD · โภชนศาสตร์คลินิก',
+    'adm.specs.yrs': 'ปี',
+    'adm.specs.active': 'ใช้งาน',
+
+    // ===== ADMIN SETTINGS PAGE =====
+    'adm.settings.province': '📍 จังหวัด / ตลาด',
+    'adm.settings.prov.cnx': '🇹🇭 เชียงใหม่',
+    'adm.settings.prov.cnxMeta': 'Pilot · เริ่มใช้งานตั้งแต่ 01/2026',
+    'adm.settings.prov.bkk': '🇹🇭 กรุงเทพฯ',
+    'adm.settings.prov.bkkMeta': 'เปิดตัวไตรมาส 3 ปี 2026',
+    'adm.settings.prov.hkt': '🇹🇭 ภูเก็ต',
+    'adm.settings.prov.hktMeta': 'วางแผนปี 2027',
+    'adm.settings.prov.kbi': '🇹🇭 กระบี่',
+    'adm.settings.prov.kbiMeta': 'วางแผนปี 2027',
+    'adm.settings.pill.active': 'ใช้งาน',
+    'adm.settings.pill.soon': 'เร็วๆ นี้',
+    'adm.settings.pill.planned': 'วางแผน',
+    'adm.settings.cs': '🤝 เวลาทำการ Customer Service',
+    'adm.settings.cs.human': 'Human Agent',
+    'adm.settings.cs.humanMeta': 'Phase 1: จันทร์–อาทิตย์',
+    'adm.settings.cs.standby': 'Team Standby',
+    'adm.settings.cs.standbyMeta': 'รับเรื่องด่วนเท่านั้น',
+    'adm.settings.booking': '📅 ช่วงเวลาการจอง',
+    'adm.settings.book.min': 'จองล่วงหน้าขั้นต่ำ',
+    'adm.settings.book.minMeta': 'ก่อนเริ่มกิจกรรม',
+    'adm.settings.book.max': 'จองล่วงหน้าสูงสุด',
+    'adm.settings.book.maxMeta': 'นับจากวันนี้',
+    'adm.settings.book.sync': 'ความถี่ Sync ปฏิทิน',
+    'adm.settings.book.syncMeta': 'Real-time availability',
+    'adm.settings.val.6h': '6 ชั่วโมง',
+    'adm.settings.val.60d': '60 วัน',
+    'adm.settings.val.30s': '30 วินาที',
+    'cb.pill': '❌ ยกเลิกการจอง', 'cb.title': 'ยืนยันการยกเลิกการจอง?',
+    'cb.sub': 'การจองนี้จะถูกยกเลิกและเงินจะถูกคืนตามนโยบาย',
+    'cb.guests2': '2 คน', 'cb.refLabel': 'รหัส',
+    'cb.freeTitle': '✓ ยกเลิกฟรี (Free Cancellation)',
+    'cb.freeBefore': 'วันนี้คือวันสุดท้ายของการยกเลิกฟรี · ตาม',
+    'cb.freeDue': 'กำหนดส่ง',
+    'cb.refundBreakdown': '💰 รายละเอียดการคืนเงิน',
+    'cb.serviceFee': 'ค่าโปรแกรม (Service)', 'cb.cancelFee': 'ค่าธรรมเนียมยกเลิก',
+    'cb.totalRefund': 'คืนเงินรวม',
+    'cb.refundChannel': 'คืนเงินกลับช่องทางเดิม', 'cb.refundWithin': 'ภายใน',
+    'cb.refundDays': '3–5 วันทำการ',
+    'cb.reason': 'เหตุผลที่ยกเลิก', 'cb.reasonChoose': '— เลือกเหตุผล —',
+    'cb.reason1': '📅 แผนเปลี่ยน · ไปไม่ได้ตามวันที่จอง',
+    'cb.reason2': '🤒 เจ็บป่วย / ไม่สบาย',
+    'cb.reason3': '🚨 เหตุฉุกเฉิน / ภาระครอบครัว',
+    'cb.reason4': '✈ การเดินทางมีปัญหา',
+    'cb.reason5': '🔄 พบโปรแกรมอื่นที่เหมาะกว่า',
+    'cb.reason6': '💰 เรื่องค่าใช้จ่าย',
+    'cb.reason7': '❓ อื่นๆ (โปรดระบุด้านล่าง)',
+    'cb.commentLabel': 'ความคิดเห็นเพิ่มเติม (ไม่บังคับ)',
+    'cb.commentPh': 'ช่วยให้เราปรับปรุงบริการ...',
+    'cb.acceptPre': 'ฉันยืนยันการยกเลิกและเข้าใจว่าจะได้รับการคืนเงิน',
+    'cb.acceptPost': 'ภายใน 3–5 วันทำการ · ไม่สามารถกู้คืนการจองนี้ได้',
+    'cb.keep': 'เก็บการจองไว้', 'cb.confirm': '❌ ยืนยันยกเลิกการจอง',
+    'off.title': 'รายละเอียดข้อเสนอ',
+    'off.programName': 'เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที + welcome herbal tea',
+    'off.travelers': 'นักท่องเที่ยว:', 'off.guests2': '2 คน',
+    'off.incl1': 'เซสชั่นนำโดย Ajarn Niran Khamphan (Lead Sound Healer · 12 ปี)',
+    'off.incl2': 'ผู้เชี่ยวชาญที่ได้รับการรับรอง IICT / Yoga Alliance',
+    'off.incl3': 'ขันธ์ขับเสียงทิเบตของแท้ · หล่อด้วยมือตามภูมิปัญญาโลหะ 7 ชนิด',
+    'off.incl4': 'ชาสมุนไพร welcome herbal tea ก่อน–หลังเซสชั่น',
+    'off.incl5': 'กลิ่นอโรมา + อโรมาบำบัด',
+    'off.incl6': 'เสื่อ · หมอน · ผ้าห่ม · ผ้าปิดตา',
+    'off.incl7': 'ห้องน้ำสะอาด · ที่จอดรถฟรี · Free WiFi',
+    'off.incl8': 'ประกันภัยกลุ่มระหว่างเซสชั่น',
+    'off.incl9': 'คำแนะนำการดูแลตัวเองหลังเซสชั่น (PDF · 4 ภาษา)',
+    'off.incl10': 'ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น',
+    'off.exclNote': '💡 ไม่รวม: ค่ารถรับ-ส่งจากที่พัก · ทิปและสินน้ำใจ · ค่าใช้จ่ายส่วนตัวอื่นๆ',
+    'notif.show': 'แสดง', 'notif.hide': 'ซ่อน',
+    'notif.flowTitle': 'Booking Flow · 2 ขั้นตอน',
+    'notif.step1': '1. รับเรื่องการจอง', 'notif.step1meta': '(ส่งทันที)',
+    'notif.step2': '2. Admin ตรวจสอบการชำระเงิน', 'notif.step2meta': '(~30 นาที)',
+    'notif.step3': '3. Booking Confirmation', 'notif.step3meta': '(หลัง Admin ยืนยัน)',
+    'notif.flowExplain': 'ℹ ทันทีที่ลูกค้าจอง · ระบบส่งอีเมล "รับเรื่องการจอง" เพื่อแจ้งว่ากำลังตรวจสอบ · เมื่อ Admin ยืนยันการชำระเงินแล้ว · จึงส่งอีเมล "Booking Confirmation" ฉบับสมบูรณ์ตามหลัง',
+    'bsc.date': 'พ., 20 พ.ค. 2569 · 14:00',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -10309,6 +11470,51 @@ const i18n = {
     'login.audit': '所有登录均记录在审计日志 · 生产环境建议启用 2FA · 会话超时 30 分钟',
     'login.noSelfReg': '🚫 禁止自助注册',
     'login.contactSuper': '管理员账户只能由超级管理员创建 · 联系系统团队',
+    'cb.pill': '❌ 取消预订', 'cb.title': '确认取消预订？',
+    'cb.sub': '此预订将被取消并按政策退款',
+    'cb.guests2': '2 位旅客', 'cb.refLabel': '订单号',
+    'cb.freeTitle': '✓ 免费取消',
+    'cb.freeBefore': '今天是免费取消的最后一天 · 按',
+    'cb.freeDue': '截止时间',
+    'cb.refundBreakdown': '💰 退款明细',
+    'cb.serviceFee': '项目费用 (Service)', 'cb.cancelFee': '取消费',
+    'cb.totalRefund': '总退款',
+    'cb.refundChannel': '退款至原渠道', 'cb.refundWithin': '在',
+    'cb.refundDays': '3–5 个工作日内',
+    'cb.reason': '取消原因', 'cb.reasonChoose': '— 选择原因 —',
+    'cb.reason1': '📅 计划变更 · 无法按预订日期前往',
+    'cb.reason2': '🤒 生病 / 不适',
+    'cb.reason3': '🚨 紧急情况 / 家庭责任',
+    'cb.reason4': '✈ 旅行问题',
+    'cb.reason5': '🔄 找到更合适的项目',
+    'cb.reason6': '💰 费用考虑',
+    'cb.reason7': '❓ 其他（请在下方说明）',
+    'cb.commentLabel': '其他评论（可选）',
+    'cb.commentPh': '帮助我们改进服务...',
+    'cb.acceptPre': '我确认取消并理解退款',
+    'cb.acceptPost': '将在 3–5 个工作日内到账 · 此预订无法恢复',
+    'cb.keep': '保留预订', 'cb.confirm': '❌ 确认取消预订',
+    'off.title': '套餐详情',
+    'off.programName': '由专家带领的藏式颂钵 · 60 分钟 + 迎宾草本茶',
+    'off.travelers': '旅客：', 'off.guests2': '2 位',
+    'off.incl1': '由 Ajarn Niran Khamphan 带领 (首席声音疗愈师 · 12 年经验)',
+    'off.incl2': '认证专家 (IICT / Yoga Alliance)',
+    'off.incl3': '正宗藏式颂钵 · 手工锻造七金属合金',
+    'off.incl4': '会前会后迎宾草本茶',
+    'off.incl5': '香薰疗法 + 精油',
+    'off.incl6': '坐垫 · 靠垫 · 毛毯 · 眼罩',
+    'off.incl7': '干净洗手间 · 免费停车 · 免费 WiFi',
+    'off.incl8': '会期内团体保险',
+    'off.incl9': '会后自我护理指南 (PDF · 4 种语言)',
+    'off.incl10': '会期前 24 小时内免费取消',
+    'off.exclNote': '💡 不含：酒店接送 · 小费 · 其他个人开销',
+    'notif.show': '显示', 'notif.hide': '隐藏',
+    'notif.flowTitle': '预订流程 · 2 阶段',
+    'notif.step1': '1. 预订已接收', 'notif.step1meta': '(立即发送)',
+    'notif.step2': '2. 管理员验证付款', 'notif.step2meta': '(~30 分钟)',
+    'notif.step3': '3. 预订确认', 'notif.step3meta': '(管理员确认后)',
+    'notif.flowExplain': 'ℹ 客户下单时，系统会立即发送"预订已接收"邮件以告知正在审核 · 管理员验证付款后，再发送完整的"预订确认"邮件',
+    'bsc.date': '2026年5月20日 周三 · 14:00',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -10683,6 +11889,51 @@ const i18n = {
     'login.audit': '모든 로그인은 감사 로그에 기록됩니다 · 프로덕션에서는 2FA 권장 · 세션 만료 30분',
     'login.noSelfReg': '🚫 자가 등록 불가',
     'login.contactSuper': '관리자 계정은 슈퍼 관리자만 생성 가능 · 시스템 팀에 문의',
+    'cb.pill': '❌ 예약 취소', 'cb.title': '예약 취소를 확인하시겠습니까?',
+    'cb.sub': '이 예약은 취소되며 정책에 따라 환불됩니다',
+    'cb.guests2': '2명', 'cb.refLabel': '예약 번호',
+    'cb.freeTitle': '✓ 무료 취소',
+    'cb.freeBefore': '오늘이 무료 취소의 마지막 날입니다 ·',
+    'cb.freeDue': '마감 시간',
+    'cb.refundBreakdown': '💰 환불 내역',
+    'cb.serviceFee': '프로그램 비용 (Service)', 'cb.cancelFee': '취소 수수료',
+    'cb.totalRefund': '총 환불',
+    'cb.refundChannel': '원 결제 수단으로 환불', 'cb.refundWithin': '이내',
+    'cb.refundDays': '3–5 영업일',
+    'cb.reason': '취소 사유', 'cb.reasonChoose': '— 사유 선택 —',
+    'cb.reason1': '📅 일정 변경 · 예약일에 갈 수 없음',
+    'cb.reason2': '🤒 아픔 / 컨디션 난조',
+    'cb.reason3': '🚨 긴급 상황 / 가족 사정',
+    'cb.reason4': '✈ 여행 문제',
+    'cb.reason5': '🔄 더 적합한 프로그램을 찾음',
+    'cb.reason6': '💰 비용 문제',
+    'cb.reason7': '❓ 기타 (아래에 작성해주세요)',
+    'cb.commentLabel': '추가 의견 (선택)',
+    'cb.commentPh': '서비스 개선에 도움을 주세요...',
+    'cb.acceptPre': '취소를 확인하며 환불이',
+    'cb.acceptPost': '3–5 영업일 이내 입금됨을 이해합니다 · 이 예약은 복원할 수 없습니다',
+    'cb.keep': '예약 유지', 'cb.confirm': '❌ 취소 확정',
+    'off.title': '오퍼 상세',
+    'off.programName': '전문가가 진행하는 티베트 사운드 배스 · 60분 + 환영 허브차',
+    'off.travelers': '여행자:', 'off.guests2': '2명',
+    'off.incl1': 'Ajarn Niran Khamphan 진행 (수석 사운드 힐러 · 12년 경력)',
+    'off.incl2': '인증 전문가 (IICT / Yoga Alliance)',
+    'off.incl3': '정통 티베트 싱잉볼 · 7금속 합금 수공 제작',
+    'off.incl4': '세션 전후 환영 허브차',
+    'off.incl5': '아로마 + 에센셜 오일',
+    'off.incl6': '매트 · 쿠션 · 담요 · 안대',
+    'off.incl7': '깨끗한 화장실 · 무료 주차 · 무료 WiFi',
+    'off.incl8': '세션 중 단체 보험',
+    'off.incl9': '세션 후 셀프 케어 가이드 (PDF · 4개 언어)',
+    'off.incl10': '세션 24시간 전까지 무료 취소',
+    'off.exclNote': '💡 불포함: 호텔 픽업/드롭오프 · 팁 · 기타 개인 비용',
+    'notif.show': '표시', 'notif.hide': '숨기기',
+    'notif.flowTitle': '예약 흐름 · 2 단계',
+    'notif.step1': '1. 예약 접수', 'notif.step1meta': '(즉시 발송)',
+    'notif.step2': '2. 관리자 결제 확인', 'notif.step2meta': '(~30분)',
+    'notif.step3': '3. 예약 확정', 'notif.step3meta': '(관리자 확인 후)',
+    'notif.flowExplain': 'ℹ 고객이 예약하면 시스템이 "예약 접수" 이메일을 즉시 발송하여 검토 중임을 알립니다 · 관리자가 결제를 확인하면 완전한 "예약 확정" 이메일이 이어서 발송됩니다',
+    'bsc.date': '2026년 5월 20일 (수) · 14:00',
   }
 };
 
@@ -11117,12 +12368,35 @@ function clearBrowseFilters() {
 function openPartner(id) { showPage('partner'); }
 
 function switchStoryTab(el, lang) {
-  document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.story-content').forEach(c => c.classList.remove('active'));
-  const target = document.getElementById('story-' + lang);
-  if (target) target.classList.add('active');
+  // Only affect the tab group this tab lives in — story tabs on the partner page
+  // share CSS classes with PCMS/admin tab groups so we scope to the same container.
+  const scope = el ? el.closest('.story-tabs, .partner-section') : null;
+  const tabs = scope ? scope.querySelectorAll('.story-tab') : document.querySelectorAll('#story-en, #story-th, #story-zh, #story-ko');
+  tabs.forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Story content panels live on partner page only — toggle by id
+  ['en', 'th', 'zh', 'ko'].forEach(l => {
+    const c = document.getElementById('story-' + l);
+    if (c) c.classList.toggle('active', l === lang);
+  });
 }
+
+// Auto-sync the partner-page story tab + confirmation email tab to global language
+registerI18nRerender(() => {
+  const lang = state.lang || 'en';
+  // Partner story tab — find the tab whose onclick matches the lang
+  const storyTabs = document.querySelectorAll('.partner-section .story-tab');
+  storyTabs.forEach(t => {
+    const m = (t.getAttribute('onclick') || '').match(/switchStoryTab\(this,\s*'(\w+)'\)/);
+    if (m && m[1] === lang) t.click();
+  });
+  // Confirmation page email-lang chips for the active email tab
+  const activeEmailWrap = document.querySelector('.email-content-wrap.active');
+  if (activeEmailWrap) {
+    const chip = activeEmailWrap.querySelector(`.email-lang-chip[onclick*="'${lang}'"]`);
+    if (chip) chip.click();
+  }
+});
 
 function switchEmailTab(el, kind) {
   document.querySelectorAll('.email-tab').forEach(t => t.classList.remove('active'));
@@ -11753,11 +13027,11 @@ function toggleNotifSection() {
   const isOpen = body.style.display !== 'none';
   if (isOpen) {
     body.style.display = 'none';
-    if (text) text.textContent = 'แสดง';
+    if (text) text.textContent = t('notif.show', 'Show');
     if (chev) chev.style.transform = 'rotate(0deg)';
   } else {
     body.style.display = 'block';
-    if (text) text.textContent = 'ซ่อน';
+    if (text) text.textContent = t('notif.hide', 'Hide');
     if (chev) chev.style.transform = 'rotate(180deg)';
   }
 }
