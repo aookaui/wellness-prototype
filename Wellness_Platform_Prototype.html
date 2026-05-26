@@ -1212,11 +1212,6 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 12px; border-bottom: 1px solid var(--border);
   margin-bottom: 12px;
 }
-.pcms-program-thumb {
-  width: 60px; height: 60px; border-radius: 8px; overflow: hidden;
-  background: var(--primary-light); flex-shrink: 0;
-}
-.pcms-program-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pcms-program-name { font-weight: 800; font-size: 15px; }
 .pcms-program-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
 /* ===== Partner Portal · Program Schedule Editor ===== */
@@ -8068,13 +8063,10 @@ a { color: inherit; text-decoration: none; }
     <div class="pcms-pane active" id="pcmsPaneVideo">
       <div class="pcms-help">
         <span class="ico">💡</span>
-        <div>
-          <strong>คำแนะนำ:</strong> วิดีโอความยาว <strong>ไม่เกิน 3 นาที</strong> · MP4/MOV · ระบบจะ
-          <strong>compress อัตโนมัติเป็น HLS</strong> + ปรับขนาดสำหรับมือถือ · รองรับคำบรรยาย (subtitle) 4 ภาษา
-        </div>
+        <div data-i18n="pcms.video.help"><strong>Tip:</strong> Videos must be <strong>3 minutes max</strong> · MP4/MOV · the system will <strong>auto-compress to HLS</strong> and resize for mobile · supports subtitles in 4 languages</div>
       </div>
 
-      <div class="pcms-section-title">🎬 วิดีโอปัจจุบัน</div>
+      <div class="pcms-section-title" data-i18n="pcms.video.currentTitle">🎬 Current video</div>
       <div class="pcms-current-video">
         <div class="preview">
           <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=400&q=70"/>
@@ -8090,26 +8082,26 @@ a { color: inherit; text-decoration: none; }
             <span>📝 CC: EN · TH · ZH</span>
           </div>
           <div class="actions">
-            <button class="btn btn-outline" onclick="showToast('▶ Preview video', 'info')">▶ ดูตัวอย่าง</button>
-            <button class="btn btn-outline" onclick="showToast('📝 เปิดตัวจัดการคำบรรยาย', 'info')">📝 จัดการ Subtitle</button>
-            <button class="btn btn-outline" onclick="confirmAction({title:'ลบวิดีโอ?', message:'<strong>Inside Saen Sabai Sanctuary.mp4</strong><br/>วิดีโอจะถูกลบจาก Partner Profile', icon:'🗑', danger:true, yesText:'ลบ'}, () => { showToast('ลบวิดีโอแล้ว', 'warn'); })">🗑 ลบ</button>
+            <button class="btn btn-outline" onclick="showToast('▶ Preview video', 'info')" data-i18n="pcms.video.preview">▶ Preview</button>
+            <button class="btn btn-outline" onclick="showToast(t('pcms.video.manageSubsToast','📝 Opening subtitle manager'), 'info')" data-i18n="pcms.video.manageSubs">📝 Manage subtitles</button>
+            <button class="btn btn-outline" onclick="confirmAction({title:t('pcms.video.delConfirmTitle','Delete video?'), message:'<strong>Inside Saen Sabai Sanctuary.mp4</strong><br/>'+t('pcms.video.delConfirmMsg','The video will be removed from the Partner Profile'), icon:'🗑', danger:true, yesText:t('pcms.video.delYes','Delete')}, () => { showToast(t('pcms.video.deleted','Video deleted'), 'warn'); })" data-i18n="pcms.video.delete">🗑 Delete</button>
           </div>
         </div>
       </div>
 
       <div class="pcms-duration-ok">
         <span>✓</span>
-        <span><strong>ระยะเวลาผ่านเกณฑ์</strong> · 2:48 / 3:00 max</span>
+        <span data-i18n="pcms.video.durationOk"><strong>Duration within limit</strong> · 2:48 / 3:00 max</span>
       </div>
 
-      <div class="pcms-section-title" style="margin-top:22px;">⬆️ อัปโหลดวิดีโอใหม่ (แทนที่เดิม)</div>
+      <div class="pcms-section-title" style="margin-top:22px;" data-i18n="pcms.video.uploadTitle">⬆️ Upload a new video (replace current)</div>
       <label class="pcms-drop" id="pcmsVideoDrop" for="pcmsVideoFile" onclick="pcmsSimulateUpload('video')" style="display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;">
         <div class="ico" style="font-size:32px;margin:0;flex-shrink:0;">🎬</div>
         <div style="flex:1;min-width:0;">
-          <div class="title" style="margin-bottom:2px;">ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก</div>
-          <div class="meta" style="margin-bottom:0;">MP4, MOV, WebM · ไม่เกิน 500 MB · ระบบจะแจ้งเตือนหากเกิน 3 นาที</div>
+          <div class="title" style="margin-bottom:2px;" data-i18n="pcms.video.dropTitle">Drag a file here or click to choose</div>
+          <div class="meta" style="margin-bottom:0;" data-i18n="pcms.video.dropMeta">MP4, MOV, WebM · max 500 MB · the system will warn if it exceeds 3 minutes</div>
         </div>
-        <button class="btn btn-primary" type="button" style="flex-shrink:0;">เลือกไฟล์</button>
+        <button class="btn btn-primary" type="button" style="flex-shrink:0;" data-i18n="pcms.chooseFile">Choose file</button>
         <input type="file" id="pcmsVideoFile" accept="video/*"/>
       </label>
 
@@ -8127,8 +8119,8 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="pcms-upload-progress-meta">
           <span id="pcmsVideoUploadSpeed">12.4 MB/s</span>
-          <span id="pcmsVideoUploadEta">เหลือ ~15 วินาที</span>
-          <span style="margin-left:auto;" id="pcmsVideoUploadStatus">กำลังอัปโหลด...</span>
+          <span id="pcmsVideoUploadEta" data-i18n="pcms.video.eta">~15 sec left</span>
+          <span style="margin-left:auto;" id="pcmsVideoUploadStatus" data-i18n="pcms.video.uploading">Uploading...</span>
         </div>
       </div>
 
@@ -8138,26 +8130,24 @@ a { color: inherit; text-decoration: none; }
     <div class="pcms-pane" id="pcmsPanePhotos">
       <div class="pcms-help">
         <span class="ico">💡</span>
-        <div>
-          <strong>Photo Gallery:</strong> อัปโหลดได้ <strong>สูงสุด 30 ภาพ</strong> · JPG/PNG/WebP · ลากเพื่อจัดลำดับ · คลิก ⭐ เพื่อตั้ง <strong>Cover</strong> ที่แสดงในการ์ด · ระบบจะ optimize เป็น WebP อัตโนมัติ
-        </div>
+        <div data-i18n="pcms.gallery.help"><strong>Photo Gallery:</strong> upload up to <strong>30 photos</strong> · JPG/PNG/WebP · drag to reorder · click ⭐ to set the <strong>Cover</strong> shown on the card · the system auto-optimizes to WebP</div>
       </div>
 
       <div class="pcms-gallery" id="pcmsGallery">
         <div class="pcms-photo cover" draggable="true">
           <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=300&q=70"/>
           <div class="order">1</div>
-          <span class="cover-badge">⭐ Cover</span>
+          <span class="cover-badge" data-i18n="pcms.gallery.coverBadge">⭐ Cover</span>
           <div class="photo-actions">
-            <div class="photo-act-btn" title="แก้ไข Alt text" onclick="showToast('✏ แก้ไข Alt text', 'info')">✏</div>
-            <div class="photo-act-btn danger" title="ลบ" onclick="pcmsRemovePhoto(this)">🗑</div>
+            <div class="photo-act-btn" title="Edit Alt text" data-i18n-attr="title" data-i18n-key="pcms.gallery.editAlt" onclick="showToast('✏ Edit Alt text', 'info')">✏</div>
+            <div class="photo-act-btn danger" title="Delete" data-i18n-attr="title" data-i18n-key="pcms.gallery.delete" onclick="pcmsRemovePhoto(this)">🗑</div>
           </div>
         </div>
         <div class="pcms-photo" draggable="true">
           <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=300&q=70"/>
           <div class="order">2</div>
           <div class="photo-actions">
-            <div class="photo-act-btn" title="ตั้งเป็น Cover" onclick="pcmsSetCover(this)">⭐</div>
+            <div class="photo-act-btn" title="Set as Cover" data-i18n-attr="title" data-i18n-key="pcms.gallery.setCover" onclick="pcmsSetCover(this)">⭐</div>
             <div class="photo-act-btn danger" onclick="pcmsRemovePhoto(this)">🗑</div>
           </div>
         </div>
@@ -8211,15 +8201,15 @@ a { color: inherit; text-decoration: none; }
         </div>
         <div class="pcms-photo-add" onclick="pcmsSimulateUpload('photo')">
           <div class="ico">＋</div>
-          <div>เพิ่มรูป</div>
+          <div data-i18n="pcms.gallery.addPhoto">Add photo</div>
         </div>
       </div>
 
       <div class="pcms-gallery-toolbar">
-        <div><strong id="pcmsGalleryCount">8 / 30</strong> ภาพ · เหลือ <strong>22 ช่อง</strong> · ขนาดรวม 4.2 MB</div>
+        <div><strong id="pcmsGalleryCount">8 / 30</strong> <span data-i18n="pcms.gallery.photos">photos</span> · <span data-i18n="pcms.gallery.remaining">remaining</span> <strong>22 <span data-i18n="pcms.gallery.slots">slots</span></strong> · <span data-i18n="pcms.gallery.totalSize">total size</span> 4.2 MB</div>
         <div class="actions">
-          <button class="btn btn-outline" onclick="showToast('🔀 จัดลำดับใหม่ตามวันที่อัปโหลด', 'info')">🔀 Sort by date</button>
-          <button class="btn btn-primary" onclick="pcmsSimulateUpload('photo-batch')">+ อัปโหลดเป็นชุด</button>
+          <button class="btn btn-outline" onclick="showToast('🔀 Re-sort by upload date', 'info')" data-i18n="pcms.gallery.sortByDate">🔀 Sort by date</button>
+          <button class="btn btn-primary" onclick="pcmsSimulateUpload('photo-batch')" data-i18n="pcms.gallery.batchUpload">+ Batch upload</button>
         </div>
       </div>
     </div>
@@ -8228,25 +8218,22 @@ a { color: inherit; text-decoration: none; }
     <div class="pcms-pane" id="pcmsPaneStory">
       <div class="pcms-help">
         <span class="ico">💡</span>
-        <div>
-          <strong>Storytelling Section:</strong> เนื้อหาบรรยายอิสระ (Rich Text) · รองรับ 4 ภาษา ·
-          ระบบ <strong>ดึงเนื้อหาตามภาษา</strong> ที่ผู้ใช้เลือกบนเว็บไซต์ · เนื้อหาที่ยังไม่แปลจะ fallback เป็น EN อัตโนมัติ
-        </div>
+        <div data-i18n="pcms.story.help"><strong>Storytelling Section:</strong> free-form rich text · supports 4 languages · the system <strong>serves content by the language</strong> the visitor picks · untranslated content falls back to EN automatically</div>
       </div>
 
       <!-- Language selector tabs -->
       <div class="pcms-story-langs">
         <div class="pcms-story-lang active" onclick="pcmsStoryLang(this, 'en')">
-          🇬🇧 English <span class="status published">Published</span>
+          🇬🇧 English <span class="status published" data-i18n="pcms.story.published">Published</span>
         </div>
         <div class="pcms-story-lang" onclick="pcmsStoryLang(this, 'th')">
-          🇹🇭 ไทย <span class="status published">Published</span>
+          🇹🇭 ไทย <span class="status published" data-i18n="pcms.story.published">Published</span>
         </div>
         <div class="pcms-story-lang" onclick="pcmsStoryLang(this, 'zh')">
-          🇨🇳 中文 <span class="status published">Published</span>
+          🇨🇳 中文 <span class="status published" data-i18n="pcms.story.published">Published</span>
         </div>
         <div class="pcms-story-lang" onclick="pcmsStoryLang(this, 'ko')">
-          🇰🇷 한국어 <span class="status draft">Draft</span>
+          🇰🇷 한국어 <span class="status draft" data-i18n="pcms.story.draft">Draft</span>
         </div>
       </div>
 
@@ -8271,10 +8258,10 @@ a { color: inherit; text-decoration: none; }
         <div class="pcms-rt-btn" title="Undo" onclick="pcmsRtBtn(this)">↶</div>
         <div class="pcms-rt-btn" title="Redo" onclick="pcmsRtBtn(this)">↷</div>
       </div>
-      <textarea class="pcms-richtext-area" id="pcmsRichText" placeholder="เริ่มเขียนเรื่องราวของ Partner ที่นี่...
+      <textarea class="pcms-richtext-area" id="pcmsRichText" data-i18n-attr="placeholder" data-i18n-key="pcms.story.placeholder" placeholder="Start writing your Partner's story here...
 
-• เน้นจุดเด่นและจุดยืนของ Partner
-• เนื้อหาที่ดี: ทำไมเราถึงพิเศษ + เรื่องราวจริงจากผู้เข้าร่วม + ผลลัพธ์ที่วัดได้">Nestled in the lush hills of Mae Rim, our sanctuary blends Tibetan singing bowls, Lanna-inspired meditation, and 300-year-old herbal traditions into transformative healing experiences.
+• Highlight your Partner's strengths and what makes you stand out
+• Great content: why we're special + real stories from guests + measurable results">Nestled in the lush hills of Mae Rim, our sanctuary blends Tibetan singing bowls, Lanna-inspired meditation, and 300-year-old herbal traditions into transformative healing experiences.
 
 ## What makes us different
 
@@ -8289,17 +8276,17 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
 
       <div class="pcms-story-meta">
         <div>
-          <strong id="pcmsWordCount">128</strong> คำ · <strong id="pcmsCharCount">1,047</strong> อักขระ ·
-          ✓ Auto-save · ล่าสุด <strong id="pcmsAutosave">2 นาทีที่แล้ว</strong>
+          <strong id="pcmsWordCount">128</strong> <span data-i18n="pcms.story.words">words</span> · <strong id="pcmsCharCount">1,047</strong> <span data-i18n="pcms.story.chars">characters</span> ·
+          ✓ Auto-save · <span data-i18n="pcms.story.lastSaved">last</span> <strong id="pcmsAutosave" data-i18n="pcms.story.minsAgo">2 mins ago</strong>
         </div>
-        <button class="pcms-translate-action" onclick="pcmsAutoTranslate()">
-          🌐 แปลอัตโนมัติไปยังภาษาที่ยังไม่ทำ
+        <button class="pcms-translate-action" onclick="pcmsAutoTranslate()" data-i18n="pcms.story.autoTranslate">
+          🌐 Auto-translate to languages not yet done
         </button>
       </div>
 
       <div style="margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text-soft);">
-        <strong>👁 Preview:</strong> เนื้อหานี้จะแสดงในส่วน <em>"📖 Our Story"</em> ของหน้า Partner Profile ·
-        <a style="color:var(--primary);font-weight:700;cursor:pointer;" onclick="closePcms(); showPage('partner');">ดูบนหน้าเว็บไซต์จริง ↗</a>
+        <span data-i18n="pcms.story.previewNote"><strong>👁 Preview:</strong> this content will appear in the <em>"📖 Our Story"</em> section of the Partner Profile page</span> ·
+        <a style="color:var(--primary);font-weight:700;cursor:pointer;" onclick="closePcms(); showPage('partner');" data-i18n="pcms.story.viewLive">View on the live site ↗</a>
       </div>
     </div>
 
@@ -8307,14 +8294,12 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
     <div class="pcms-pane" id="pcmsPaneIndicators">
       <div class="pcms-help">
         <span class="ico">🌿</span>
-        <div>
-          <strong>โปรแกรม:</strong> จัดการรายการโปรแกรมของคุณ · แต่ละโปรแกรมรองรับ 4 ภาษา · ปรับ <strong>ราคา · ระยะเวลา · กลุ่มเป้าหมาย</strong> และ <strong>ตารางเวลา</strong>
-        </div>
+        <div data-i18n="pcms.programs.help"><strong>Programs:</strong> manage your list of programs · each program supports 4 languages · adjust <strong>price · duration · target audience</strong> and <strong>schedule</strong></div>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
-        <div class="pcms-section-title" style="margin:0;"><span>🌿 โปรแกรมของคุณ</span> <span id="pcmsProgramCount">(3)</span></div>
-        <button class="btn btn-primary" type="button" style="padding:8px 14px;font-size:13px;" onclick="pcmsOpenProgramForm()">+ เพิ่มโปรแกรม</button>
+        <div class="pcms-section-title" style="margin:0;"><span data-i18n="pcms.programs.yourPrograms">🌿 Your programs</span> <span id="pcmsProgramCount">(3)</span></div>
+        <button class="btn btn-primary" type="button" style="padding:8px 14px;font-size:13px;" onclick="pcmsOpenProgramForm()" data-i18n="pcms.programs.add">+ Add program</button>
       </div>
 
       <!-- Language switcher for the program list -->
@@ -8323,7 +8308,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
         <div class="story-tab" data-list-lang="th" onclick="pcmsSwitchListLang(this,'th')">🇹🇭 ไทย <span class="cms-flag">CMS</span></div>
         <div class="story-tab" data-list-lang="zh" onclick="pcmsSwitchListLang(this,'zh')">🇨🇳 中文 <span class="cms-flag">CMS</span></div>
         <div class="story-tab" data-list-lang="ko" onclick="pcmsSwitchListLang(this,'ko')">🇰🇷 한국어 <span class="cms-flag" style="background:#fff6d8;color:#8a6d1e;">DRAFT</span></div>
-        <span style="margin-left:auto;font-size:11px;color:var(--muted);align-self:center;">🌐 รายการโปรแกรมแสดงตามภาษาที่เลือก · ภาษาที่ไม่มีจะ fallback เป็น EN</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--muted);align-self:center;" data-i18n="pcms.programs.listLangNote">🌐 The program list shows the selected language · missing languages fall back to EN</span>
       </div>
 
       <!-- Programs list -->
@@ -8337,15 +8322,14 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-ko="티베트 사운드 배스 세션"
            data-langs="4">
         <div class="pcms-program-head">
-          <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=70"/></div>
           <div style="flex:1;">
             <div class="pcms-program-name">Tibetan Sound Bath Session<span class="pcms-program-langs-pill" style="display:inline-block;margin-left:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;letter-spacing:0.03em;vertical-align:middle;">🌐 4/4</span></div>
             <div class="pcms-program-meta">⏱ 60 min · ฿1,290 · 94 bookings (30d)</div>
           </div>
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="adm-pill success program-status-pill">ใช้งาน</span>
-            <div class="toggle-switch on" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(101)">✏ แก้ไขรายละเอียด</button>
+            <span class="adm-pill success program-status-pill" data-i18n="pcms.programs.active">Active</span>
+            <div class="toggle-switch on" title="Enable/disable program" data-i18n-attr="title" data-i18n-key="pcms.programs.toggleTitle" onclick="pcmsToggleProgram(this)"></div>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(101)" data-i18n="pcms.programs.editDetails">✏ Edit details</button>
           </div>
         </div>
 
@@ -8360,15 +8344,14 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-ko="딥 힐링 사운드 + 허브 스팀"
            data-langs="4">
         <div class="pcms-program-head">
-          <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=120&q=70"/></div>
           <div style="flex:1;">
             <div class="pcms-program-name">Deep Healing Sound + Herbal Steam<span class="pcms-program-langs-pill" style="display:inline-block;margin-left:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;letter-spacing:0.03em;vertical-align:middle;">🌐 4/4</span></div>
             <div class="pcms-program-meta">⏱ 180 min · ฿3,890 · 38 bookings (30d)</div>
           </div>
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="adm-pill success program-status-pill">ใช้งาน</span>
-            <div class="toggle-switch on" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(102)">✏ แก้ไขรายละเอียด</button>
+            <span class="adm-pill success program-status-pill" data-i18n="pcms.programs.active">Active</span>
+            <div class="toggle-switch on" title="Enable/disable program" data-i18n-attr="title" data-i18n-key="pcms.programs.toggleTitle" onclick="pcmsToggleProgram(this)"></div>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(102)" data-i18n="pcms.programs.editDetails">✏ Edit details</button>
           </div>
         </div>
 
@@ -8383,15 +8366,14 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-ko=""
            data-langs="3">
         <div class="pcms-program-head">
-          <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=120&q=70"/></div>
           <div style="flex:1;">
             <div class="pcms-program-name">3-Day Reset Retreat (all-inclusive)<span class="pcms-program-langs-pill" style="display:inline-block;margin-left:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:#fff6d8;color:#8a6d1e;font-weight:700;letter-spacing:0.03em;vertical-align:middle;">🌐 3/4</span></div>
             <div class="pcms-program-meta">⏱ 3 days · ฿14,500 · 11 bookings (30d)</div>
           </div>
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="adm-pill warn program-status-pill">ฉบับร่าง</span>
-            <div class="toggle-switch" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(103)">✏ แก้ไขรายละเอียด</button>
+            <span class="adm-pill warn program-status-pill" data-i18n="pcms.programs.draft">Draft</span>
+            <div class="toggle-switch" title="Enable/disable program" data-i18n-attr="title" data-i18n-key="pcms.programs.toggleTitle" onclick="pcmsToggleProgram(this)"></div>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(103)" data-i18n="pcms.programs.editDetails">✏ Edit details</button>
           </div>
         </div>
 
@@ -8405,13 +8387,10 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
     <div class="pcms-pane" id="pcmsPaneCerts">
       <div class="pcms-help">
         <span class="ico">🏆</span>
-        <div>
-          <strong>§3.3 Certifications &amp; Awards:</strong> อัปโหลด <strong>รูปใบรับรอง</strong> พร้อม <strong>ชื่อ + วันออก + วันหมดอายุ</strong> ·
-          ทีม Wellness ตรวจสอบและให้ <strong>Verified Badge</strong> · ระบบจะเตือน <strong>90 วันก่อนหมดอายุ</strong>
-        </div>
+        <div data-i18n="pcms.certs.help"><strong>§3.3 Certifications &amp; Awards:</strong> upload <strong>certificate images</strong> with <strong>name + issue date + expiry date</strong> · the Wellness team verifies and grants a <strong>Verified Badge</strong> · the system warns <strong>90 days before expiry</strong></div>
       </div>
 
-      <div class="pcms-section-title">📜 ใบรับรองและรางวัล (4)</div>
+      <div class="pcms-section-title"><span data-i18n="pcms.certs.listTitle">📜 Certifications & awards</span> (4)</div>
 
       <div class="pcms-cert-card">
         <div class="pcms-cert-thumb">🏆</div>
@@ -8419,15 +8398,15 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-cert-name">Asia Wellness Award 2025</div>
           <div class="pcms-cert-issuer">Asia Wellness Federation</div>
           <div class="pcms-cert-dates">
-            <span>📅 ออก: 12 ส.ค. 2568</span>
-            <span>♾ ตลอดชีพ</span>
+            <span><span data-i18n="pcms.certs.issued">📅 Issued</span>: 12 ส.ค. 2568</span>
+            <span data-i18n="pcms.certs.lifetime">♾ Lifetime</span>
           </div>
-          <span class="pcms-cert-status verified">✓ VERIFIED · ตลอดชีพ</span>
+          <span class="pcms-cert-status verified" data-i18n="pcms.certs.verifiedLifetime">✓ VERIFIED · Lifetime</span>
         </div>
         <div class="pcms-cert-actions">
-          <span class="adm-table-act" onclick="showToast('📄 ดูใบรับรอง','info')">ดู</span>
-          <span class="adm-table-act" onclick="showToast('✏ แก้ไข','info')">แก้ไข</span>
-          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Asia Wellness Award 2025')">ลบ</span>
+          <span class="adm-table-act" onclick="showToast('📄 View certificate','info')" data-i18n="pcms.certs.view">View</span>
+          <span class="adm-table-act" onclick="showToast('✏ Edit','info')" data-i18n="pcms.certs.edit">Edit</span>
+          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Asia Wellness Award 2025')" data-i18n="pcms.certs.delete">Delete</span>
         </div>
       </div>
 
@@ -8437,15 +8416,15 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-cert-name">Public Health Standard (PHS-2024)</div>
           <div class="pcms-cert-issuer">Ministry of Public Health, Thailand</div>
           <div class="pcms-cert-dates">
-            <span>📅 ออก: 15 มี.ค. 2567</span>
-            <span>⏱ หมดอายุ: 15 มี.ค. 2570 (เหลือ 11 เดือน)</span>
+            <span><span data-i18n="pcms.certs.issued">📅 Issued</span>: 15 มี.ค. 2567</span>
+            <span><span data-i18n="pcms.certs.expires">⏱ Expires</span>: 15 มี.ค. 2570 (<span data-i18n="pcms.certs.elevenMonthsLeft">11 months left</span>)</span>
           </div>
-          <span class="pcms-cert-status verified">✓ VERIFIED · ใช้ได้</span>
+          <span class="pcms-cert-status verified" data-i18n="pcms.certs.verifiedValid">✓ VERIFIED · Valid</span>
         </div>
         <div class="pcms-cert-actions">
-          <span class="adm-table-act" onclick="showToast('📄 ดู','info')">ดู</span>
-          <span class="adm-table-act" onclick="showToast('✏ แก้ไข','info')">แก้ไข</span>
-          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Public Health Standard')">ลบ</span>
+          <span class="adm-table-act" onclick="showToast('📄 View','info')" data-i18n="pcms.certs.view">View</span>
+          <span class="adm-table-act" onclick="showToast('✏ Edit','info')" data-i18n="pcms.certs.edit">Edit</span>
+          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Public Health Standard')" data-i18n="pcms.certs.delete">Delete</span>
         </div>
       </div>
 
@@ -8455,15 +8434,15 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-cert-name">IICT Sound Therapy Certified</div>
           <div class="pcms-cert-issuer">International Institute for Complementary Therapists</div>
           <div class="pcms-cert-dates">
-            <span>📅 ออก: 2 พ.ย. 2566</span>
-            <span>⏱ หมดอายุ: 2 พ.ย. 2569 (<strong>เหลือ 6 เดือน</strong>)</span>
+            <span><span data-i18n="pcms.certs.issued">📅 Issued</span>: 2 พ.ย. 2566</span>
+            <span><span data-i18n="pcms.certs.expires">⏱ Expires</span>: 2 พ.ย. 2569 (<strong data-i18n="pcms.certs.sixMonthsLeft">6 months left</strong>)</span>
           </div>
-          <span class="pcms-cert-status expiring">⚠ ใกล้หมดอายุ · ต่ออายุ</span>
+          <span class="pcms-cert-status expiring" data-i18n="pcms.certs.expiringStatus">⚠ Expiring soon · Renew</span>
         </div>
         <div class="pcms-cert-actions">
-          <span class="adm-table-act" onclick="showToast('📄 ดู','info')">ดู</span>
-          <span class="adm-table-act success" onclick="showToast('🔄 ส่งคำขอต่ออายุ','info')">ต่ออายุ</span>
-          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'IICT')">ลบ</span>
+          <span class="adm-table-act" onclick="showToast('📄 View','info')" data-i18n="pcms.certs.view">View</span>
+          <span class="adm-table-act success" onclick="showToast('🔄 Renewal request submitted','info')" data-i18n="pcms.certs.renew">Renew</span>
+          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'IICT')" data-i18n="pcms.certs.delete">Delete</span>
         </div>
       </div>
 
@@ -8473,75 +8452,73 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-cert-name">Yoga Alliance RYS-200</div>
           <div class="pcms-cert-issuer">Yoga Alliance International</div>
           <div class="pcms-cert-dates">
-            <span>📅 ออก: 20 มิ.ย. 2565</span>
-            <span>♾ ตลอดชีพ</span>
+            <span><span data-i18n="pcms.certs.issued">📅 Issued</span>: 20 มิ.ย. 2565</span>
+            <span data-i18n="pcms.certs.lifetime">♾ Lifetime</span>
           </div>
-          <span class="pcms-cert-status verified">✓ VERIFIED · ตลอดชีพ</span>
+          <span class="pcms-cert-status verified" data-i18n="pcms.certs.verifiedLifetime">✓ VERIFIED · Lifetime</span>
         </div>
         <div class="pcms-cert-actions">
-          <span class="adm-table-act" onclick="showToast('📄 ดู','info')">ดู</span>
-          <span class="adm-table-act" onclick="showToast('✏ แก้ไข','info')">แก้ไข</span>
-          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Yoga Alliance')">ลบ</span>
+          <span class="adm-table-act" onclick="showToast('📄 View','info')" data-i18n="pcms.certs.view">View</span>
+          <span class="adm-table-act" onclick="showToast('✏ Edit','info')" data-i18n="pcms.certs.edit">Edit</span>
+          <span class="adm-table-act danger" onclick="pcmsRemoveCert(this, 'Yoga Alliance')" data-i18n="pcms.certs.delete">Delete</span>
         </div>
       </div>
 
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="pcmsToggleCertForm()">+ อัปโหลดใบรับรองใหม่</button>
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="pcmsToggleCertForm()" data-i18n="pcms.certs.uploadNew">+ Upload new certificate</button>
 
       <!-- Upload form -->
       <div class="pcms-cert-form" id="pcmsCertForm">
-        <h5 style="font-size:13px;font-weight:800;margin-bottom:12px;">📤 อัปโหลดใบรับรองใหม่</h5>
+        <h5 style="font-size:13px;font-weight:800;margin-bottom:12px;" data-i18n="pcms.certs.formTitle">📤 Upload new certificate</h5>
         <div class="pcms-cert-form-row">
           <div>
-            <label>ชื่อใบรับรอง <span style="color:var(--coral);">*</span></label>
-            <input type="text" placeholder="เช่น Reiki Master Certification"/>
+            <label><span data-i18n="pcms.certs.fieldName">Certificate name</span> <span style="color:var(--coral);">*</span></label>
+            <input type="text" placeholder="e.g. Reiki Master Certification" data-i18n-attr="placeholder" data-i18n-key="pcms.certs.namePlaceholder"/>
           </div>
           <div>
-            <label>หน่วยงานที่ออก <span style="color:var(--coral);">*</span></label>
-            <input type="text" placeholder="เช่น International Reiki Federation"/>
+            <label><span data-i18n="pcms.certs.fieldIssuer">Issuing organization</span> <span style="color:var(--coral);">*</span></label>
+            <input type="text" placeholder="e.g. International Reiki Federation" data-i18n-attr="placeholder" data-i18n-key="pcms.certs.issuerPlaceholder"/>
           </div>
         </div>
         <div class="pcms-cert-form-row">
           <div>
-            <label>วันที่ออก</label>
+            <label data-i18n="pcms.certs.fieldIssueDate">Issue date</label>
             <input type="date"/>
           </div>
           <div>
-            <label>วันหมดอายุ</label>
+            <label data-i18n="pcms.certs.fieldExpiryDate">Expiry date</label>
             <input type="date"/>
           </div>
         </div>
         <div>
-          <label>ประเภท</label>
+          <label data-i18n="pcms.certs.fieldType">Type</label>
           <select>
-            <option>🏆 Award / รางวัล</option>
-            <option>📜 Certification / ใบรับรอง</option>
-            <option>🎓 Training / การฝึกอบรม</option>
-            <option>📋 Standard / มาตรฐาน</option>
+            <option data-i18n="pcms.certs.typeAward">🏆 Award</option>
+            <option data-i18n="pcms.certs.typeCertification">📜 Certification</option>
+            <option data-i18n="pcms.certs.typeTraining">🎓 Training</option>
+            <option data-i18n="pcms.certs.typeStandard">📋 Standard</option>
           </select>
         </div>
         <div style="margin-top:10px;">
-          <label style="display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:4px;">ไฟล์รูปใบรับรอง <span style="color:var(--coral);">*</span></label>
+          <label style="display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);margin-bottom:4px;"><span data-i18n="pcms.certs.fieldFile">Certificate file</span> <span style="color:var(--coral);">*</span></label>
           <div class="pcms-drop" style="padding:18px;">
             <div class="ico" style="font-size:24px;">📤</div>
-            <div class="meta" style="margin-bottom:8px;">JPG, PNG, PDF · ไม่เกิน 5 MB</div>
-            <button class="btn btn-outline" type="button">เลือกไฟล์</button>
+            <div class="meta" style="margin-bottom:8px;" data-i18n="pcms.certs.fileMeta">JPG, PNG, PDF · max 5 MB</div>
+            <button class="btn btn-outline" type="button" data-i18n="pcms.chooseFile">Choose file</button>
           </div>
         </div>
         <div class="pcms-verified-note">
           <span>🛡</span>
-          <div>
-            ใบรับรองจะมีสถานะ <strong>"รอตรวจสอบ"</strong> จนกว่า Admin ตรวจสอบให้ <strong>Verified Badge</strong> · ใช้เวลา 1–2 วันทำการ
-          </div>
+          <div data-i18n="pcms.certs.verifiedNote">Certificates start with <strong>"Pending review"</strong> until Admin grants the <strong>Verified Badge</strong> · takes 1–2 business days</div>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <button class="btn btn-outline" onclick="pcmsToggleCertForm()">ยกเลิก</button>
-          <button class="btn btn-primary" style="flex:1;" onclick="pcmsToggleCertForm(); showToast('📤 ส่งใบรับรองให้ Admin ตรวจสอบแล้ว','success')">📤 ส่งใบรับรอง</button>
+          <button class="btn btn-outline" onclick="pcmsToggleCertForm()" data-i18n="pcms.cancel">Cancel</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="pcmsToggleCertForm(); showToast(t('pcms.certs.submittedToast','📤 Certificate sent to Admin for review'),'success')" data-i18n="pcms.certs.submit">📤 Submit certificate</button>
         </div>
       </div>
 
       <div style="margin-top:14px;padding:12px 14px;background:var(--primary-light);border-radius:8px;font-size:12px;color:var(--primary-dark);display:flex;gap:8px;">
         <span>🔔</span>
-        <div>ระบบจะ <strong>ส่งอีเมลแจ้งเตือน 90 วันก่อนใบรับรองหมดอายุ</strong> เพื่อให้คุณต่ออายุได้ทันก่อน Verified Badge หาย</div>
+        <div data-i18n="pcms.certs.reminder">The system will <strong>email a reminder 90 days before expiry</strong> so you can renew before the Verified Badge is lost</div>
       </div>
     </div>
 
@@ -8549,13 +8526,10 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
     <div class="pcms-pane" id="pcmsPaneSpecialists">
       <div class="pcms-help">
         <span class="ico">👥</span>
-        <div>
-          <strong>§3.4 Specialist Profile:</strong> ประวัติผู้เชี่ยวชาญ/Practitioner แต่ละคนภายใต้ Partner ·
-          แสดง: ชื่อ · ประสบการณ์ · ความเชี่ยวชาญ · ภาษา · <strong>Review Score แยกจาก Partner Review</strong>
-        </div>
+        <div data-i18n="pcms.specialists.help"><strong>§3.4 Specialist Profile:</strong> profile of each Specialist/Practitioner under the Partner · shows: name · experience · expertise · languages · <strong>Review Score separate from Partner Review</strong></div>
       </div>
 
-      <div class="pcms-section-title">👤 ผู้เชี่ยวชาญของคุณ (2)</div>
+      <div class="pcms-section-title"><span data-i18n="pcms.specialists.yourSpecialists">👤 Your specialists</span> (2)</div>
 
       <div class="pcms-specialist-grid">
         <!-- Specialist 1 -->
@@ -8567,28 +8541,28 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
               <div class="pcms-specialist-exp">Lead Sound Healer · 12 years experience</div>
               <div class="pcms-specialist-rating">
                 ⭐ 4.95 · 142 reviews
-                <span class="reviews-link" onclick="showToast('💬 เปิดดูรีวิว Specialist','info')">ดูรีวิว →</span>
+                <span class="reviews-link" onclick="showToast('💬 Open specialist reviews','info')" data-i18n="pcms.specialists.viewReviews">View reviews →</span>
               </div>
             </div>
           </div>
 
           <div class="pcms-specialist-section">
-            <div class="lab">🌿 ความเชี่ยวชาญ</div>
+            <div class="lab" data-i18n="pcms.specialists.expertise">🌿 Expertise</div>
             <div class="val">Tibetan Singing Bowls · Sound Therapy · Lanna Meditation · Crystal Bowl Therapy</div>
           </div>
           <div class="pcms-specialist-section">
-            <div class="lab">🌐 ภาษาที่สื่อสารได้</div>
+            <div class="lab" data-i18n="pcms.specialists.languages">🌐 Languages spoken</div>
             <div class="val">🇬🇧 English · 🇹🇭 ไทย</div>
           </div>
           <div class="pcms-specialist-section">
-            <div class="lab">👤 Best for / เหมาะกับใคร</div>
+            <div class="lab" data-i18n="pcms.specialists.bestFor">👤 Best for</div>
             <div class="val">First-time visitors · Deep relaxation seekers · Anxiety recovery</div>
           </div>
 
           <div class="pcms-specialist-actions">
-            <span class="adm-table-act" onclick="pcmsEditSpecialist('Ajarn Niran')">✏ แก้ไข</span>
-            <span class="adm-table-act" onclick="showToast('💬 รีวิวของ Specialist นี้','info')">💬 รีวิว</span>
-            <span class="adm-table-act danger" onclick="pcmsRemoveSpecialist(this, 'Ajarn Niran')">🗑 ลบ</span>
+            <span class="adm-table-act" onclick="pcmsEditSpecialist('Ajarn Niran')" data-i18n="pcms.specialists.edit">✏ Edit</span>
+            <span class="adm-table-act" onclick="showToast(t('pcms.specialists.reviewsToast','💬 Reviews for this specialist'),'info')" data-i18n="pcms.specialists.reviewsBtn">💬 Reviews</span>
+            <span class="adm-table-act danger" onclick="pcmsRemoveSpecialist(this, 'Ajarn Niran')" data-i18n="pcms.specialists.delete">🗑 Delete</span>
           </div>
         </div>
 
@@ -8601,42 +8575,40 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
               <div class="pcms-specialist-exp">Meditation Specialist · 8 years · TCM-certified</div>
               <div class="pcms-specialist-rating">
                 ⭐ 4.89 · 76 reviews
-                <span class="reviews-link" onclick="showToast('💬 เปิดดูรีวิว','info')">ดูรีวิว →</span>
+                <span class="reviews-link" onclick="showToast('💬 Open reviews','info')" data-i18n="pcms.specialists.viewReviews">View reviews →</span>
               </div>
             </div>
           </div>
 
           <div class="pcms-specialist-section">
-            <div class="lab">🌿 ความเชี่ยวชาญ</div>
+            <div class="lab" data-i18n="pcms.specialists.expertise">🌿 Expertise</div>
             <div class="val">Mindfulness · Traditional Chinese Medicine · Couples Therapy · Spiritual Counseling</div>
           </div>
           <div class="pcms-specialist-section">
-            <div class="lab">🌐 ภาษาที่สื่อสารได้</div>
+            <div class="lab" data-i18n="pcms.specialists.languages">🌐 Languages spoken</div>
             <div class="val">🇬🇧 English · 🇨🇳 中文 · 🇹🇭 ไทย</div>
           </div>
           <div class="pcms-specialist-section">
-            <div class="lab">👤 Best for / เหมาะกับใคร</div>
+            <div class="lab" data-i18n="pcms.specialists.bestFor">👤 Best for</div>
             <div class="val">Chinese-speaking guests · Spiritual seekers · Couples sessions</div>
           </div>
 
           <div class="pcms-specialist-actions">
-            <span class="adm-table-act" onclick="pcmsEditSpecialist('Mei Lin Zhao')">✏ แก้ไข</span>
-            <span class="adm-table-act" onclick="showToast('💬 รีวิวของ Specialist นี้','info')">💬 รีวิว</span>
-            <span class="adm-table-act danger" onclick="pcmsRemoveSpecialist(this, 'Mei Lin Zhao')">🗑 ลบ</span>
+            <span class="adm-table-act" onclick="pcmsEditSpecialist('Mei Lin Zhao')" data-i18n="pcms.specialists.edit">✏ Edit</span>
+            <span class="adm-table-act" onclick="showToast(t('pcms.specialists.reviewsToast','💬 Reviews for this specialist'),'info')" data-i18n="pcms.specialists.reviewsBtn">💬 Reviews</span>
+            <span class="adm-table-act danger" onclick="pcmsRemoveSpecialist(this, 'Mei Lin Zhao')" data-i18n="pcms.specialists.delete">🗑 Delete</span>
           </div>
         </div>
 
         <!-- Add new specialist -->
         <div class="pcms-specialist-add-card" onclick="pcmsAddSpecialist()">
           <div class="ico">➕</div>
-          <div style="font-weight:800;font-size:14px;">เพิ่มผู้เชี่ยวชาญใหม่</div>
-          <div style="font-size:12px;">อัปโหลดประวัติ · รูป · ใบรับรอง</div>
+          <div style="font-weight:800;font-size:14px;" data-i18n="pcms.specialists.addNew">Add new specialist</div>
+          <div style="font-size:12px;" data-i18n="pcms.specialists.addHint">Upload bio · photo · certifications</div>
         </div>
       </div>
 
-      <div style="margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text-soft);">
-        💡 <strong>Review Score ของ Specialist แยกจาก Partner Review</strong> · ผู้ใช้สามารถให้คะแนนสำหรับ Partner / Program / Specialist ได้แยกกันบนหน้า Partner Profile
-      </div>
+      <div style="margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:8px;font-size:12px;color:var(--text-soft);" data-i18n="pcms.specialists.scoreNote">💡 <strong>Specialist Review Score is separate from Partner Review</strong> · guests can rate the Partner / Program / Specialist independently on the Partner Profile page</div>
     </div>
 
     <!-- Footer actions -->
@@ -8759,13 +8731,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
         <input type="text" data-pform-field="name" data-lang="th" placeholder="เช่น เซสชั่นเซาด์บาธทิเบต" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
         <input type="text" data-pform-field="name" data-lang="zh" placeholder="例如：藏式颂钵疗愈" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
         <input type="text" data-pform-field="name" data-lang="ko" placeholder="예: 티베트 사운드 배스 세션" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
-      </div>
-
-      <!-- Single-lang: Cover URL -->
-      <div>
-        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">รูปปก (URL) <span style="font-size:10px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">ใช้ร่วม</span></label>
-        <input type="text" id="programFormImg" placeholder="https://images.unsplash.com/photo-..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:monospace;"/>
-        <div style="font-size:11px;color:var(--muted);margin-top:4px;">ใส่ URL รูปจาก Unsplash หรือเว้นว่างเพื่อใช้รูป default</div>
       </div>
 
       <!-- Single-lang: Duration + Price -->
@@ -9439,6 +9404,148 @@ const i18n = {
     'pcms.autosave': '💾 Auto-save · last saved 2 min ago',
     'pcms.openPreview': '👁 Open preview', 'pcms.preview': '👁 Preview',
     'pcms.savePublish': '💾 Save & publish',
+    // PCMS · Video pane
+    'pcms.video.help': '<strong>Tip:</strong> Videos must be <strong>3 minutes max</strong> · MP4/MOV · the system will <strong>auto-compress to HLS</strong> and resize for mobile · supports subtitles in 4 languages',
+    'pcms.video.currentTitle': '🎬 Current video',
+    'pcms.video.preview': '▶ Preview',
+    'pcms.video.manageSubs': '📝 Manage subtitles',
+    'pcms.video.manageSubsToast': '📝 Opening subtitle manager',
+    'pcms.video.delete': '🗑 Delete',
+    'pcms.video.delConfirmTitle': 'Delete video?',
+    'pcms.video.delConfirmMsg': 'The video will be removed from the Partner Profile',
+    'pcms.video.delYes': 'Delete',
+    'pcms.video.deleted': 'Video deleted',
+    'pcms.video.durationOk': '<strong>Duration within limit</strong> · 2:48 / 3:00 max',
+    'pcms.video.uploadTitle': '⬆️ Upload a new video (replace current)',
+    'pcms.video.dropTitle': 'Drag a file here or click to choose',
+    'pcms.video.dropMeta': 'MP4, MOV, WebM · max 500 MB · the system will warn if it exceeds 3 minutes',
+    'pcms.video.eta': '~15 sec left',
+    'pcms.video.uploading': 'Uploading...',
+    'pcms.chooseFile': 'Choose file',
+    'pcms.cancel': 'Cancel',
+    // PCMS · Gallery pane
+    'pcms.gallery.help': '<strong>Photo Gallery:</strong> upload up to <strong>30 photos</strong> · JPG/PNG/WebP · drag to reorder · click ⭐ to set the <strong>Cover</strong> shown on the card · the system auto-optimizes to WebP',
+    'pcms.gallery.coverBadge': '⭐ Cover',
+    'pcms.gallery.editAlt': 'Edit Alt text',
+    'pcms.gallery.delete': 'Delete',
+    'pcms.gallery.setCover': 'Set as Cover',
+    'pcms.gallery.addPhoto': 'Add photo',
+    'pcms.gallery.photos': 'photos',
+    'pcms.gallery.remaining': 'remaining',
+    'pcms.gallery.slots': 'slots',
+    'pcms.gallery.totalSize': 'total size',
+    'pcms.gallery.sortByDate': '🔀 Sort by date',
+    'pcms.gallery.batchUpload': '+ Batch upload',
+    // PCMS · Story pane
+    'pcms.story.help': '<strong>Storytelling Section:</strong> free-form rich text · supports 4 languages · the system <strong>serves content by the language</strong> the visitor picks · untranslated content falls back to EN automatically',
+    'pcms.story.published': 'Published',
+    'pcms.story.draft': 'Draft',
+    'pcms.story.placeholder': "Start writing your Partner's story here...\n\n• Highlight your Partner's strengths and what makes you stand out\n• Great content: why we're special + real stories from guests + measurable results",
+    'pcms.story.words': 'words',
+    'pcms.story.chars': 'characters',
+    'pcms.story.lastSaved': 'last',
+    'pcms.story.minsAgo': '2 mins ago',
+    'pcms.story.autoTranslate': '🌐 Auto-translate to languages not yet done',
+    'pcms.story.previewNote': '<strong>👁 Preview:</strong> this content will appear in the <em>"📖 Our Story"</em> section of the Partner Profile page',
+    'pcms.story.viewLive': 'View on the live site ↗',
+    'pcms.story.autoTransTitle': 'Auto-translate?',
+    'pcms.story.autoTransMsg': 'The system will translate content from <strong>EN</strong> into languages not yet done (KO)<br/>You can edit further after translation',
+    'pcms.story.autoTransYes': 'Start translating',
+    'pcms.story.autoTransProgress': '🌐 Translating KO · the system will notify when done',
+    'pcms.story.autoTransDone': '✓ KO translation complete',
+    // PCMS · Programs pane
+    'pcms.programs.help': '<strong>Programs:</strong> manage your list of programs · each program supports 4 languages · adjust <strong>price · duration · target audience</strong> and <strong>schedule</strong>',
+    'pcms.programs.yourPrograms': '🌿 Your programs',
+    'pcms.programs.add': '+ Add program',
+    'pcms.programs.listLangNote': '🌐 The program list shows the selected language · missing languages fall back to EN',
+    'pcms.programs.active': 'Active',
+    'pcms.programs.inactive': 'Inactive',
+    'pcms.programs.draft': 'Draft',
+    'pcms.programs.toggleTitle': 'Enable/disable program',
+    'pcms.programs.editDetails': '✏ Edit details',
+    'pcms.programs.enabledToast': 'Enabled',
+    'pcms.programs.disabledToast': 'Disabled',
+    'pcms.programs.program': 'Program',
+    // PCMS · Program schedule editor
+    'pcms.sched.label': 'Schedule · Time Slots',
+    'pcms.sched.done': 'Done',
+    'pcms.sched.manage': 'Manage schedule',
+    'pcms.sched.datesLabel': 'Service days (pick multiple · next 30 days)',
+    'pcms.sched.selectAll': 'Select all',
+    'pcms.sched.weekdays': 'Mon–Fri',
+    'pcms.sched.weekends': 'Sat–Sun',
+    'pcms.sched.clearAll': 'Clear all',
+    'pcms.sched.slotsLabel': 'Time slots',
+    'pcms.sched.noSlots': '— No slots yet · use the "+ Add slot" button below —',
+    'pcms.sched.start': 'Start',
+    'pcms.sched.end': 'End',
+    'pcms.sched.seats': 'Seats',
+    'pcms.sched.removeSlot': 'Remove slot',
+    'pcms.sched.addSlot': 'Add slot',
+    'pcms.sched.guestsHint': '💡 Guests and Admins will see the slots set up here',
+    'pcms.sched.savedToast': '💾 Schedule saved · guests/admins will see the updated slots',
+    'pcms.sched.noDatesSet': 'No service days set yet',
+    'pcms.sched.moreDays': 'more',
+    'pcms.sched.days': 'days',
+    'pcms.sched.noSlotsShort': 'No slots set',
+    // PCMS · Certs pane
+    'pcms.certs.help': '<strong>§3.3 Certifications &amp; Awards:</strong> upload <strong>certificate images</strong> with <strong>name + issue date + expiry date</strong> · the Wellness team verifies and grants a <strong>Verified Badge</strong> · the system warns <strong>90 days before expiry</strong>',
+    'pcms.certs.listTitle': '📜 Certifications & awards',
+    'pcms.certs.issued': '📅 Issued',
+    'pcms.certs.lifetime': '♾ Lifetime',
+    'pcms.certs.verifiedLifetime': '✓ VERIFIED · Lifetime',
+    'pcms.certs.view': 'View',
+    'pcms.certs.edit': 'Edit',
+    'pcms.certs.delete': 'Delete',
+    'pcms.certs.expires': '⏱ Expires',
+    'pcms.certs.elevenMonthsLeft': '11 months left',
+    'pcms.certs.verifiedValid': '✓ VERIFIED · Valid',
+    'pcms.certs.sixMonthsLeft': '6 months left',
+    'pcms.certs.expiringStatus': '⚠ Expiring soon · Renew',
+    'pcms.certs.renew': 'Renew',
+    'pcms.certs.uploadNew': '+ Upload new certificate',
+    'pcms.certs.formTitle': '📤 Upload new certificate',
+    'pcms.certs.fieldName': 'Certificate name',
+    'pcms.certs.namePlaceholder': 'e.g. Reiki Master Certification',
+    'pcms.certs.fieldIssuer': 'Issuing organization',
+    'pcms.certs.issuerPlaceholder': 'e.g. International Reiki Federation',
+    'pcms.certs.fieldIssueDate': 'Issue date',
+    'pcms.certs.fieldExpiryDate': 'Expiry date',
+    'pcms.certs.fieldType': 'Type',
+    'pcms.certs.typeAward': '🏆 Award',
+    'pcms.certs.typeCertification': '📜 Certification',
+    'pcms.certs.typeTraining': '🎓 Training',
+    'pcms.certs.typeStandard': '📋 Standard',
+    'pcms.certs.fieldFile': 'Certificate file',
+    'pcms.certs.fileMeta': 'JPG, PNG, PDF · max 5 MB',
+    'pcms.certs.verifiedNote': 'Certificates start with <strong>"Pending review"</strong> until Admin grants the <strong>Verified Badge</strong> · takes 1–2 business days',
+    'pcms.certs.submit': '📤 Submit certificate',
+    'pcms.certs.submittedToast': '📤 Certificate sent to Admin for review',
+    'pcms.certs.reminder': 'The system will <strong>email a reminder 90 days before expiry</strong> so you can renew before the Verified Badge is lost',
+    'pcms.certs.removeConfirmTitle': 'Delete certificate?',
+    'pcms.certs.removeConfirmMsg': 'The certificate will be removed from the Partner Profile · the Verified Badge will be lost',
+    'pcms.certs.removeYes': 'Delete certificate',
+    'pcms.certs.removedToast': 'Certificate deleted',
+    // PCMS · Specialists pane
+    'pcms.specialists.help': '<strong>§3.4 Specialist Profile:</strong> profile of each Specialist/Practitioner under the Partner · shows: name · experience · expertise · languages · <strong>Review Score separate from Partner Review</strong>',
+    'pcms.specialists.yourSpecialists': '👤 Your specialists',
+    'pcms.specialists.viewReviews': 'View reviews →',
+    'pcms.specialists.expertise': '🌿 Expertise',
+    'pcms.specialists.languages': '🌐 Languages spoken',
+    'pcms.specialists.bestFor': '👤 Best for',
+    'pcms.specialists.edit': '✏ Edit',
+    'pcms.specialists.reviewsBtn': '💬 Reviews',
+    'pcms.specialists.reviewsToast': '💬 Reviews for this specialist',
+    'pcms.specialists.delete': '🗑 Delete',
+    'pcms.specialists.addNew': 'Add new specialist',
+    'pcms.specialists.addHint': 'Upload bio · photo · certifications',
+    'pcms.specialists.scoreNote': '💡 <strong>Specialist Review Score is separate from Partner Review</strong> · guests can rate the Partner / Program / Specialist independently on the Partner Profile page',
+    'pcms.specialists.addFormToast': '📝 Opening form to add a new specialist · requires: photo, name, experience, expertise, languages, "best for", certifications (if any)',
+    'pcms.specialists.editToast': '✏ Editing profile',
+    'pcms.specialists.removeConfirmTitle': 'Delete specialist?',
+    'pcms.specialists.removeConfirmMsg': 'The Specialist profile will be removed from the Partner Profile · their reviews remain in the system',
+    'pcms.specialists.removeYes': 'Delete',
+    'pcms.specialists.removedToast': 'Specialist deleted',
     'adm.close': 'Close',
     'toast.filtersCleared': '↻ All filters cleared',
     'toast.cancelReason': 'Please select a cancellation reason',
@@ -9674,6 +9781,148 @@ const i18n = {
     'pcms.autosave': '💾 Auto-save · บันทึกล่าสุด 2 นาทีที่แล้ว',
     'pcms.openPreview': '👁 เปิดตัวอย่าง', 'pcms.preview': '👁 ดูตัวอย่าง',
     'pcms.savePublish': '💾 บันทึก & เผยแพร่',
+    // PCMS · Video pane
+    'pcms.video.help': '<strong>คำแนะนำ:</strong> วิดีโอความยาว <strong>ไม่เกิน 3 นาที</strong> · MP4/MOV · ระบบจะ <strong>compress อัตโนมัติเป็น HLS</strong> + ปรับขนาดสำหรับมือถือ · รองรับคำบรรยาย (subtitle) 4 ภาษา',
+    'pcms.video.currentTitle': '🎬 วิดีโอปัจจุบัน',
+    'pcms.video.preview': '▶ ดูตัวอย่าง',
+    'pcms.video.manageSubs': '📝 จัดการ Subtitle',
+    'pcms.video.manageSubsToast': '📝 เปิดตัวจัดการคำบรรยาย',
+    'pcms.video.delete': '🗑 ลบ',
+    'pcms.video.delConfirmTitle': 'ลบวิดีโอ?',
+    'pcms.video.delConfirmMsg': 'วิดีโอจะถูกลบจาก Partner Profile',
+    'pcms.video.delYes': 'ลบ',
+    'pcms.video.deleted': 'ลบวิดีโอแล้ว',
+    'pcms.video.durationOk': '<strong>ระยะเวลาผ่านเกณฑ์</strong> · 2:48 / 3:00 max',
+    'pcms.video.uploadTitle': '⬆️ อัปโหลดวิดีโอใหม่ (แทนที่เดิม)',
+    'pcms.video.dropTitle': 'ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก',
+    'pcms.video.dropMeta': 'MP4, MOV, WebM · ไม่เกิน 500 MB · ระบบจะแจ้งเตือนหากเกิน 3 นาที',
+    'pcms.video.eta': 'เหลือ ~15 วินาที',
+    'pcms.video.uploading': 'กำลังอัปโหลด...',
+    'pcms.chooseFile': 'เลือกไฟล์',
+    'pcms.cancel': 'ยกเลิก',
+    // PCMS · Gallery pane
+    'pcms.gallery.help': '<strong>Photo Gallery:</strong> อัปโหลดได้ <strong>สูงสุด 30 ภาพ</strong> · JPG/PNG/WebP · ลากเพื่อจัดลำดับ · คลิก ⭐ เพื่อตั้ง <strong>Cover</strong> ที่แสดงในการ์ด · ระบบจะ optimize เป็น WebP อัตโนมัติ',
+    'pcms.gallery.coverBadge': '⭐ Cover',
+    'pcms.gallery.editAlt': 'แก้ไข Alt text',
+    'pcms.gallery.delete': 'ลบ',
+    'pcms.gallery.setCover': 'ตั้งเป็น Cover',
+    'pcms.gallery.addPhoto': 'เพิ่มรูป',
+    'pcms.gallery.photos': 'ภาพ',
+    'pcms.gallery.remaining': 'เหลือ',
+    'pcms.gallery.slots': 'ช่อง',
+    'pcms.gallery.totalSize': 'ขนาดรวม',
+    'pcms.gallery.sortByDate': '🔀 จัดเรียงตามวันที่',
+    'pcms.gallery.batchUpload': '+ อัปโหลดเป็นชุด',
+    // PCMS · Story pane
+    'pcms.story.help': '<strong>Storytelling Section:</strong> เนื้อหาบรรยายอิสระ (Rich Text) · รองรับ 4 ภาษา · ระบบ <strong>ดึงเนื้อหาตามภาษา</strong> ที่ผู้ใช้เลือกบนเว็บไซต์ · เนื้อหาที่ยังไม่แปลจะ fallback เป็น EN อัตโนมัติ',
+    'pcms.story.published': 'เผยแพร่แล้ว',
+    'pcms.story.draft': 'ฉบับร่าง',
+    'pcms.story.placeholder': 'เริ่มเขียนเรื่องราวของ Partner ที่นี่...\n\n• เน้นจุดเด่นและจุดยืนของ Partner\n• เนื้อหาที่ดี: ทำไมเราถึงพิเศษ + เรื่องราวจริงจากผู้เข้าร่วม + ผลลัพธ์ที่วัดได้',
+    'pcms.story.words': 'คำ',
+    'pcms.story.chars': 'อักขระ',
+    'pcms.story.lastSaved': 'ล่าสุด',
+    'pcms.story.minsAgo': '2 นาทีที่แล้ว',
+    'pcms.story.autoTranslate': '🌐 แปลอัตโนมัติไปยังภาษาที่ยังไม่ทำ',
+    'pcms.story.previewNote': '<strong>👁 Preview:</strong> เนื้อหานี้จะแสดงในส่วน <em>"📖 Our Story"</em> ของหน้า Partner Profile',
+    'pcms.story.viewLive': 'ดูบนหน้าเว็บไซต์จริง ↗',
+    'pcms.story.autoTransTitle': 'แปลอัตโนมัติ?',
+    'pcms.story.autoTransMsg': 'ระบบจะแปลเนื้อหาจาก <strong>EN</strong> ไปยังภาษาที่ยังไม่ทำ (KO)<br/>คุณสามารถแก้ไขเพิ่มเติมหลังแปลได้',
+    'pcms.story.autoTransYes': 'เริ่มแปล',
+    'pcms.story.autoTransProgress': '🌐 กำลังแปล KO · ระบบจะแจ้งเมื่อเสร็จ',
+    'pcms.story.autoTransDone': '✓ แปล KO เรียบร้อย',
+    // PCMS · Programs pane
+    'pcms.programs.help': '<strong>โปรแกรม:</strong> จัดการรายการโปรแกรมของคุณ · แต่ละโปรแกรมรองรับ 4 ภาษา · ปรับ <strong>ราคา · ระยะเวลา · กลุ่มเป้าหมาย</strong> และ <strong>ตารางเวลา</strong>',
+    'pcms.programs.yourPrograms': '🌿 โปรแกรมของคุณ',
+    'pcms.programs.add': '+ เพิ่มโปรแกรม',
+    'pcms.programs.listLangNote': '🌐 รายการโปรแกรมแสดงตามภาษาที่เลือก · ภาษาที่ไม่มีจะ fallback เป็น EN',
+    'pcms.programs.active': 'ใช้งาน',
+    'pcms.programs.inactive': 'ปิดใช้งาน',
+    'pcms.programs.draft': 'ฉบับร่าง',
+    'pcms.programs.toggleTitle': 'เปิด/ปิดการใช้งานโปรแกรม',
+    'pcms.programs.editDetails': '✏ แก้ไขรายละเอียด',
+    'pcms.programs.enabledToast': 'เปิดใช้งาน',
+    'pcms.programs.disabledToast': 'ปิดใช้งาน',
+    'pcms.programs.program': 'โปรแกรม',
+    // PCMS · Program schedule editor
+    'pcms.sched.label': 'ตารางเวลา · Time Slots',
+    'pcms.sched.done': 'เสร็จสิ้น',
+    'pcms.sched.manage': 'จัดการตารางเวลา',
+    'pcms.sched.datesLabel': 'วันที่เปิดให้บริการ (เลือกได้หลายวัน · 30 วันถัดไป)',
+    'pcms.sched.selectAll': 'เลือกทุกวัน',
+    'pcms.sched.weekdays': 'จันทร์–ศุกร์',
+    'pcms.sched.weekends': 'เสาร์–อาทิตย์',
+    'pcms.sched.clearAll': 'ล้างทั้งหมด',
+    'pcms.sched.slotsLabel': 'รอบเวลา (Time Slots)',
+    'pcms.sched.noSlots': '— ยังไม่มี slot · กดปุ่ม "+ เพิ่ม slot" ด้านล่าง —',
+    'pcms.sched.start': 'เริ่ม',
+    'pcms.sched.end': 'สิ้นสุด',
+    'pcms.sched.seats': 'ที่นั่ง',
+    'pcms.sched.removeSlot': 'ลบ slot',
+    'pcms.sched.addSlot': 'เพิ่ม slot',
+    'pcms.sched.guestsHint': '💡 ลูกค้าและ Admin จะเห็น slot ตามที่ตั้งไว้ที่นี่',
+    'pcms.sched.savedToast': '💾 บันทึกตารางเวลาเรียบร้อย · ลูกค้า/Admin จะเห็น slot ที่อัปเดต',
+    'pcms.sched.noDatesSet': 'ยังไม่ได้ตั้งวันที่เปิดให้บริการ',
+    'pcms.sched.moreDays': 'วันอื่น',
+    'pcms.sched.days': 'วัน',
+    'pcms.sched.noSlotsShort': 'ยังไม่ได้กำหนด slot',
+    // PCMS · Certs pane
+    'pcms.certs.help': '<strong>§3.3 Certifications &amp; Awards:</strong> อัปโหลด <strong>รูปใบรับรอง</strong> พร้อม <strong>ชื่อ + วันออก + วันหมดอายุ</strong> · ทีม Wellness ตรวจสอบและให้ <strong>Verified Badge</strong> · ระบบจะเตือน <strong>90 วันก่อนหมดอายุ</strong>',
+    'pcms.certs.listTitle': '📜 ใบรับรองและรางวัล',
+    'pcms.certs.issued': '📅 ออก',
+    'pcms.certs.lifetime': '♾ ตลอดชีพ',
+    'pcms.certs.verifiedLifetime': '✓ VERIFIED · ตลอดชีพ',
+    'pcms.certs.view': 'ดู',
+    'pcms.certs.edit': 'แก้ไข',
+    'pcms.certs.delete': 'ลบ',
+    'pcms.certs.expires': '⏱ หมดอายุ',
+    'pcms.certs.elevenMonthsLeft': 'เหลือ 11 เดือน',
+    'pcms.certs.verifiedValid': '✓ VERIFIED · ใช้ได้',
+    'pcms.certs.sixMonthsLeft': 'เหลือ 6 เดือน',
+    'pcms.certs.expiringStatus': '⚠ ใกล้หมดอายุ · ต่ออายุ',
+    'pcms.certs.renew': 'ต่ออายุ',
+    'pcms.certs.uploadNew': '+ อัปโหลดใบรับรองใหม่',
+    'pcms.certs.formTitle': '📤 อัปโหลดใบรับรองใหม่',
+    'pcms.certs.fieldName': 'ชื่อใบรับรอง',
+    'pcms.certs.namePlaceholder': 'เช่น Reiki Master Certification',
+    'pcms.certs.fieldIssuer': 'หน่วยงานที่ออก',
+    'pcms.certs.issuerPlaceholder': 'เช่น International Reiki Federation',
+    'pcms.certs.fieldIssueDate': 'วันที่ออก',
+    'pcms.certs.fieldExpiryDate': 'วันหมดอายุ',
+    'pcms.certs.fieldType': 'ประเภท',
+    'pcms.certs.typeAward': '🏆 รางวัล',
+    'pcms.certs.typeCertification': '📜 ใบรับรอง',
+    'pcms.certs.typeTraining': '🎓 การฝึกอบรม',
+    'pcms.certs.typeStandard': '📋 มาตรฐาน',
+    'pcms.certs.fieldFile': 'ไฟล์รูปใบรับรอง',
+    'pcms.certs.fileMeta': 'JPG, PNG, PDF · ไม่เกิน 5 MB',
+    'pcms.certs.verifiedNote': 'ใบรับรองจะมีสถานะ <strong>"รอตรวจสอบ"</strong> จนกว่า Admin ตรวจสอบให้ <strong>Verified Badge</strong> · ใช้เวลา 1–2 วันทำการ',
+    'pcms.certs.submit': '📤 ส่งใบรับรอง',
+    'pcms.certs.submittedToast': '📤 ส่งใบรับรองให้ Admin ตรวจสอบแล้ว',
+    'pcms.certs.reminder': 'ระบบจะ <strong>ส่งอีเมลแจ้งเตือน 90 วันก่อนใบรับรองหมดอายุ</strong> เพื่อให้คุณต่ออายุได้ทันก่อน Verified Badge หาย',
+    'pcms.certs.removeConfirmTitle': 'ลบใบรับรอง?',
+    'pcms.certs.removeConfirmMsg': 'ใบรับรองจะถูกลบจาก Partner Profile · Verified Badge หาย',
+    'pcms.certs.removeYes': 'ลบใบรับรอง',
+    'pcms.certs.removedToast': 'ลบใบรับรอง',
+    // PCMS · Specialists pane
+    'pcms.specialists.help': '<strong>§3.4 Specialist Profile:</strong> ประวัติผู้เชี่ยวชาญ/Practitioner แต่ละคนภายใต้ Partner · แสดง: ชื่อ · ประสบการณ์ · ความเชี่ยวชาญ · ภาษา · <strong>Review Score แยกจาก Partner Review</strong>',
+    'pcms.specialists.yourSpecialists': '👤 ผู้เชี่ยวชาญของคุณ',
+    'pcms.specialists.viewReviews': 'ดูรีวิว →',
+    'pcms.specialists.expertise': '🌿 ความเชี่ยวชาญ',
+    'pcms.specialists.languages': '🌐 ภาษาที่สื่อสารได้',
+    'pcms.specialists.bestFor': '👤 เหมาะกับใคร',
+    'pcms.specialists.edit': '✏ แก้ไข',
+    'pcms.specialists.reviewsBtn': '💬 รีวิว',
+    'pcms.specialists.reviewsToast': '💬 รีวิวของ Specialist นี้',
+    'pcms.specialists.delete': '🗑 ลบ',
+    'pcms.specialists.addNew': 'เพิ่มผู้เชี่ยวชาญใหม่',
+    'pcms.specialists.addHint': 'อัปโหลดประวัติ · รูป · ใบรับรอง',
+    'pcms.specialists.scoreNote': '💡 <strong>Review Score ของ Specialist แยกจาก Partner Review</strong> · ผู้ใช้สามารถให้คะแนนสำหรับ Partner / Program / Specialist ได้แยกกันบนหน้า Partner Profile',
+    'pcms.specialists.addFormToast': '📝 เปิดฟอร์มเพิ่มผู้เชี่ยวชาญใหม่ · ระบบขอ: รูป, ชื่อ, ประสบการณ์, ความเชี่ยวชาญ, ภาษา, "เหมาะกับใคร", ใบรับรอง (ถ้ามี)',
+    'pcms.specialists.editToast': '✏ เปิดแก้ไขประวัติ',
+    'pcms.specialists.removeConfirmTitle': 'ลบผู้เชี่ยวชาญ?',
+    'pcms.specialists.removeConfirmMsg': 'โปรไฟล์ของ Specialist จะหายจาก Partner Profile · รีวิวของ Specialist นี้ยังคงเก็บไว้ในระบบ',
+    'pcms.specialists.removeYes': 'ลบ',
+    'pcms.specialists.removedToast': 'ลบผู้เชี่ยวชาญ',
     'adm.close': 'ปิด',
     'toast.filtersCleared': '↻ ล้างตัวกรองทั้งหมดแล้ว',
     'toast.cancelReason': 'กรุณาเลือกเหตุผลที่ยกเลิก',
@@ -9906,6 +10155,148 @@ const i18n = {
     'pcms.autosave': '💾 自动保存 · 上次保存于 2 分钟前',
     'pcms.openPreview': '👁 打开预览', 'pcms.preview': '👁 预览',
     'pcms.savePublish': '💾 保存并发布',
+    // PCMS · Video pane
+    'pcms.video.help': '<strong>提示：</strong>视频时长 <strong>不超过 3 分钟</strong> · MP4/MOV · 系统将 <strong>自动压缩为 HLS</strong> 并适配移动端 · 支持 4 种语言字幕',
+    'pcms.video.currentTitle': '🎬 当前视频',
+    'pcms.video.preview': '▶ 预览',
+    'pcms.video.manageSubs': '📝 管理字幕',
+    'pcms.video.manageSubsToast': '📝 打开字幕管理',
+    'pcms.video.delete': '🗑 删除',
+    'pcms.video.delConfirmTitle': '删除视频？',
+    'pcms.video.delConfirmMsg': '该视频将从合作伙伴主页移除',
+    'pcms.video.delYes': '删除',
+    'pcms.video.deleted': '视频已删除',
+    'pcms.video.durationOk': '<strong>时长符合要求</strong> · 2:48 / 3:00 最长',
+    'pcms.video.uploadTitle': '⬆️ 上传新视频（替换当前）',
+    'pcms.video.dropTitle': '将文件拖到此处或点击选择',
+    'pcms.video.dropMeta': 'MP4, MOV, WebM · 不超过 500 MB · 超过 3 分钟系统会提示',
+    'pcms.video.eta': '剩余约 15 秒',
+    'pcms.video.uploading': '上传中...',
+    'pcms.chooseFile': '选择文件',
+    'pcms.cancel': '取消',
+    // PCMS · Gallery pane
+    'pcms.gallery.help': '<strong>图库：</strong>最多可上传 <strong>30 张图片</strong> · JPG/PNG/WebP · 拖动重新排序 · 点击 ⭐ 设为 <strong>封面</strong> 在卡片中展示 · 系统会自动优化为 WebP',
+    'pcms.gallery.coverBadge': '⭐ 封面',
+    'pcms.gallery.editAlt': '编辑 Alt 文本',
+    'pcms.gallery.delete': '删除',
+    'pcms.gallery.setCover': '设为封面',
+    'pcms.gallery.addPhoto': '添加图片',
+    'pcms.gallery.photos': '张',
+    'pcms.gallery.remaining': '剩余',
+    'pcms.gallery.slots': '个空位',
+    'pcms.gallery.totalSize': '总大小',
+    'pcms.gallery.sortByDate': '🔀 按日期排序',
+    'pcms.gallery.batchUpload': '+ 批量上传',
+    // PCMS · Story pane
+    'pcms.story.help': '<strong>故事板块：</strong>自由编辑的富文本内容 · 支持 4 种语言 · 系统将 <strong>按访客选择的语言提供内容</strong> · 未翻译的内容会自动回退到 EN',
+    'pcms.story.published': '已发布',
+    'pcms.story.draft': '草稿',
+    'pcms.story.placeholder': '在这里开始撰写合作伙伴的故事...\n\n• 突出合作伙伴的特色与定位\n• 优秀内容：我们为何特别 + 真实客户故事 + 可量化的成果',
+    'pcms.story.words': '词',
+    'pcms.story.chars': '字符',
+    'pcms.story.lastSaved': '上次',
+    'pcms.story.minsAgo': '2 分钟前',
+    'pcms.story.autoTranslate': '🌐 自动翻译到尚未完成的语言',
+    'pcms.story.previewNote': '<strong>👁 预览：</strong>该内容将显示在合作伙伴主页的 <em>"📖 我们的故事"</em> 区块',
+    'pcms.story.viewLive': '在网站上查看 ↗',
+    'pcms.story.autoTransTitle': '自动翻译？',
+    'pcms.story.autoTransMsg': '系统将把内容从 <strong>EN</strong> 翻译到尚未完成的语言（KO）<br/>翻译后您仍可继续编辑',
+    'pcms.story.autoTransYes': '开始翻译',
+    'pcms.story.autoTransProgress': '🌐 正在翻译 KO · 完成后系统将通知',
+    'pcms.story.autoTransDone': '✓ KO 翻译完成',
+    // PCMS · Programs pane
+    'pcms.programs.help': '<strong>项目：</strong>管理您的项目列表 · 每个项目支持 4 种语言 · 调整 <strong>价格 · 时长 · 目标客户</strong> 和 <strong>时间安排</strong>',
+    'pcms.programs.yourPrograms': '🌿 您的项目',
+    'pcms.programs.add': '+ 添加项目',
+    'pcms.programs.listLangNote': '🌐 项目列表按所选语言显示 · 缺失的语言将回退到 EN',
+    'pcms.programs.active': '启用',
+    'pcms.programs.inactive': '已停用',
+    'pcms.programs.draft': '草稿',
+    'pcms.programs.toggleTitle': '启用/停用项目',
+    'pcms.programs.editDetails': '✏ 编辑详情',
+    'pcms.programs.enabledToast': '已启用',
+    'pcms.programs.disabledToast': '已停用',
+    'pcms.programs.program': '项目',
+    // PCMS · Program schedule editor
+    'pcms.sched.label': '时间表 · Time Slots',
+    'pcms.sched.done': '完成',
+    'pcms.sched.manage': '管理时间表',
+    'pcms.sched.datesLabel': '可服务日期（可多选 · 未来 30 天）',
+    'pcms.sched.selectAll': '全选',
+    'pcms.sched.weekdays': '周一–周五',
+    'pcms.sched.weekends': '周六–周日',
+    'pcms.sched.clearAll': '全部清除',
+    'pcms.sched.slotsLabel': '时段（Time Slots）',
+    'pcms.sched.noSlots': '— 暂无时段 · 请点击下方"+ 添加时段"—',
+    'pcms.sched.start': '开始',
+    'pcms.sched.end': '结束',
+    'pcms.sched.seats': '座位',
+    'pcms.sched.removeSlot': '删除时段',
+    'pcms.sched.addSlot': '添加时段',
+    'pcms.sched.guestsHint': '💡 客户和管理员将看到此处设置的时段',
+    'pcms.sched.savedToast': '💾 时间表已保存 · 客户/管理员将看到更新后的时段',
+    'pcms.sched.noDatesSet': '尚未设置可服务日期',
+    'pcms.sched.moreDays': '天',
+    'pcms.sched.days': '天',
+    'pcms.sched.noSlotsShort': '尚未设置时段',
+    // PCMS · Certs pane
+    'pcms.certs.help': '<strong>§3.3 证书与奖项：</strong>上传 <strong>证书图片</strong> 并填写 <strong>名称 + 颁发日期 + 到期日期</strong> · Wellness 团队审核后授予 <strong>认证徽章</strong> · 系统将在 <strong>到期前 90 天</strong> 提醒',
+    'pcms.certs.listTitle': '📜 证书与奖项',
+    'pcms.certs.issued': '📅 颁发',
+    'pcms.certs.lifetime': '♾ 终身有效',
+    'pcms.certs.verifiedLifetime': '✓ 已认证 · 终身',
+    'pcms.certs.view': '查看',
+    'pcms.certs.edit': '编辑',
+    'pcms.certs.delete': '删除',
+    'pcms.certs.expires': '⏱ 到期',
+    'pcms.certs.elevenMonthsLeft': '剩余 11 个月',
+    'pcms.certs.verifiedValid': '✓ 已认证 · 有效',
+    'pcms.certs.sixMonthsLeft': '剩余 6 个月',
+    'pcms.certs.expiringStatus': '⚠ 即将到期 · 请续期',
+    'pcms.certs.renew': '续期',
+    'pcms.certs.uploadNew': '+ 上传新证书',
+    'pcms.certs.formTitle': '📤 上传新证书',
+    'pcms.certs.fieldName': '证书名称',
+    'pcms.certs.namePlaceholder': '例如 Reiki Master Certification',
+    'pcms.certs.fieldIssuer': '颁发机构',
+    'pcms.certs.issuerPlaceholder': '例如 International Reiki Federation',
+    'pcms.certs.fieldIssueDate': '颁发日期',
+    'pcms.certs.fieldExpiryDate': '到期日期',
+    'pcms.certs.fieldType': '类型',
+    'pcms.certs.typeAward': '🏆 奖项',
+    'pcms.certs.typeCertification': '📜 证书',
+    'pcms.certs.typeTraining': '🎓 培训',
+    'pcms.certs.typeStandard': '📋 标准',
+    'pcms.certs.fieldFile': '证书文件',
+    'pcms.certs.fileMeta': 'JPG, PNG, PDF · 不超过 5 MB',
+    'pcms.certs.verifiedNote': '证书初始状态为 <strong>"待审核"</strong>，直至管理员授予 <strong>认证徽章</strong> · 一般需要 1–2 个工作日',
+    'pcms.certs.submit': '📤 提交证书',
+    'pcms.certs.submittedToast': '📤 证书已提交给管理员审核',
+    'pcms.certs.reminder': '系统将 <strong>在证书到期前 90 天发送邮件提醒</strong>，以便您及时续期，避免认证徽章丢失',
+    'pcms.certs.removeConfirmTitle': '删除证书？',
+    'pcms.certs.removeConfirmMsg': '该证书将从合作伙伴主页移除 · 认证徽章将丢失',
+    'pcms.certs.removeYes': '删除证书',
+    'pcms.certs.removedToast': '证书已删除',
+    // PCMS · Specialists pane
+    'pcms.specialists.help': '<strong>§3.4 专家档案：</strong>合作伙伴下每位专家/治疗师的资料 · 显示：姓名 · 经验 · 专长 · 语言 · <strong>评分独立于合作伙伴评分</strong>',
+    'pcms.specialists.yourSpecialists': '👤 您的专家',
+    'pcms.specialists.viewReviews': '查看评价 →',
+    'pcms.specialists.expertise': '🌿 专长',
+    'pcms.specialists.languages': '🌐 可使用语言',
+    'pcms.specialists.bestFor': '👤 适合人群',
+    'pcms.specialists.edit': '✏ 编辑',
+    'pcms.specialists.reviewsBtn': '💬 评价',
+    'pcms.specialists.reviewsToast': '💬 该专家的评价',
+    'pcms.specialists.delete': '🗑 删除',
+    'pcms.specialists.addNew': '添加新专家',
+    'pcms.specialists.addHint': '上传简介 · 照片 · 证书',
+    'pcms.specialists.scoreNote': '💡 <strong>专家评分独立于合作伙伴评分</strong> · 客户可在合作伙伴主页上分别为 合作伙伴 / 项目 / 专家 评分',
+    'pcms.specialists.addFormToast': '📝 打开新增专家表单 · 系统需要：照片、姓名、经验、专长、语言、"适合人群"、证书（如有）',
+    'pcms.specialists.editToast': '✏ 打开编辑档案',
+    'pcms.specialists.removeConfirmTitle': '删除专家？',
+    'pcms.specialists.removeConfirmMsg': '该专家档案将从合作伙伴主页移除 · 此专家的评价仍保留在系统中',
+    'pcms.specialists.removeYes': '删除',
+    'pcms.specialists.removedToast': '专家已删除',
     'adm.close': '关闭',
     'toast.filtersCleared': '↻ 已清除所有筛选',
     'toast.cancelReason': '请选择取消原因',
@@ -10138,6 +10529,148 @@ const i18n = {
     'pcms.autosave': '💾 자동 저장 · 마지막 저장 2분 전',
     'pcms.openPreview': '👁 미리보기 열기', 'pcms.preview': '👁 미리보기',
     'pcms.savePublish': '💾 저장 및 게시',
+    // PCMS · Video pane
+    'pcms.video.help': '<strong>참고:</strong> 동영상은 <strong>최대 3분</strong> · MP4/MOV · 시스템이 <strong>자동으로 HLS로 압축</strong>하고 모바일에 맞게 리사이즈됩니다 · 자막 4개 언어 지원',
+    'pcms.video.currentTitle': '🎬 현재 동영상',
+    'pcms.video.preview': '▶ 미리보기',
+    'pcms.video.manageSubs': '📝 자막 관리',
+    'pcms.video.manageSubsToast': '📝 자막 관리자 열기',
+    'pcms.video.delete': '🗑 삭제',
+    'pcms.video.delConfirmTitle': '동영상을 삭제하시겠습니까?',
+    'pcms.video.delConfirmMsg': '동영상이 파트너 프로필에서 제거됩니다',
+    'pcms.video.delYes': '삭제',
+    'pcms.video.deleted': '동영상이 삭제되었습니다',
+    'pcms.video.durationOk': '<strong>길이 조건 통과</strong> · 2:48 / 3:00 max',
+    'pcms.video.uploadTitle': '⬆️ 새 동영상 업로드 (기존 교체)',
+    'pcms.video.dropTitle': '파일을 여기에 끌어다 놓거나 클릭하여 선택',
+    'pcms.video.dropMeta': 'MP4, MOV, WebM · 500 MB 이내 · 3분을 초과하면 시스템이 알립니다',
+    'pcms.video.eta': '약 15초 남음',
+    'pcms.video.uploading': '업로드 중...',
+    'pcms.chooseFile': '파일 선택',
+    'pcms.cancel': '취소',
+    // PCMS · Gallery pane
+    'pcms.gallery.help': '<strong>사진 갤러리:</strong> 최대 <strong>30장</strong> 업로드 · JPG/PNG/WebP · 드래그로 순서 변경 · ⭐ 클릭으로 카드에 표시되는 <strong>커버</strong> 설정 · 시스템이 WebP로 자동 최적화합니다',
+    'pcms.gallery.coverBadge': '⭐ 커버',
+    'pcms.gallery.editAlt': 'Alt 텍스트 편집',
+    'pcms.gallery.delete': '삭제',
+    'pcms.gallery.setCover': '커버로 설정',
+    'pcms.gallery.addPhoto': '사진 추가',
+    'pcms.gallery.photos': '장',
+    'pcms.gallery.remaining': '남음',
+    'pcms.gallery.slots': '자리',
+    'pcms.gallery.totalSize': '총 용량',
+    'pcms.gallery.sortByDate': '🔀 날짜순 정렬',
+    'pcms.gallery.batchUpload': '+ 일괄 업로드',
+    // PCMS · Story pane
+    'pcms.story.help': "<strong>스토리텔링 섹션:</strong> 자유 형식 리치 텍스트 · 4개 언어 지원 · 시스템이 방문자가 선택한 <strong>언어에 맞춰 콘텐츠를 제공</strong>합니다 · 번역되지 않은 콘텐츠는 자동으로 EN으로 대체됩니다",
+    'pcms.story.published': '게시됨',
+    'pcms.story.draft': '초안',
+    'pcms.story.placeholder': "여기서 파트너의 스토리를 작성하세요...\n\n• 파트너의 강점과 차별점을 강조하세요\n• 좋은 콘텐츠: 우리가 특별한 이유 + 실제 게스트 스토리 + 측정 가능한 결과",
+    'pcms.story.words': '단어',
+    'pcms.story.chars': '자',
+    'pcms.story.lastSaved': '마지막',
+    'pcms.story.minsAgo': '2분 전',
+    'pcms.story.autoTranslate': '🌐 아직 안 된 언어로 자동 번역',
+    'pcms.story.previewNote': '<strong>👁 미리보기:</strong> 이 콘텐츠는 파트너 프로필 페이지의 <em>"📖 Our Story"</em> 섹션에 표시됩니다',
+    'pcms.story.viewLive': '실제 사이트에서 보기 ↗',
+    'pcms.story.autoTransTitle': '자동 번역?',
+    'pcms.story.autoTransMsg': '시스템이 <strong>EN</strong> 콘텐츠를 아직 안 된 언어(KO)로 번역합니다<br/>번역 후 추가로 편집할 수 있습니다',
+    'pcms.story.autoTransYes': '번역 시작',
+    'pcms.story.autoTransProgress': '🌐 KO 번역 중 · 완료되면 시스템이 알려드립니다',
+    'pcms.story.autoTransDone': '✓ KO 번역 완료',
+    // PCMS · Programs pane
+    'pcms.programs.help': '<strong>프로그램:</strong> 프로그램 목록 관리 · 각 프로그램은 4개 언어 지원 · <strong>가격 · 기간 · 타겟 고객</strong> 및 <strong>일정</strong> 조정',
+    'pcms.programs.yourPrograms': '🌿 내 프로그램',
+    'pcms.programs.add': '+ 프로그램 추가',
+    'pcms.programs.listLangNote': '🌐 프로그램 목록은 선택한 언어로 표시 · 없는 언어는 EN으로 대체됩니다',
+    'pcms.programs.active': '사용 중',
+    'pcms.programs.inactive': '비활성',
+    'pcms.programs.draft': '초안',
+    'pcms.programs.toggleTitle': '프로그램 활성/비활성',
+    'pcms.programs.editDetails': '✏ 상세 편집',
+    'pcms.programs.enabledToast': '활성화됨',
+    'pcms.programs.disabledToast': '비활성화됨',
+    'pcms.programs.program': '프로그램',
+    // PCMS · Program schedule editor
+    'pcms.sched.label': '일정 · Time Slots',
+    'pcms.sched.done': '완료',
+    'pcms.sched.manage': '일정 관리',
+    'pcms.sched.datesLabel': '서비스 가능 일자 (복수 선택 가능 · 향후 30일)',
+    'pcms.sched.selectAll': '전체 선택',
+    'pcms.sched.weekdays': '월–금',
+    'pcms.sched.weekends': '토–일',
+    'pcms.sched.clearAll': '전체 해제',
+    'pcms.sched.slotsLabel': '시간대 (Time Slots)',
+    'pcms.sched.noSlots': '— 슬롯이 없습니다 · 아래 "+ 슬롯 추가" 버튼을 누르세요 —',
+    'pcms.sched.start': '시작',
+    'pcms.sched.end': '종료',
+    'pcms.sched.seats': '좌석',
+    'pcms.sched.removeSlot': '슬롯 삭제',
+    'pcms.sched.addSlot': '슬롯 추가',
+    'pcms.sched.guestsHint': '💡 게스트와 관리자는 여기서 설정한 슬롯을 보게 됩니다',
+    'pcms.sched.savedToast': '💾 일정이 저장되었습니다 · 게스트/관리자에게 업데이트된 슬롯이 표시됩니다',
+    'pcms.sched.noDatesSet': '서비스 가능 일자가 아직 설정되지 않았습니다',
+    'pcms.sched.moreDays': '일 더',
+    'pcms.sched.days': '일',
+    'pcms.sched.noSlotsShort': '슬롯이 설정되지 않음',
+    // PCMS · Certs pane
+    'pcms.certs.help': '<strong>§3.3 인증 &amp; 수상:</strong> <strong>인증서 이미지</strong>와 함께 <strong>이름 + 발급일 + 만료일</strong> 업로드 · Wellness 팀이 검토 후 <strong>Verified Badge</strong> 부여 · <strong>만료 90일 전</strong> 알림 발송',
+    'pcms.certs.listTitle': '📜 인증 및 수상',
+    'pcms.certs.issued': '📅 발급',
+    'pcms.certs.lifetime': '♾ 평생',
+    'pcms.certs.verifiedLifetime': '✓ VERIFIED · 평생',
+    'pcms.certs.view': '보기',
+    'pcms.certs.edit': '편집',
+    'pcms.certs.delete': '삭제',
+    'pcms.certs.expires': '⏱ 만료',
+    'pcms.certs.elevenMonthsLeft': '11개월 남음',
+    'pcms.certs.verifiedValid': '✓ VERIFIED · 유효',
+    'pcms.certs.sixMonthsLeft': '6개월 남음',
+    'pcms.certs.expiringStatus': '⚠ 만료 임박 · 갱신',
+    'pcms.certs.renew': '갱신',
+    'pcms.certs.uploadNew': '+ 새 인증서 업로드',
+    'pcms.certs.formTitle': '📤 새 인증서 업로드',
+    'pcms.certs.fieldName': '인증서 이름',
+    'pcms.certs.namePlaceholder': '예: Reiki Master Certification',
+    'pcms.certs.fieldIssuer': '발급 기관',
+    'pcms.certs.issuerPlaceholder': '예: International Reiki Federation',
+    'pcms.certs.fieldIssueDate': '발급일',
+    'pcms.certs.fieldExpiryDate': '만료일',
+    'pcms.certs.fieldType': '유형',
+    'pcms.certs.typeAward': '🏆 수상',
+    'pcms.certs.typeCertification': '📜 인증',
+    'pcms.certs.typeTraining': '🎓 교육',
+    'pcms.certs.typeStandard': '📋 표준',
+    'pcms.certs.fieldFile': '인증서 파일',
+    'pcms.certs.fileMeta': 'JPG, PNG, PDF · 5 MB 이내',
+    'pcms.certs.verifiedNote': '인증서는 관리자가 <strong>Verified Badge</strong>를 부여하기 전까지 <strong>"검토 대기"</strong> 상태입니다 · 1–2 영업일 소요',
+    'pcms.certs.submit': '📤 인증서 제출',
+    'pcms.certs.submittedToast': '📤 관리자 검토를 위해 인증서를 제출했습니다',
+    'pcms.certs.reminder': '시스템이 <strong>만료 90일 전에 이메일 알림</strong>을 보내드려, Verified Badge를 잃기 전에 갱신할 수 있습니다',
+    'pcms.certs.removeConfirmTitle': '인증서를 삭제하시겠습니까?',
+    'pcms.certs.removeConfirmMsg': '인증서가 파트너 프로필에서 제거됩니다 · Verified Badge도 사라집니다',
+    'pcms.certs.removeYes': '인증서 삭제',
+    'pcms.certs.removedToast': '인증서가 삭제되었습니다',
+    // PCMS · Specialists pane
+    'pcms.specialists.help': '<strong>§3.4 전문가 프로필:</strong> 파트너 소속 전문가/실무자별 프로필 · 표시: 이름 · 경력 · 전문 분야 · 언어 · <strong>Review Score는 파트너 리뷰와 별도</strong>',
+    'pcms.specialists.yourSpecialists': '👤 내 전문가',
+    'pcms.specialists.viewReviews': '리뷰 보기 →',
+    'pcms.specialists.expertise': '🌿 전문 분야',
+    'pcms.specialists.languages': '🌐 가능 언어',
+    'pcms.specialists.bestFor': '👤 추천 대상',
+    'pcms.specialists.edit': '✏ 편집',
+    'pcms.specialists.reviewsBtn': '💬 리뷰',
+    'pcms.specialists.reviewsToast': '💬 이 전문가의 리뷰',
+    'pcms.specialists.delete': '🗑 삭제',
+    'pcms.specialists.addNew': '새 전문가 추가',
+    'pcms.specialists.addHint': '프로필 · 사진 · 인증서 업로드',
+    'pcms.specialists.scoreNote': '💡 <strong>전문가 Review Score는 파트너 리뷰와 별도</strong>입니다 · 게스트는 파트너 프로필 페이지에서 파트너 / 프로그램 / 전문가에 대해 별도로 평가할 수 있습니다',
+    'pcms.specialists.addFormToast': '📝 새 전문가 추가 양식 열기 · 필요 항목: 사진, 이름, 경력, 전문 분야, 언어, "추천 대상", 인증서 (있는 경우)',
+    'pcms.specialists.editToast': '✏ 프로필 편집 열기',
+    'pcms.specialists.removeConfirmTitle': '전문가를 삭제하시겠습니까?',
+    'pcms.specialists.removeConfirmMsg': '전문가 프로필이 파트너 프로필에서 제거됩니다 · 이 전문가의 리뷰는 시스템에 그대로 유지됩니다',
+    'pcms.specialists.removeYes': '삭제',
+    'pcms.specialists.removedToast': '전문가가 삭제되었습니다',
     'adm.close': '닫기',
     'toast.filtersCleared': '↻ 모든 필터가 초기화되었습니다',
     'toast.cancelReason': '취소 사유를 선택해주세요',
@@ -12433,7 +12966,7 @@ function getProgramSchedule(programId) {
 function summarizeSchedule(sched) {
   const dates = (sched && Array.isArray(sched.dates)) ? sched.dates : [];
   const slots = (sched && Array.isArray(sched.slots)) ? sched.slots : [];
-  if (dates.length === 0) return '⚠ ยังไม่ได้ตั้งวันที่เปิดให้บริการ';
+  if (dates.length === 0) return '⚠ ' + t('pcms.sched.noDatesSet','No service days set yet');
   // Show first 3 dates + "(+N เพิ่มเติม)" if more
   const fmtDate = (iso) => {
     const parts = iso.split('-'); // YYYY-MM-DD
@@ -12443,9 +12976,9 @@ function summarizeSchedule(sched) {
   const sortedDates = [...dates].sort();
   const head = sortedDates.slice(0, 3).map(fmtDate).join(' · ');
   const moreCount = sortedDates.length - 3;
-  const datesLabel = sortedDates.length <= 3 ? head : `${head} (+${moreCount} วันอื่น)`;
+  const datesLabel = sortedDates.length <= 3 ? head : `${head} (+${moreCount} ${t('pcms.sched.moreDays','more')})`;
   const slotsLabel = slots.map(s => `${s.start}–${s.end}${s.capacity ? ` (${s.capacity})` : ''}`).join(' · ');
-  return `📅 ${sortedDates.length} วัน · ${datesLabel}   🕐 ${slotsLabel || 'ยังไม่ได้กำหนด slot'}`;
+  return `📅 ${sortedDates.length} ${t('pcms.sched.days','days')} · ${datesLabel}   🕐 ${slotsLabel || t('pcms.sched.noSlotsShort','No slots set')}`;
 }
 
 /* ===== Partner Portal · Schedule Editor (read/write into admState.programs[].schedule) ===== */
@@ -12470,9 +13003,9 @@ function pcmsRenderProgramSchedule(programId) {
 
   let html = `
     <div class="pcms-sched-header">
-      <div class="pcms-sched-label">📅 ตารางเวลา · Time Slots</div>
+      <div class="pcms-sched-label">📅 ${t('pcms.sched.label','Schedule · Time Slots')}</div>
       <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsToggleScheduleEditor('${programId}')">
-        ${isEditing ? '✓ เสร็จสิ้น' : '✏ จัดการตารางเวลา'}
+        ${isEditing ? '✓ ' + t('pcms.sched.done','Done') : '✏ ' + t('pcms.sched.manage','Manage schedule')}
       </button>
     </div>`;
 
@@ -12484,12 +13017,12 @@ function pcmsRenderProgramSchedule(programId) {
     const start = new Date(TODAY); start.setHours(0, 0, 0, 0);
     const selectedSet = new Set(sched.dates);
     html += `<div class="pcms-sched-editor">
-      <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">วันที่เปิดให้บริการ (เลือกได้หลายวัน · 30 วันถัดไป)</div>
+      <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">${t('pcms.sched.datesLabel','Service days (pick multiple · next 30 days)')}</div>
       <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectAllDates('${programId}')">เลือกทุกวัน</button>
-        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekdays('${programId}')">จันทร์–ศุกร์</button>
-        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekends('${programId}')">เสาร์–อาทิตย์</button>
-        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;color:var(--coral-dark);border-color:var(--coral);" onclick="pcmsClearDates('${programId}')">ล้างทั้งหมด</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectAllDates('${programId}')">${t('pcms.sched.selectAll','Select all')}</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekdays('${programId}')">${t('pcms.sched.weekdays','Mon–Fri')}</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekends('${programId}')">${t('pcms.sched.weekends','Sat–Sun')}</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;color:var(--coral-dark);border-color:var(--coral);" onclick="pcmsClearDates('${programId}')">${t('pcms.sched.clearAll','Clear all')}</button>
       </div>
       <div class="pcms-date-grid">`;
     for (let i = 0; i < DAYS_AHEAD; i++) {
@@ -12508,25 +13041,25 @@ function pcmsRenderProgramSchedule(programId) {
     html += `</div>`;
 
     // Slots
-    html += `<div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">รอบเวลา (Time Slots)</div>`;
+    html += `<div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">${t('pcms.sched.slotsLabel','Time slots')}</div>`;
     if (!sched.slots || sched.slots.length === 0) {
-      html += `<div style="font-size:12px;color:var(--muted);padding:10px;background:white;border-radius:6px;border:1px dashed var(--border);text-align:center;margin-bottom:8px;">— ยังไม่มี slot · กดปุ่ม "+ เพิ่ม slot" ด้านล่าง —</div>`;
+      html += `<div style="font-size:12px;color:var(--muted);padding:10px;background:white;border-radius:6px;border:1px dashed var(--border);text-align:center;margin-bottom:8px;">${t('pcms.sched.noSlots','— No slots yet · use the "+ Add slot" button below —')}</div>`;
     } else {
       html += `<div class="pcms-slot-grid">`;
       sched.slots.forEach((s, idx) => {
         html += `<div class="pcms-slot-row">
-          <div><label>เริ่ม</label><input type="time" value="${s.start || ''}" onchange="pcmsUpdateSlot('${programId}',${idx},'start',this.value)"/></div>
-          <div><label>สิ้นสุด</label><input type="time" value="${s.end || ''}" onchange="pcmsUpdateSlot('${programId}',${idx},'end',this.value)"/></div>
-          <div><label>ที่นั่ง</label><input type="number" min="1" value="${s.capacity || 1}" onchange="pcmsUpdateSlot('${programId}',${idx},'capacity',parseInt(this.value,10)||1)"/></div>
-          <button type="button" class="pcms-slot-remove" title="ลบ slot" onclick="pcmsRemoveSlot('${programId}',${idx})">🗑</button>
+          <div><label>${t('pcms.sched.start','Start')}</label><input type="time" value="${s.start || ''}" onchange="pcmsUpdateSlot('${programId}',${idx},'start',this.value)"/></div>
+          <div><label>${t('pcms.sched.end','End')}</label><input type="time" value="${s.end || ''}" onchange="pcmsUpdateSlot('${programId}',${idx},'end',this.value)"/></div>
+          <div><label>${t('pcms.sched.seats','Seats')}</label><input type="number" min="1" value="${s.capacity || 1}" onchange="pcmsUpdateSlot('${programId}',${idx},'capacity',parseInt(this.value,10)||1)"/></div>
+          <button type="button" class="pcms-slot-remove" title="${t('pcms.sched.removeSlot','Remove slot')}" onclick="pcmsRemoveSlot('${programId}',${idx})">🗑</button>
         </div>`;
       });
       html += `</div>`;
     }
 
     html += `<div class="pcms-sched-actions">
-      <button type="button" class="btn btn-outline" style="padding:8px 14px;font-size:13px;" onclick="pcmsAddSlot('${programId}')">+ เพิ่ม slot</button>
-      <span style="font-size:11px;color:var(--primary-dark);align-self:center;">💡 ลูกค้าและ Admin จะเห็น slot ตามที่ตั้งไว้ที่นี่</span>
+      <button type="button" class="btn btn-outline" style="padding:8px 14px;font-size:13px;" onclick="pcmsAddSlot('${programId}')">+ ${t('pcms.sched.addSlot','Add slot')}</button>
+      <span style="font-size:11px;color:var(--primary-dark);align-self:center;">${t('pcms.sched.guestsHint','💡 Guests and Admins will see the slots set up here')}</span>
     </div>`;
     html += `</div>`;
   }
@@ -12546,7 +13079,7 @@ function pcmsToggleScheduleEditor(programId) {
   container.dataset.editing = container.dataset.editing === '1' ? '0' : '1';
   pcmsRenderProgramSchedule(programId);
   if (container.dataset.editing !== '1') {
-    showToast('💾 บันทึกตารางเวลาเรียบร้อย · ลูกค้า/Admin จะเห็น slot ที่อัปเดต', 'success', 1800);
+    showToast(t('pcms.sched.savedToast','💾 Schedule saved · guests/admins will see the updated slots'), 'success', 1800);
   }
 }
 
@@ -15000,18 +15533,21 @@ function pcmsToggleProgram(el) {
   card.dataset.active = isOn ? '1' : '0';
   const pill = card.querySelector('.program-status-pill');
   const nameEl = card.querySelector('.pcms-program-name');
-  const name = nameEl ? nameEl.textContent.trim() : 'โปรแกรม';
+  const name = nameEl ? nameEl.textContent.trim() : t('pcms.programs.program','Program');
   if (pill) {
     pill.classList.remove('success', 'warn', 'danger');
     if (isOn) {
       pill.classList.add('success');
-      pill.textContent = 'ใช้งาน';
+      pill.textContent = t('pcms.programs.active','Active');
     } else {
       pill.classList.add('warn');
-      pill.textContent = 'ปิดใช้งาน';
+      pill.textContent = t('pcms.programs.inactive','Inactive');
     }
   }
-  showToast(isOn ? `✓ เปิดใช้งาน "${name}" แล้ว` : `⏸ ปิดใช้งาน "${name}" แล้ว`, isOn ? 'success' : 'info', 2000);
+  showToast(isOn
+    ? '✓ ' + t('pcms.programs.enabledToast','Enabled') + ` "${name}"`
+    : '⏸ ' + t('pcms.programs.disabledToast','Disabled') + ` "${name}"`,
+    isOn ? 'success' : 'info', 2000);
 }
 
 let pcmsProgramFormMode = 'add';
@@ -15186,7 +15722,6 @@ function pcmsOpenProgramForm(programId) {
   const title = document.getElementById('programFormTitle');
   const sub = document.getElementById('programFormSub');
   const submit = document.getElementById('programFormSubmit');
-  const img = document.getElementById('programFormImg');
   const dur = document.getElementById('programFormDuration');
   const price = document.getElementById('programFormPrice');
   const origPrice = document.getElementById('programFormOriginalPrice');
@@ -15212,8 +15747,6 @@ function pcmsOpenProgramForm(programId) {
 
       // Single fields
       const meta = card.querySelector('.pcms-program-meta')?.textContent.trim() || '';
-      const imgSrc = card.querySelector('.pcms-program-thumb img')?.getAttribute('src') || '';
-      img.value = imgSrc;
       const durMatch = meta.match(/⏱\s*([^·]+?)\s*·/);
       const priceMatch = meta.match(/฿([\d,]+)/);
       dur.value = durMatch ? durMatch[1].trim() : '';
@@ -15248,7 +15781,6 @@ function pcmsOpenProgramForm(programId) {
     sub.textContent = 'กรอกรายละเอียดโปรแกรม · จะปรากฏใน Partner Profile หลังบันทึก';
     submit.textContent = '+ เพิ่มโปรแกรม';
     pcmsSetProgramFormValues('name', {});
-    img.value = '';
     dur.value = '';
     price.value = '';
     origPrice.value = '';
@@ -15276,7 +15808,6 @@ function pcmsCloseProgramForm() {
 
 function pcmsSaveProgramForm() {
   const nameI18n = pcmsGetProgramFormValues('name');
-  const imgRaw = document.getElementById('programFormImg').value.trim();
   const dur = document.getElementById('programFormDuration').value.trim();
   const priceRaw = document.getElementById('programFormPrice').value.trim();
   const origPriceRaw = document.getElementById('programFormOriginalPrice').value.trim();
@@ -15307,7 +15838,6 @@ function pcmsSaveProgramForm() {
 
   const priceNum = parseInt(priceRaw, 10) || 0;
   const priceStr = priceNum.toLocaleString();
-  const img = imgRaw || 'https://images.unsplash.com/photo-1545389336-cf090694435e?w=120&q=70';
 
   // Helper to write i18n attributes on a card
   const writeCardI18n = (card) => {
@@ -15331,8 +15861,6 @@ function pcmsSaveProgramForm() {
       const prevBookingsMatch = metaEl.textContent.match(/(\d+\s*bookings.*)/);
       const bookingsPart = prevBookingsMatch ? prevBookingsMatch[1] : '0 bookings (30d)';
       metaEl.textContent = `⏱ ${dur} · ฿${priceStr} · ${bookingsPart}`;
-      const thumbImg = card.querySelector('.pcms-program-thumb img');
-      if (thumbImg) thumbImg.src = img;
       card.dataset.active = isActive ? '1' : '0';
       const toggle = card.querySelector('.toggle-switch');
       const pill = card.querySelector('.program-status-pill');
@@ -15374,15 +15902,14 @@ function pcmsSaveProgramForm() {
     writeCardI18n(card);
     card.innerHTML = `
       <div class="pcms-program-head">
-        <div class="pcms-program-thumb"><img src="${img}"/></div>
         <div style="flex:1;">
           <div class="pcms-program-name">${displayName}</div>
           <div class="pcms-program-meta">⏱ ${dur} · ฿${priceStr} · 0 bookings (30d)</div>
         </div>
         <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="adm-pill ${isActive ? 'success' : 'warn'} program-status-pill">${isActive ? 'ใช้งาน' : 'ปิดใช้งาน'}</span>
-          <div class="toggle-switch ${isActive ? 'on' : ''}" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-          <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm('${newId}')">✏ แก้ไขรายละเอียด</button>
+          <span class="adm-pill ${isActive ? 'success' : 'warn'} program-status-pill" data-i18n="${isActive ? 'pcms.programs.active' : 'pcms.programs.inactive'}">${isActive ? t('pcms.programs.active','Active') : t('pcms.programs.inactive','Inactive')}</span>
+          <div class="toggle-switch ${isActive ? 'on' : ''}" title="${t('pcms.programs.toggleTitle','Enable/disable program')}" data-i18n-attr="title" data-i18n-key="pcms.programs.toggleTitle" onclick="pcmsToggleProgram(this)"></div>
+          <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm('${newId}')" data-i18n="pcms.programs.editDetails">✏ ${t('pcms.programs.editDetails','Edit details')}</button>
         </div>
       </div>
       <div class="pcms-schedule-section" data-schedule-for="${newId}"></div>
@@ -15433,40 +15960,40 @@ function pcmsRemoveCert(btn, name) {
   const card = btn.closest('.pcms-cert-card');
   confirmAction({
     icon: '🗑', danger: true,
-    title: 'ลบใบรับรอง?',
-    message: `<strong>${name}</strong><br/>ใบรับรองจะถูกลบจาก Partner Profile · Verified Badge หาย`,
-    yesText: 'ลบใบรับรอง',
+    title: t('pcms.certs.removeConfirmTitle','Delete certificate?'),
+    message: `<strong>${name}</strong><br/>` + t('pcms.certs.removeConfirmMsg','The certificate will be removed from the Partner Profile · the Verified Badge will be lost'),
+    yesText: t('pcms.certs.removeYes','Delete certificate'),
   }, () => {
     card.remove();
     const remaining = document.querySelectorAll('#pcmsPaneCerts .pcms-cert-card').length;
     const badge = document.getElementById('pcmsCertBadge');
     if (badge) badge.textContent = remaining;
-    showToast(`ลบใบรับรอง: ${name}`, 'warn');
+    showToast(t('pcms.certs.removedToast','Certificate deleted') + `: ${name}`, 'warn');
   });
 }
 
 /* ===== §3.4 SPECIALISTS — add / edit / remove ===== */
 function pcmsAddSpecialist() {
-  showToast('📝 เปิดฟอร์มเพิ่มผู้เชี่ยวชาญใหม่ · ระบบขอ: รูป, ชื่อ, ประสบการณ์, ความเชี่ยวชาญ, ภาษา, "เหมาะกับใคร", ใบรับรอง (ถ้ามี)', 'info', 4000);
+  showToast(t('pcms.specialists.addFormToast','📝 Opening form to add a new specialist · requires: photo, name, experience, expertise, languages, "best for", certifications (if any)'), 'info', 4000);
 }
 
 function pcmsEditSpecialist(name) {
-  showToast(`✏ เปิดแก้ไขประวัติ: ${name}`, 'info', 2000);
+  showToast(t('pcms.specialists.editToast','✏ Editing profile') + `: ${name}`, 'info', 2000);
 }
 
 function pcmsRemoveSpecialist(btn, name) {
   const card = btn.closest('.pcms-specialist-card');
   confirmAction({
     icon: '🗑', danger: true,
-    title: 'ลบผู้เชี่ยวชาญ?',
-    message: `<strong>${name}</strong><br/>โปรไฟล์ของ Specialist จะหายจาก Partner Profile · รีวิวของ Specialist นี้ยังคงเก็บไว้ในระบบ`,
-    yesText: 'ลบ',
+    title: t('pcms.specialists.removeConfirmTitle','Delete specialist?'),
+    message: `<strong>${name}</strong><br/>` + t('pcms.specialists.removeConfirmMsg','The Specialist profile will be removed from the Partner Profile · their reviews remain in the system'),
+    yesText: t('pcms.specialists.removeYes','Delete'),
   }, () => {
     card.remove();
     const remaining = document.querySelectorAll('#pcmsPaneSpecialists .pcms-specialist-card').length;
     const badge = document.getElementById('pcmsSpecBadge');
     if (badge) badge.textContent = remaining;
-    showToast(`ลบผู้เชี่ยวชาญ: ${name}`, 'warn');
+    showToast(t('pcms.specialists.removedToast','Specialist deleted') + `: ${name}`, 'warn');
   });
 }
 
@@ -15498,19 +16025,19 @@ function pcmsRtBtn(el) {
 function pcmsAutoTranslate() {
   confirmAction({
     icon: '🌐', kind: 'info',
-    title: 'แปลอัตโนมัติ?',
-    message: `ระบบจะแปลเนื้อหาจาก <strong>EN</strong> ไปยังภาษาที่ยังไม่ทำ (KO)<br/>คุณสามารถแก้ไขเพิ่มเติมหลังแปลได้`,
-    yesText: 'เริ่มแปล',
+    title: t('pcms.story.autoTransTitle','Auto-translate?'),
+    message: t('pcms.story.autoTransMsg','The system will translate content from <strong>EN</strong> into languages not yet done (KO)<br/>You can edit further after translation'),
+    yesText: t('pcms.story.autoTransYes','Start translating'),
   }, () => {
-    showToast('🌐 กำลังแปล KO · ระบบจะแจ้งเมื่อเสร็จ', 'info');
+    showToast(t('pcms.story.autoTransProgress','🌐 Translating KO · the system will notify when done'), 'info');
     setTimeout(() => {
       pcmsStoryData.ko = pcmsStoryData.en + '\n\n[자동 번역 완료 · 검토 필요]';
       const koTab = document.querySelectorAll('.pcms-story-lang')[3];
       const status = koTab.querySelector('.status');
       status.className = 'status published';
-      status.textContent = 'Published';
+      status.textContent = t('pcms.story.published','Published');
       document.getElementById('pcmsStoryBadge').textContent = '4/4';
-      showToast('✓ แปล KO เรียบร้อย', 'success');
+      showToast(t('pcms.story.autoTransDone','✓ KO translation complete'), 'success');
     }, 1800);
   });
 }
