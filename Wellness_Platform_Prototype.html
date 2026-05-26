@@ -4392,7 +4392,7 @@ a { color: inherit; text-decoration: none; }
 <!-- ============ PARTNER DETAIL PAGE ============ -->
 <section class="page" data-page="partner">
   <div class="container" style="padding-top:24px;">
-    <a onclick="showPage('home')" style="font-size:13px;color:var(--muted);cursor:pointer;">← Back to programs</a>
+    <a onclick="showPage('home')" style="font-size:13px;color:var(--muted);cursor:pointer;" data-i18n="partner.back">← Back to programs</a>
   </div>
   <div class="container">
     <div class="partner-hero">
@@ -4401,23 +4401,23 @@ a { color: inherit; text-decoration: none; }
       <div class="partner-hero-thumb" onclick="openLightbox('saenSabai', 2)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=600&q=80" alt=""/></div>
       <div class="partner-hero-thumb wide" onclick="openLightbox('saenSabai', 3)" style="cursor:pointer;"><img src="https://images.unsplash.com/photo-1532798442725-41036acc7489?w=600&q=80" alt=""/></div>
       <!-- Static "Photo album" badge — gallery container, bottom-right -->
-      <div class="partner-hero-album-badge">📷 อัลบั้มภาพ (24)</div>
+      <div class="partner-hero-album-badge">📷 <span data-i18n="partner.album">Photo album</span> (24)</div>
     </div>
 
     <div class="partner-layout">
       <div>
         <h1 class="partner-title" id="partnerTitle">Saen Sabai Sound Bath Sanctuary</h1>
         <div class="partner-meta-row">
-          <div>⭐ <strong>4.92</strong> (218 reviews)</div>
+          <div>⭐ <strong>4.92</strong> (218 <span data-i18n="partner.reviews.unit">reviews</span>)</div>
           <div>📍 Mae Rim, Chiang Mai</div>
           <div>🌐 EN · TH · ZH</div>
-          <div>⏱ 60–180 min sessions</div>
+          <div>⏱ 60–180 <span data-i18n="partner.minSessions">min sessions</span></div>
         </div>
 
         <div class="badge-row">
-          <div class="verified-badge">✓ Verified Partner</div>
+          <div class="verified-badge">✓ <span data-i18n="card.verifiedPartner">Verified Partner</span></div>
           <div class="cert-badge">🏆 Asia Wellness Award 2025</div>
-          <div class="cert-badge">📜 Public Health Standard</div>
+          <div class="cert-badge">📜 <span data-i18n="cert.healthStandard">Public Health Standard</span></div>
           <div class="cert-badge">🎓 IICT Certified</div>
         </div>
 
@@ -4483,10 +4483,10 @@ a { color: inherit; text-decoration: none; }
           </div>
 
           <!-- Video Player (3 min cap) -->
-          <h4 style="margin:24px 0 12px;font-size:16px;font-weight:700;">🎬 Sanctuary Tour Video</h4>
+          <h4 style="margin:24px 0 12px;font-size:16px;font-weight:700;">🎬 <span data-i18n="partner.tourVideo">Sanctuary Tour Video</span></h4>
           <div class="video-player" onclick="alert('▶ Playing Sanctuary Tour (2:48)\\n\\nVideo features:\\n• HLS adaptive streaming\\n• Captions in 4 languages\\n• Mobile-optimized')">
             <div class="video-player-bg" style="background-image:url('https://images.unsplash.com/photo-1545389336-cf090694435e?w=800&q=80');"></div>
-            <div class="video-player-tag">🎬 VIDEO TOUR</div>
+            <div class="video-player-tag">🎬 <span data-i18n="partner.videoTag">VIDEO TOUR</span></div>
             <div class="video-player-play">▶</div>
             <div class="video-player-meta">
               <div class="video-player-title">Inside Saen Sabai Sanctuary</div>
@@ -4510,18 +4510,18 @@ a { color: inherit; text-decoration: none; }
           <h3 data-i18n="partner.location">📍 Location & Getting There</h3>
 
           <div class="accommodation-block">
-            <h5>🏨 Where are you staying?</h5>
-            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">We'll calculate distance and recommend the best way to get here.</div>
+            <h5>🏨 <span data-i18n="loc.whereStay">Where are you staying?</span></h5>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;" data-i18n="loc.distanceHint">We'll calculate distance and recommend the best way to get here.</div>
             <div class="accommodation-input">
               <span class="pin-icon">📍</span>
               <input id="accommodationInput" type="text" value="Anantara Chiang Mai Resort" oninput="updateDistance()"/>
-              <button class="btn btn-outline" onclick="updateDistance()">Calculate</button>
+              <button class="btn btn-outline" onclick="updateDistance()" data-i18n="loc.calculate">Calculate</button>
             </div>
             <div class="accommodation-suggestions" id="accommodationSuggestions" style="display:none;">
               <div class="accommodation-suggestion" onclick="setAccommodation('Anantara Chiang Mai Resort')">🏨 Anantara Chiang Mai Resort — Old City</div>
               <div class="accommodation-suggestion" onclick="setAccommodation('Four Seasons Resort Chiang Mai')">🏨 Four Seasons Resort — Mae Rim</div>
               <div class="accommodation-suggestion" onclick="setAccommodation('Akyra Manor Chiang Mai')">🏨 Akyra Manor — Nimman</div>
-              <div class="accommodation-suggestion" onclick="setAccommodation('Use current GPS location')">📡 Use my current location</div>
+              <div class="accommodation-suggestion" onclick="setAccommodation('Use current GPS location')">📡 <span data-i18n="loc.useGps">Use my current location</span></div>
             </div>
           </div>
 
@@ -4560,7 +4560,7 @@ a { color: inherit; text-decoration: none; }
 
             <!-- User Pin -->
             <div class="map-pin-rich" style="left:30%;top:62%;">
-              <div class="map-pin-label">🏨 Your hotel</div>
+              <div class="map-pin-label">🏨 <span data-i18n="loc.yourHotel">Your hotel</span></div>
               <div class="map-pin-user-circle"></div>
             </div>
 
@@ -4603,7 +4603,7 @@ a { color: inherit; text-decoration: none; }
             <div class="review-head">
               <div>
                 <span class="review-author">Sarah K.</span>
-                <span class="review-verified">✓ Verified Purchase</span>
+                <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                 <span class="review-lang-tag">🇬🇧 EN</span>
                 <div class="review-author-meta">2 weeks ago · Singapore</div>
               </div>
@@ -4616,18 +4616,18 @@ a { color: inherit; text-decoration: none; }
             <div class="review-head">
               <div>
                 <span class="review-author">Min-jun K.</span>
-                <span class="review-verified">✓ Verified Purchase</span>
+                <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                 <span class="review-lang-tag">🇰🇷 KO</span>
                 <div class="review-author-meta">1 month ago · Seoul</div>
               </div>
               <div class="review-stars">★★★★☆</div>
             </div>
             <p>분위기 너무 좋고 직원들 친절합니다 · 주차 공간이 조금 부족한 점이 아쉬워서 4점입니다.</p>
-            <div class="review-translate">🌐 Translate to English</div>
+            <div class="review-translate">🌐 <span data-i18n="review.translate">Translate</span></div>
           </div>
 
           <div style="text-align:center;margin-top:16px;">
-            <button class="btn btn-outline btn-lg">Show all 218 reviews →</button>
+            <button class="btn btn-outline btn-lg"><span data-i18n="review.showAll">Show all reviews</span> →</button>
           </div>
         </div>
       </div>
@@ -4647,33 +4647,33 @@ a { color: inherit; text-decoration: none; }
 
           <!-- Date + Time -->
           <div style="font-size:13px;color:var(--text);margin-bottom:6px;">
-            วันที่: <span id="psbDate">20 พ.ค. 2569</span>
+            <span data-i18n="sb.date">Date</span>: <span id="psbDate">20 พ.ค. 2569</span>
           </div>
           <div style="font-size:13px;color:var(--text);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">
-            เวลา: <span id="psbTime">14:00</span>
+            <span data-i18n="sb.time">Time</span>: <span id="psbTime">14:00</span>
           </div>
 
-          <!-- นักเดินทาง -->
+          <!-- Guests -->
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text);margin-bottom:10px;">
-            <span>นักเดินทาง</span>
+            <span data-i18n="sb.guests">Guests</span>
             <span id="psbPriceLine">฿ 1,290 X 2</span>
           </div>
 
           <!-- Discount badge + strikethrough original price -->
           <div id="psbDiscountRow" style="text-align:right;margin-bottom:10px;">
-            <span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">ลด 10%</span>
+            <span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;"><span data-i18n="sb.save">SAVE</span> 10%</span>
             <span style="text-decoration:line-through;color:var(--muted);font-size:13px;">฿ 2,866</span>
           </div>
 
-          <!-- ยอดรวม (red/coral) -->
+          <!-- Total -->
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-            <span style="font-size:14px;font-weight:700;color:var(--text);">ยอดรวม:</span>
+            <span style="font-size:14px;font-weight:700;color:var(--text);" data-i18n="sb.total">Total:</span>
             <span id="psbTotal" style="font-size:22px;font-weight:800;color:var(--coral);">฿ 2,580</span>
           </div>
 
           <!-- CTA → checkout -->
-          <button onclick="agdpNext()" style="display:block;width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
-            ขั้นตอนต่อไป
+          <button onclick="agdpNext()" style="display:block;width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'" data-i18n="sb.next">
+            Continue
           </button>
         </div>
       </aside>
@@ -7402,7 +7402,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Sarah K.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">2 สัปดาห์ที่แล้ว · 🇸🇬 Singapore</div>
                   </div>
                   <div class="review-stars">★★★★★</div>
@@ -7416,7 +7416,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Min-jun K.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">1 เดือนที่แล้ว · 🇰🇷 Seoul</div>
                   </div>
                   <div class="review-stars">★★★★☆</div>
@@ -7472,7 +7472,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Sarah K.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">2 สัปดาห์ที่แล้ว · Tibetan Sound Bath · 🇸🇬</div>
                   </div>
                   <div class="review-stars">★★★★★</div>
@@ -7486,7 +7486,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Wei L.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">1 เดือนที่แล้ว · Deep Healing · 🇨🇳</div>
                   </div>
                   <div class="review-stars">★★★★★</div>
@@ -7535,7 +7535,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Sarah K.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">2 สัปดาห์ที่แล้ว · กับ อาจารย์นิรันดร์ · 🇸🇬</div>
                   </div>
                   <div class="review-stars">★★★★★</div>
@@ -7549,7 +7549,7 @@ a { color: inherit; text-decoration: none; }
                 <div class="review-head">
                   <div>
                     <span class="review-author">Wei L.</span>
-                    <span class="review-verified">✓ Verified Purchase</span>
+                    <span class="review-verified">✓ <span data-i18n="review.verified">Verified Purchase</span></span>
                     <div class="review-author-meta">1 เดือนที่แล้ว · กับ Mei Lin Zhao · 🇨🇳</div>
                   </div>
                   <div class="review-stars">★★★★★</div>
@@ -8782,6 +8782,27 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
         </div>
       </div>
 
+      <!-- Single-lang: Original Price + Discount % -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">ราคาเดิม (THB) <span style="font-size:10px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">ใช้ร่วม</span></label>
+          <input type="number" id="programFormOriginalPrice" placeholder="1433" min="0" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">ใส่เพื่อแสดงราคาขีดฆ่า · เว้นว่าง = ไม่แสดง</div>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">ส่วนลด (%) <span style="font-size:10px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">ใช้ร่วม</span></label>
+          <input type="number" id="programFormDiscountPct" placeholder="10" min="0" max="100" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">0–100 · เว้นว่าง = ไม่แสดงป้าย "ลด %"</div>
+        </div>
+      </div>
+
+      <!-- Single-lang: Badge label -->
+      <div>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">🏷 ป้ายแสดงบนการ์ด <span style="font-size:10px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">ใช้ร่วม</span></label>
+        <input type="text" id="programFormBadge" placeholder="เช่น ★ ตอบรับด่วน หรือ 💚 ยอดนิยม" maxlength="40" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;">ใส่ emoji + ข้อความสั้นๆ ที่จะโชว์มุมการ์ดในหน้า Partner · เว้นว่าง = ไม่แสดงป้าย</div>
+      </div>
+
       <!-- ============ DRAWER DETAILS (per-program · multi-lang · shown on Partner page) ============ -->
       <div style="margin-top:6px;padding-top:14px;border-top:1px dashed var(--border);">
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary-dark);margin-bottom:8px;">📋 รายละเอียดในหน้า Partner (Detail Drawer)</div>
@@ -9313,6 +9334,24 @@ const i18n = {
     'browse.clear': 'Clear filters',
     'footer.copyright': '© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand',
     'card.from': 'From', 'card.verifiedPartner': 'Verified Partner', 'card.programs': 'programs',
+    'partner.back': '← Back to programs', 'partner.album': 'Photo album',
+    'partner.reviews.unit': 'reviews', 'partner.minSessions': 'min sessions',
+    'partner.tourVideo': 'Sanctuary Tour Video', 'partner.videoTag': 'VIDEO TOUR',
+    'cert.healthStandard': 'Public Health Standard',
+    'loc.whereStay': 'Where are you staying?',
+    'loc.distanceHint': "We'll calculate distance and recommend the best way to get here.",
+    'loc.calculate': 'Calculate', 'loc.useGps': 'Use my current location', 'loc.yourHotel': 'Your hotel',
+    'review.verified': 'Verified Purchase', 'review.translate': 'Translate', 'review.showAll': 'Show all reviews',
+    'sb.date': 'Date', 'sb.time': 'Time', 'sb.guests': 'Guests',
+    'sb.save': 'SAVE', 'sb.total': 'Total:', 'sb.next': 'Continue',
+    'agdp.details': 'Details', 'agdp.close': 'Close', 'agdp.otherDay': 'Other date',
+    'agdp.selectDate': 'Select date', 'agdp.selectOptions': 'Choose your options',
+    'agdp.selectTimeGuests': 'Select time and number of guests',
+    'agdp.selectTime': 'Select time', 'agdp.travelers': 'Travelers',
+    'agdp.minGuests': 'Minimum: 1 traveler', 'agdp.discount': 'SAVE',
+    'agdp.next': 'Continue', 'agdp.select': 'Select',
+    'agdp.noPrograms': 'No programs available on this date',
+    'agdp.pickAnotherDay': 'Please pick another date from the strip above',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9429,6 +9468,24 @@ const i18n = {
     'browse.clear': 'ล้างตัวกรอง',
     'footer.copyright': '© 2026 Wellness · เป็นไปตาม PDPA · PCI DSS · 🇹🇭 ดำเนินการในประเทศไทย',
     'card.from': 'เริ่มต้น', 'card.verifiedPartner': 'พาร์ตเนอร์ผ่านการตรวจสอบ', 'card.programs': 'โปรแกรม',
+    'partner.back': '← กลับไปหน้าโปรแกรม', 'partner.album': 'อัลบั้มภาพ',
+    'partner.reviews.unit': 'รีวิว', 'partner.minSessions': 'นาที ต่อเซสชั่น',
+    'partner.tourVideo': 'วิดีโอแนะนำสถานที่', 'partner.videoTag': 'วิดีโอทัวร์',
+    'cert.healthStandard': 'มาตรฐานสาธารณสุข',
+    'loc.whereStay': 'คุณพักที่ไหน?',
+    'loc.distanceHint': 'เราจะคำนวณระยะทางและแนะนำวิธีเดินทางที่ดีที่สุด',
+    'loc.calculate': 'คำนวณ', 'loc.useGps': 'ใช้ตำแหน่งปัจจุบัน', 'loc.yourHotel': 'ที่พักของคุณ',
+    'review.verified': 'ยืนยันการซื้อ', 'review.translate': 'แปล', 'review.showAll': 'ดูรีวิวทั้งหมด',
+    'sb.date': 'วันที่', 'sb.time': 'เวลา', 'sb.guests': 'นักเดินทาง',
+    'sb.save': 'ลด', 'sb.total': 'ยอดรวม:', 'sb.next': 'ขั้นตอนต่อไป',
+    'agdp.details': 'รายละเอียด', 'agdp.close': 'ปิด', 'agdp.otherDay': 'วันที่อื่น',
+    'agdp.selectDate': 'เลือกวันที่', 'agdp.selectOptions': 'เลือกตัวเลือกที่ต้องการ',
+    'agdp.selectTimeGuests': 'เลือกเวลาและจำนวนผู้เดินทาง',
+    'agdp.selectTime': 'เลือกเวลา', 'agdp.travelers': 'นักเดินทาง',
+    'agdp.minGuests': 'ขั้นต่ำ: นักท่องเที่ยว 1 คน', 'agdp.discount': 'ลด',
+    'agdp.next': 'ขั้นตอนต่อไป', 'agdp.select': 'เลือก',
+    'agdp.noPrograms': 'ไม่มีโปรแกรมในวันที่เลือก',
+    'agdp.pickAnotherDay': 'กรุณาเลือกวันอื่นจากแถบด้านบน',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9542,6 +9599,24 @@ const i18n = {
     'browse.clear': '清除筛选',
     'footer.copyright': '© 2026 Wellness · 符合 PDPA · PCI DSS · 🇹🇭 在泰国运营',
     'card.from': '起价', 'card.verifiedPartner': '认证合作伙伴', 'card.programs': '个项目',
+    'partner.back': '← 返回项目列表', 'partner.album': '相册',
+    'partner.reviews.unit': '条评价', 'partner.minSessions': '分钟课程',
+    'partner.tourVideo': '场地介绍视频', 'partner.videoTag': '视频导览',
+    'cert.healthStandard': '公共卫生标准',
+    'loc.whereStay': '您住在哪里？',
+    'loc.distanceHint': '我们将计算距离并推荐最佳路线',
+    'loc.calculate': '计算', 'loc.useGps': '使用我的当前位置', 'loc.yourHotel': '您的酒店',
+    'review.verified': '已验证购买', 'review.translate': '翻译', 'review.showAll': '查看全部评价',
+    'sb.date': '日期', 'sb.time': '时间', 'sb.guests': '人数',
+    'sb.save': '优惠', 'sb.total': '合计：', 'sb.next': '继续',
+    'agdp.details': '详情', 'agdp.close': '关闭', 'agdp.otherDay': '其他日期',
+    'agdp.selectDate': '选择日期', 'agdp.selectOptions': '选择您的选项',
+    'agdp.selectTimeGuests': '选择时间和人数',
+    'agdp.selectTime': '选择时间', 'agdp.travelers': '旅客',
+    'agdp.minGuests': '最少：1 位旅客', 'agdp.discount': '优惠',
+    'agdp.next': '继续', 'agdp.select': '选择',
+    'agdp.noPrograms': '所选日期暂无项目',
+    'agdp.pickAnotherDay': '请从上方选择其他日期',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9655,6 +9730,24 @@ const i18n = {
     'browse.clear': '필터 초기화',
     'footer.copyright': '© 2026 Wellness · PDPA 준수 · PCI DSS · 🇹🇭 태국 운영',
     'card.from': '시작가', 'card.verifiedPartner': '인증 파트너', 'card.programs': '개 프로그램',
+    'partner.back': '← 프로그램 목록으로', 'partner.album': '사진 앨범',
+    'partner.reviews.unit': '개 리뷰', 'partner.minSessions': '분 세션',
+    'partner.tourVideo': '시설 투어 영상', 'partner.videoTag': '영상 투어',
+    'cert.healthStandard': '공중보건 표준',
+    'loc.whereStay': '어디에 머무르시나요?',
+    'loc.distanceHint': '거리를 계산하고 가는 길을 추천해드립니다',
+    'loc.calculate': '계산', 'loc.useGps': '현재 위치 사용', 'loc.yourHotel': '숙소',
+    'review.verified': '인증 구매', 'review.translate': '번역', 'review.showAll': '모든 리뷰 보기',
+    'sb.date': '날짜', 'sb.time': '시간', 'sb.guests': '인원',
+    'sb.save': '할인', 'sb.total': '합계:', 'sb.next': '다음',
+    'agdp.details': '상세', 'agdp.close': '닫기', 'agdp.otherDay': '다른 날짜',
+    'agdp.selectDate': '날짜 선택', 'agdp.selectOptions': '옵션 선택',
+    'agdp.selectTimeGuests': '시간과 인원 선택',
+    'agdp.selectTime': '시간 선택', 'agdp.travelers': '여행자',
+    'agdp.minGuests': '최소: 1명', 'agdp.discount': '할인',
+    'agdp.next': '다음', 'agdp.select': '선택',
+    'agdp.noPrograms': '선택한 날짜에 프로그램이 없습니다',
+    'agdp.pickAnotherDay': '위에서 다른 날짜를 선택해주세요',
   }
 };
 
@@ -14659,6 +14752,9 @@ function pcmsOpenProgramForm(programId) {
   const img = document.getElementById('programFormImg');
   const dur = document.getElementById('programFormDuration');
   const price = document.getElementById('programFormPrice');
+  const origPrice = document.getElementById('programFormOriginalPrice');
+  const discPct = document.getElementById('programFormDiscountPct');
+  const badge = document.getElementById('programFormBadge');
   const active = document.getElementById('programFormActive');
 
   if (programId) {
@@ -14686,6 +14782,23 @@ function pcmsOpenProgramForm(programId) {
       dur.value = durMatch ? durMatch[1].trim() : '';
       price.value = priceMatch ? priceMatch[1].replace(/,/g, '') : '';
 
+      // Original price / discount % / badge — read from admState.programs override, fall back to AGDP_PROGRAMS
+      const _adm = (typeof admState !== 'undefined' && admState.programs)
+        ? admState.programs.find(x => String(x.id) === String(programId))
+        : null;
+      const _agdp = (typeof AGDP_PROGRAMS !== 'undefined')
+        ? AGDP_PROGRAMS.find(x => String(x.id) === String(programId))
+        : null;
+      const _pickNum = (k) => (_adm && typeof _adm[k] === 'number') ? _adm[k]
+                            : (_agdp && typeof _agdp[k] === 'number') ? _agdp[k]
+                            : '';
+      const _pickStr = (k) => (_adm && typeof _adm[k] === 'string') ? _adm[k]
+                            : (_agdp && typeof _agdp[k] === 'string') ? _agdp[k]
+                            : '';
+      origPrice.value = _pickNum('originalPrice');
+      discPct.value = _pickNum('discountPct');
+      badge.value = _pickStr('badge');
+
       active.checked = card.dataset.active === '1';
 
       // Load drawer details (includes/excludes/cancelPolicy/tips/venue × 4 langs)
@@ -14701,6 +14814,9 @@ function pcmsOpenProgramForm(programId) {
     img.value = '';
     dur.value = '';
     price.value = '';
+    origPrice.value = '';
+    discPct.value = '';
+    badge.value = '';
     active.checked = true;
     pcmsClearDrawerForm();
   }
@@ -14726,7 +14842,15 @@ function pcmsSaveProgramForm() {
   const imgRaw = document.getElementById('programFormImg').value.trim();
   const dur = document.getElementById('programFormDuration').value.trim();
   const priceRaw = document.getElementById('programFormPrice').value.trim();
+  const origPriceRaw = document.getElementById('programFormOriginalPrice').value.trim();
+  const discPctRaw = document.getElementById('programFormDiscountPct').value.trim();
+  const badgeRaw = document.getElementById('programFormBadge').value.trim();
   const isActive = document.getElementById('programFormActive').checked;
+
+  // Parse optional fields — empty string → null (means "hide on partner page")
+  const origPriceNum = origPriceRaw === '' ? null : (parseInt(origPriceRaw, 10) || 0);
+  const discPctNum = discPctRaw === '' ? null : Math.max(0, Math.min(100, parseInt(discPctRaw, 10) || 0));
+  const badgeStr = badgeRaw || null;
 
   // EN is required as fallback for other languages
   if (!nameI18n.en) {
@@ -14782,6 +14906,24 @@ function pcmsSaveProgramForm() {
         pill.textContent = isActive ? 'ใช้งาน' : 'ปิดใช้งาน';
       }
       pcmsSaveDrawerData(pcmsProgramFormTargetId);
+      // Persist originalPrice / discountPct / badge override into admState.programs
+      let _admEntry = admState.programs.find(p => String(p.id) === String(pcmsProgramFormTargetId));
+      if (!_admEntry) {
+        _admEntry = {
+          id: pcmsProgramFormTargetId,
+          name: displayName,
+          names: nameI18n,
+          partner: (typeof pcmsCurrentPartner !== 'undefined' && pcmsCurrentPartner && pcmsCurrentPartner.name) || 'Saen Sabai',
+          tiers: '', price: priceStr,
+          bookings: 0,
+          status: isActive ? 'live' : 'draft',
+          schedule: { dates: [], slots: [] },
+        };
+        admState.programs.push(_admEntry);
+      }
+      _admEntry.originalPrice = origPriceNum;
+      _admEntry.discountPct = discPctNum;
+      _admEntry.badge = badgeStr;
     }
     showToast(`✓ บันทึกการแก้ไข "${displayName}" · แปล ${langsFilled}/4 ภาษา`, 'success', 2200);
   } else {
@@ -14819,6 +14961,9 @@ function pcmsSaveProgramForm() {
         tiers: '', price: priceStr,
         bookings: 0,
         status: isActive ? 'live' : 'draft',
+        originalPrice: origPriceNum,
+        discountPct: discPctNum,
+        badge: badgeStr,
         schedule: { dates: [], slots: [] },
       });
     }
@@ -15194,6 +15339,30 @@ function _resolveAgdpDates(p) {
   }
   return null;  // no per-date override · caller should fall back to day-of-week
 }
+
+// Card-display overrides — PCMS lets Partner set originalPrice / discountPct / badge.
+function _resolveAgdpOriginalPrice(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && typeof adm.originalPrice === 'number') return adm.originalPrice;
+  return (typeof p.originalPrice === 'number') ? p.originalPrice : null;
+}
+function _resolveAgdpDiscountPct(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && typeof adm.discountPct === 'number') return adm.discountPct;
+  return (typeof p.discountPct === 'number') ? p.discountPct : null;
+}
+function _resolveAgdpBadge(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && Object.prototype.hasOwnProperty.call(adm, 'badge')) return adm.badge;
+  return p.badge || null;
+}
+
 // One-time migration: convert legacy schedule.days → schedule.dates for next N days
 function _migrateScheduleDays(daysAhead = 60) {
   if (typeof admState === 'undefined' || !admState.programs) return;
@@ -15265,7 +15434,7 @@ function renderAgdpDateStrip() {
   // "วันที่อื่น" cell — focuses the in-card calendar
   const moreCell = document.createElement('div');
   moreCell.className = 'agdp-date-cell more';
-  moreCell.innerHTML = '<div class="ico">📅</div><div class="lbl">วันที่อื่น</div>';
+  moreCell.innerHTML = '<div class="ico">📅</div><div class="lbl">' + t('agdp.otherDay', 'Other date') + '</div>';
   moreCell.onclick = () => {
     const cal = document.getElementById('agdpMiniCal');
     if (cal) cal.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -15371,8 +15540,8 @@ function renderAgdpPrograms() {
     list.innerHTML =
       '<div style="padding:40px 20px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--text-soft);">' +
         '<div style="font-size:32px;margin-bottom:10px;">😔</div>' +
-        '<div style="font-weight:700;color:var(--text);margin-bottom:4px;">ไม่มี program ในวันที่เลือก</div>' +
-        '<div style="font-size:13px;">กรุณาเลือกวันอื่นจากแถบด้านบน</div>' +
+        '<div style="font-weight:700;color:var(--text);margin-bottom:4px;">' + t('agdp.noPrograms', 'No programs available on this date') + '</div>' +
+        '<div style="font-size:13px;">' + t('agdp.pickAnotherDay', 'Please pick another date from the strip above') + '</div>' +
       '</div>';
     return;
   }
@@ -15399,35 +15568,40 @@ function buildAgdpExpandedCard(p) {
 
   const guests = agdpState.guests;
   const subtotal = p.price * guests;
-  const originalSubtotal = p.originalPrice * guests;
+  const origPrice = _resolveAgdpOriginalPrice(p);
+  const discPct = _resolveAgdpDiscountPct(p);
+  const badge = _resolveAgdpBadge(p);
+  const hasOrig = typeof origPrice === 'number' && origPrice > p.price;
+  const hasDisc = typeof discPct === 'number' && discPct > 0;
+  const originalSubtotal = hasOrig ? origPrice * guests : subtotal;
   const sel = agdpState.selectedDate;
 
   let html = '';
-  if (p.badge) {
-    html += '<div class="agdp-card-badge">' + p.badge + '</div>';
+  if (badge) {
+    html += '<div class="agdp-card-badge">' + badge + '</div>';
   }
   html +=
     '<div class="agdp-card-header">' +
       '<div class="agdp-card-title">' + p.name + '</div>' +
       '<div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">' +
-        '<div class="agdp-card-details-link" onclick="openProgramDrawer(' + p.id + ')">รายละเอียด ›</div>' +
-        '<button class="agdp-collapse-btn" onclick="collapseAgdpProgram()" title="ปิด">✕</button>' +
+        '<div class="agdp-card-details-link" onclick="openProgramDrawer(' + p.id + ')">' + t('agdp.details', 'Details') + ' ›</div>' +
+        '<button class="agdp-collapse-btn" onclick="collapseAgdpProgram()" title="' + t('agdp.close', 'Close') + '">✕</button>' +
       '</div>' +
     '</div>' +
     '<div class="agdp-expanded-body">' +
       // LEFT: calendar
       '<div class="agdp-expanded-side">' +
-        '<h5>เลือกวันที่</h5>' +
+        '<h5>' + t('agdp.selectDate', 'Select date') + '</h5>' +
         '<div id="agdpMiniCal">' +
           buildAgdpMiniCalendar() +
         '</div>' +
       '</div>' +
       // RIGHT: options
       '<div class="agdp-expanded-side">' +
-        '<h5>เลือกตัวเลือกที่ต้องการ</h5>' +
-        '<div class="side-sub">เลือกเวลา และจำนวนผู้เดินทาง</div>' +
+        '<h5>' + t('agdp.selectOptions', 'Choose your options') + '</h5>' +
+        '<div class="side-sub">' + t('agdp.selectTimeGuests', 'Select time and number of guests') + '</div>' +
 
-        '<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">เลือกเวลา</div>' +
+        '<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">' + t('agdp.selectTime', 'Select time') + '</div>' +
         '<div class="agdp-time-chips">' +
           _resolveAgdpTimes(p).map(t =>
             '<span class="agdp-time-chip' + (t === agdpState.selectedTime ? ' active' : '') + '" onclick="selectAgdpTime(\'' + t + '\')">' + t + '</span>'
@@ -15436,8 +15610,8 @@ function buildAgdpExpandedCard(p) {
 
         '<div class="agdp-qty-row">' +
           '<div>' +
-            '<div class="agdp-qty-label">นักเดินทาง</div>' +
-            '<div class="agdp-qty-sub">ขั้นต่ำ: นักท่องเที่ยว 1 คน</div>' +
+            '<div class="agdp-qty-label">' + t('agdp.travelers', 'Travelers') + '</div>' +
+            '<div class="agdp-qty-sub">' + t('agdp.minGuests', 'Minimum: 1 traveler') + '</div>' +
           '</div>' +
           '<div class="agdp-qty-ctrl">' +
             '<button class="agdp-qty-btn" onclick="changeAgdpGuests(-1)"' + (guests <= 1 ? ' disabled' : '') + '>−</button>' +
@@ -15448,13 +15622,13 @@ function buildAgdpExpandedCard(p) {
 
         '<div class="agdp-price-block">' +
           '<div>' +
-            '<span class="agdp-discount-badge">ลด ' + p.discountPct + '%</span>' +
-            '<span class="agdp-orig-price">' + fmt(originalSubtotal) + '</span>' +
+            (hasDisc ? '<span class="agdp-discount-badge">' + t('agdp.discount', 'SAVE') + ' ' + discPct + '%</span>' : '') +
+            (hasOrig ? '<span class="agdp-orig-price">' + fmt(originalSubtotal) + '</span>' : '') +
           '</div>' +
           '<div class="agdp-final-price">' + fmt(subtotal) + '</div>' +
         '</div>' +
 
-        '<button class="agdp-next-btn" onclick="agdpNext()">ขั้นตอนต่อไป</button>' +
+        '<button class="agdp-next-btn" onclick="agdpNext()">' + t('agdp.next', 'Continue') + '</button>' +
       '</div>' +
     '</div>';
 
@@ -15473,7 +15647,7 @@ function buildAgdpCollapsedCard(p) {
         '<div class="orig">' + fmt(p.originalPrice) + '</div>' +
         '<div class="final">' + fmt(p.price) + '</div>' +
       '</div>' +
-      '<button class="agdp-select-btn" onclick="event.stopPropagation();expandAgdpProgram(' + p.id + ')">เลือก</button>' +
+      '<button class="agdp-select-btn" onclick="event.stopPropagation();expandAgdpProgram(' + p.id + ')">' + t('agdp.select', 'Select') + '</button>' +
     '</div>';
   return card;
 }
@@ -15568,7 +15742,7 @@ function renderPartnerSidebar() {
     if (p.discountPct > 0) {
       discountRowEl.style.display = '';
       discountRowEl.innerHTML =
-        '<span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">ลด ' + p.discountPct + '%</span>' +
+        '<span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">' + t('sb.save', 'SAVE') + ' ' + p.discountPct + '%</span>' +
         '<span style="text-decoration:line-through;color:var(--muted);font-size:13px;">' + fmt(origTotal) + '</span>';
     } else {
       discountRowEl.style.display = 'none';
@@ -15585,6 +15759,13 @@ function isPrevAgdpMonthDisabled() {
   const todayMonth = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
   return prevMonth < todayMonth;
 }
+
+// Re-render Partner Detail page renderers on language switch
+registerI18nRerender(() => {
+  if (typeof renderAgdpDateStrip === 'function') renderAgdpDateStrip();
+  if (typeof renderAgdpPrograms === 'function') renderAgdpPrograms();
+  if (typeof renderPartnerSidebar === 'function') renderPartnerSidebar();
+});
 
 // ===== Program Details Drawer (right side) =====
 // Default content shared by all programs at first; PCMS can override per-program.
