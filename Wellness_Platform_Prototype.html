@@ -4738,27 +4738,27 @@ a { color: inherit; text-decoration: none; }
               <div class="payment-option selected" onclick="selectPayment(this, 'qr', 0)">
                 <div class="payment-icon">📱</div>
                 <div class="payment-name">QR Code / PromptPay <span style="font-size:11px;color:var(--muted);font-weight:500;">Most popular in TH</span></div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'bank', 0)">
                 <div class="payment-icon">🏦</div>
                 <div class="payment-name">Bank Transfer <span style="font-size:11px;color:var(--muted);font-weight:500;">SCB, KBank, BBL, KTB, BAY</span></div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'truemoney', 0)">
                 <div class="payment-icon">🟧</div>
                 <div class="payment-name">TrueMoney Wallet</div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'rabbit', 0)">
                 <div class="payment-icon">🐰</div>
                 <div class="payment-name">Rabbit LINE Pay</div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'shopee', 0)">
                 <div class="payment-icon">🛍</div>
                 <div class="payment-name">ShopeePay</div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
             </div>
           </div>
@@ -4773,7 +4773,7 @@ a { color: inherit; text-decoration: none; }
               <div class="payment-option" onclick="selectPayment(this, 'card', 0.03)">
                 <div class="payment-icon">💳</div>
                 <div class="payment-name">Credit / Debit Card <span style="font-size:11px;color:var(--muted);font-weight:500;">VISA · MasterCard · Amex · JCB · Discover · Maestro</span></div>
-                <span class="payment-fee charge">+3% fee</span>
+                <span class="payment-fee charge" data-i18n="checkout.cardFeeShort">+3% fee</span>
               </div>
             </div>
           </div>
@@ -4788,17 +4788,17 @@ a { color: inherit; text-decoration: none; }
               <div class="payment-option" onclick="selectPayment(this, 'alipay', 0)">
                 <div class="payment-icon" style="background:#1677ff;color:white;">支</div>
                 <div class="payment-name">Alipay <span style="font-size:11px;color:var(--muted);font-weight:500;">支付宝 · CNY recommended</span></div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'wechat', 0)">
                 <div class="payment-icon" style="background:#07c160;color:white;">微</div>
                 <div class="payment-name">WeChat Pay <span style="font-size:11px;color:var(--muted);font-weight:500;">微信支付 · CNY recommended</span></div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'unionpay', 0)">
                 <div class="payment-icon" style="background:#e21836;color:white;">银</div>
                 <div class="payment-name">UnionPay <span style="font-size:11px;color:var(--muted);font-weight:500;">银联</span></div>
-                <span class="payment-fee free">No fee</span>
+                <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
             </div>
           </div>
@@ -4845,15 +4845,15 @@ a { color: inherit; text-decoration: none; }
       <aside>
         <!-- Booking summary (Agoda-style info card) -->
         <div class="bsc-card">
-          <h4 class="bsc-title">สรุปข้อมูลการจอง</h4>
+          <h4 class="bsc-title" data-i18n="bsc.title">Booking summary</h4>
 
           <div class="bsc-section">
-            <div class="bsc-section-label">🏨 สถานที่ท่องเที่ยว <span class="bsc-section-loc">(เชียงใหม่)</span></div>
+            <div class="bsc-section-label">🏨 <span data-i18n="bsc.location">Location</span> <span class="bsc-section-loc">(<span data-i18n="prov.cm">Chiang Mai</span>)</span></div>
             <div class="bsc-place">
               <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=80" alt=""/>
               <div class="bsc-place-meta">
                 <div class="bsc-place-name">Tibetan Sound Bath Session — 60 min</div>
-                <div class="bsc-place-rating">★ <strong>4.92</strong> · 218 รีวิว</div>
+                <div class="bsc-place-rating">★ <strong>4.92</strong> · 218 <span data-i18n="partner.reviews.unit">reviews</span></div>
               </div>
             </div>
           </div>
@@ -4862,34 +4862,34 @@ a { color: inherit; text-decoration: none; }
 
           <div class="bsc-row">
             <span class="bsc-row-ico">📅</span>
-            <span>พ., 20 พ.ค. 2569 · 14:00 น.</span>
+            <span>พ., 20 พ.ค. 2569 · 14:00</span>
           </div>
 
           <div class="bsc-divider"></div>
 
           <div class="bsc-program-block">
-            <div class="bsc-program-name">เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที พร้อมชาสมุนไพรต้อนรับ</div>
-            <div class="bsc-travelers">👤 นักเดินทาง: 2 คน</div>
+            <div class="bsc-program-name" data-i18n="bsc.programDesc">Tibetan sound bath session by a certified specialist · 60 minutes with welcome herbal tea</div>
+            <div class="bsc-travelers">👤 <span data-i18n="agdp.travelers">Travelers</span>: 2</div>
             <ul class="bsc-included">
-              <li>ผู้เชี่ยวชาญที่ได้รับการรับรอง</li>
-              <li>ขันธ์ขับเสียงทิเบตของแท้</li>
-              <li>ชาสมุนไพร welcome herbal tea</li>
-              <li>เสื่อ · หมอน · กลิ่นอโรมา</li>
-              <li>ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi</li>
+              <li data-i18n="bsc.incl1">Certified specialist</li>
+              <li data-i18n="bsc.incl2">Authentic Tibetan singing bowls</li>
+              <li data-i18n="bsc.incl3">Welcome herbal tea</li>
+              <li data-i18n="bsc.incl4">Mat · cushion · aromatherapy</li>
+              <li data-i18n="bsc.incl5">Clean restrooms · Parking · Free WiFi</li>
             </ul>
           </div>
 
-          <a class="bsc-readmore" onclick="openOfferDetailsModal()">อ่านเพิ่มเติม →</a>
+          <a class="bsc-readmore" onclick="openOfferDetailsModal()" data-i18n="bsc.readMore">Read more →</a>
         </div>
 
         <div class="summary-card">
-          <h4 style="margin:0 0 16px;font-size:16px;font-weight:700;border:none;padding:0;">รายละเอียดราคา</h4>
+          <h4 style="margin:0 0 16px;font-size:16px;font-weight:700;border:none;padding:0;" data-i18n="checkout.priceDetails">Price details</h4>
 
           <!-- Program line: title + meta + price -->
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;margin-bottom:14px;">
             <div style="flex:1;min-width:0;">
               <div style="color:var(--text);line-height:1.4;">Tibetan Sound Bath Session — 60 min</div>
-              <div style="color:var(--muted);font-size:12px;margin-top:4px;">20 พ.ค. · นักท่องเที่ยว <span id="checkoutGuestLabel">2</span> คน</div>
+              <div style="color:var(--muted);font-size:12px;margin-top:4px;">20 พ.ค. · <span data-i18n="checkout.travelersWord">travelers</span> <span id="checkoutGuestLabel">2</span></div>
             </div>
             <div id="checkoutSubtotal" style="font-weight:600;color:var(--text);white-space:nowrap;">฿2,780</div>
           </div>
@@ -4899,27 +4899,25 @@ a { color: inherit; text-decoration: none; }
           <!-- Subtotal w/ strikethrough original -->
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13px;">
             <div>
-              <div style="color:var(--text);">ราคารวมทั้งสิ้น</div>
-              <div style="color:var(--muted);font-size:11px;margin-top:2px;">รวมภาษีและค่าธรรมเนียม</div>
+              <div style="color:var(--text);" data-i18n="checkout.subtotal">Subtotal</div>
+              <div style="color:var(--muted);font-size:11px;margin-top:2px;" data-i18n="checkout.taxIncluded">Includes taxes and fees</div>
             </div>
             <div id="checkoutOrigPrice" style="text-decoration:line-through;color:var(--muted);white-space:nowrap;">฿3,088</div>
           </div>
 
           <!-- Fee row (only shows for card payment) -->
-          <div class="summary-row" id="feeRow" style="display:none;margin-top:10px;"><span class="fee">Credit card fee (3%)</span><span class="fee" id="feeAmount">฿0</span></div>
+          <div class="summary-row" id="feeRow" style="display:none;margin-top:10px;"><span class="fee" data-i18n="checkout.cardFee">Credit card fee (3%)</span><span class="fee" id="feeAmount">฿0</span></div>
 
           <div style="height:1px;background:var(--border);margin:14px 0;"></div>
 
           <!-- Grand total (Coral, large) -->
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div style="font-size:14px;font-weight:700;color:var(--text);">จำนวนเงินทั้งหมดที่ต้องชำระ</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);" data-i18n="checkout.grandTotal">Total amount to pay</div>
             <div id="totalAmount" style="font-size:22px;font-weight:800;color:var(--coral);white-space:nowrap;">฿2,780</div>
           </div>
 
-          <button class="btn btn-primary btn-lg btn-block" id="payBtn" style="margin-top:18px;" onclick="confirmBooking()">ชำระเงิน →</button>
-          <div style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5;">
-            By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.
-          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="payBtn" style="margin-top:18px;" onclick="confirmBooking()" data-i18n="checkout.pay">Pay now →</button>
+          <div style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5;" data-i18n="checkout.termsNote">By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.</div>
         </div>
       </aside>
     </div>
@@ -9352,6 +9350,17 @@ const i18n = {
     'agdp.next': 'Continue', 'agdp.select': 'Select',
     'agdp.noPrograms': 'No programs available on this date',
     'agdp.pickAnotherDay': 'Please pick another date from the strip above',
+    'bsc.title': 'Booking summary', 'bsc.location': 'Location', 'bsc.readMore': 'Read more →',
+    'bsc.programDesc': 'Tibetan sound bath session by a certified specialist · 60 minutes with welcome herbal tea',
+    'bsc.incl1': 'Certified specialist', 'bsc.incl2': 'Authentic Tibetan singing bowls',
+    'bsc.incl3': 'Welcome herbal tea', 'bsc.incl4': 'Mat · cushion · aromatherapy',
+    'bsc.incl5': 'Clean restrooms · Parking · Free WiFi',
+    'checkout.priceDetails': 'Price details', 'checkout.travelersWord': 'travelers',
+    'checkout.subtotal': 'Subtotal', 'checkout.taxIncluded': 'Includes taxes and fees',
+    'checkout.cardFee': 'Credit card fee (3%)', 'checkout.grandTotal': 'Total amount to pay',
+    'checkout.pay': 'Pay now →',
+    'checkout.termsNote': 'By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.',
+    'checkout.noFee': 'No fee', 'checkout.cardFeeShort': '+3% fee',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9486,6 +9495,17 @@ const i18n = {
     'agdp.next': 'ขั้นตอนต่อไป', 'agdp.select': 'เลือก',
     'agdp.noPrograms': 'ไม่มีโปรแกรมในวันที่เลือก',
     'agdp.pickAnotherDay': 'กรุณาเลือกวันอื่นจากแถบด้านบน',
+    'bsc.title': 'สรุปข้อมูลการจอง', 'bsc.location': 'สถานที่ท่องเที่ยว', 'bsc.readMore': 'อ่านเพิ่มเติม →',
+    'bsc.programDesc': 'เซสชั่นเสียงทิเบตโดยผู้เชี่ยวชาญ · 60 นาที พร้อมชาสมุนไพรต้อนรับ',
+    'bsc.incl1': 'ผู้เชี่ยวชาญที่ได้รับการรับรอง', 'bsc.incl2': 'ขันธ์ขับเสียงทิเบตของแท้',
+    'bsc.incl3': 'ชาสมุนไพรต้อนรับ', 'bsc.incl4': 'เสื่อ · หมอน · กลิ่นอโรมา',
+    'bsc.incl5': 'ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi',
+    'checkout.priceDetails': 'รายละเอียดราคา', 'checkout.travelersWord': 'นักท่องเที่ยว',
+    'checkout.subtotal': 'ราคารวมทั้งสิ้น', 'checkout.taxIncluded': 'รวมภาษีและค่าธรรมเนียม',
+    'checkout.cardFee': 'ค่าธรรมเนียมบัตรเครดิต (3%)', 'checkout.grandTotal': 'จำนวนเงินทั้งหมดที่ต้องชำระ',
+    'checkout.pay': 'ชำระเงิน →',
+    'checkout.termsNote': 'การยืนยันถือว่ายอมรับเงื่อนไขและนโยบาย PDPA · ใบเสร็จจะส่งทางอีเมลอัตโนมัติ',
+    'checkout.noFee': 'ไม่มีค่าธรรมเนียม', 'checkout.cardFeeShort': '+ค่าธรรมเนียม 3%',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9617,6 +9637,17 @@ const i18n = {
     'agdp.next': '继续', 'agdp.select': '选择',
     'agdp.noPrograms': '所选日期暂无项目',
     'agdp.pickAnotherDay': '请从上方选择其他日期',
+    'bsc.title': '预订摘要', 'bsc.location': '地点', 'bsc.readMore': '查看更多 →',
+    'bsc.programDesc': '由认证专家带领的藏式颂钵疗愈 · 60 分钟，含迎宾草本茶',
+    'bsc.incl1': '认证专家', 'bsc.incl2': '正宗藏式颂钵',
+    'bsc.incl3': '迎宾草本茶', 'bsc.incl4': '坐垫 · 靠垫 · 香薰',
+    'bsc.incl5': '干净洗手间 · 停车场 · 免费 WiFi',
+    'checkout.priceDetails': '价格明细', 'checkout.travelersWord': '旅客',
+    'checkout.subtotal': '小计', 'checkout.taxIncluded': '含税费',
+    'checkout.cardFee': '信用卡手续费 (3%)', 'checkout.grandTotal': '应付总金额',
+    'checkout.pay': '立即支付 →',
+    'checkout.termsNote': '确认即表示您同意我们的条款和 PDPA 隐私政策 · 收据将自动通过电子邮件发送',
+    'checkout.noFee': '免手续费', 'checkout.cardFeeShort': '+3% 手续费',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9748,6 +9779,17 @@ const i18n = {
     'agdp.next': '다음', 'agdp.select': '선택',
     'agdp.noPrograms': '선택한 날짜에 프로그램이 없습니다',
     'agdp.pickAnotherDay': '위에서 다른 날짜를 선택해주세요',
+    'bsc.title': '예약 요약', 'bsc.location': '위치', 'bsc.readMore': '더 보기 →',
+    'bsc.programDesc': '인증 전문가가 진행하는 티베트 사운드 배스 · 60분 · 환영 허브차 제공',
+    'bsc.incl1': '인증 전문가', 'bsc.incl2': '정통 티베트 싱잉볼',
+    'bsc.incl3': '환영 허브차', 'bsc.incl4': '매트 · 쿠션 · 아로마',
+    'bsc.incl5': '깨끗한 화장실 · 주차장 · 무료 WiFi',
+    'checkout.priceDetails': '가격 상세', 'checkout.travelersWord': '여행자',
+    'checkout.subtotal': '소계', 'checkout.taxIncluded': '세금 및 수수료 포함',
+    'checkout.cardFee': '신용카드 수수료 (3%)', 'checkout.grandTotal': '결제 총액',
+    'checkout.pay': '결제하기 →',
+    'checkout.termsNote': '확인 시 약관 및 PDPA 개인정보 보호정책에 동의하는 것입니다 · 영수증은 자동으로 이메일로 발송됩니다',
+    'checkout.noFee': '수수료 없음', 'checkout.cardFeeShort': '+3% 수수료',
   }
 };
 
@@ -15640,11 +15682,13 @@ function buildAgdpCollapsedCard(p) {
   const card = document.createElement('div');
   card.className = 'agdp-program-card agdp-clickable';
   card.onclick = () => expandAgdpProgram(p.id);
+  const origPrice = _resolveAgdpOriginalPrice(p);
+  const hasOrig = typeof origPrice === 'number' && origPrice > p.price;
   card.innerHTML =
     '<div class="agdp-collapsed-row">' +
       '<div class="agdp-collapsed-title">' + p.name + '</div>' +
       '<div class="agdp-collapsed-price">' +
-        '<div class="orig">' + fmt(p.originalPrice) + '</div>' +
+        (hasOrig ? '<div class="orig">' + fmt(origPrice) + '</div>' : '') +
         '<div class="final">' + fmt(p.price) + '</div>' +
       '</div>' +
       '<button class="agdp-select-btn" onclick="event.stopPropagation();expandAgdpProgram(' + p.id + ')">' + t('agdp.select', 'Select') + '</button>' +
@@ -15705,7 +15749,11 @@ function renderPartnerSidebar() {
 
   const guests = agdpState.guests || 1;
   const total = p.price * guests;
-  const origTotal = p.originalPrice * guests;
+  const _origPrice = _resolveAgdpOriginalPrice(p);
+  const _discPct = _resolveAgdpDiscountPct(p);
+  const _hasOrig = typeof _origPrice === 'number' && _origPrice > p.price;
+  const _hasDisc = typeof _discPct === 'number' && _discPct > 0;
+  const origTotal = _hasOrig ? _origPrice * guests : total;
   const bd = agdpState.bookingDate || TODAY;
 
   // Title
@@ -15736,14 +15784,14 @@ function renderPartnerSidebar() {
     priceLineEl.textContent = fmt(p.price) + ' × ' + guests;
   }
 
-  // Discount row (show only if discount > 0)
+  // Discount row (show only if discount > 0 or original price set)
   const discountRowEl = document.getElementById('psbDiscountRow');
   if (discountRowEl) {
-    if (p.discountPct > 0) {
+    if (_hasDisc || _hasOrig) {
       discountRowEl.style.display = '';
       discountRowEl.innerHTML =
-        '<span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">' + t('sb.save', 'SAVE') + ' ' + p.discountPct + '%</span>' +
-        '<span style="text-decoration:line-through;color:var(--muted);font-size:13px;">' + fmt(origTotal) + '</span>';
+        (_hasDisc ? '<span style="display:inline-block;padding:3px 8px;background:var(--coral);color:white;border-radius:4px;font-size:11px;font-weight:700;margin-right:8px;">' + t('sb.save', 'SAVE') + ' ' + _discPct + '%</span>' : '') +
+        (_hasOrig ? '<span style="text-decoration:line-through;color:var(--muted);font-size:13px;">' + fmt(origTotal) + '</span>' : '');
     } else {
       discountRowEl.style.display = 'none';
     }
