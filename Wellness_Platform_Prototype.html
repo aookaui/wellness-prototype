@@ -4930,8 +4930,8 @@ a { color: inherit; text-decoration: none; }
     <div class="confirm-hero">
       <div class="confirm-icon">✓</div>
       <h2 data-i18n="confirm.title">Your booking is confirmed!</h2>
-      <p>A confirmation email has been sent to <strong>sarah@example.com</strong> with all the details, your map link, and your specialist's contact info.</p>
-      <div class="confirm-ref">Ref: WLN-CM-2026-058391</div>
+      <p><span data-i18n="confirm.emailSent">A confirmation email has been sent to</span> <strong>sarah@example.com</strong></p>
+      <div class="confirm-ref"><span data-i18n="confirm.ref">Ref</span>: WLN-CM-2026-058391</div>
     </div>
 
     <div class="confirm-details">
@@ -4965,15 +4965,15 @@ a { color: inherit; text-decoration: none; }
     <!-- Live Driver Tracking (§6.2 + Phase 2) -->
     <div class="driver-tracking-card" id="driverTrackingCard">
       <div class="driver-tracking-head">
-        <h3>🚕 Your ride to the Sanctuary</h3>
-        <div class="driver-status-pill"><span class="driver-status-dot-w"></span>DRIVER ASSIGNED</div>
+        <h3>🚕 <span data-i18n="driver.title">Your ride to the Sanctuary</span></h3>
+        <div class="driver-status-pill"><span class="driver-status-dot-w"></span><span data-i18n="driver.assigned">DRIVER ASSIGNED</span></div>
       </div>
 
       <div class="driver-info-row">
         <div class="driver-photo"><img src="https://i.pravatar.cc/120?img=68" alt=""/></div>
         <div class="driver-info-main">
           <div class="driver-name">Somchai T.</div>
-          <div class="driver-rating">⭐ 4.97 · 1,847 trips · Speaks EN · TH</div>
+          <div class="driver-rating">⭐ 4.97 · 1,847 <span data-i18n="driver.trips">trips</span> · <span data-i18n="driver.speaks">Speaks</span> EN · TH</div>
         </div>
         <div class="driver-vehicle">
           <div class="vehicle-name">Toyota Yaris · White</div>
@@ -4983,22 +4983,22 @@ a { color: inherit; text-decoration: none; }
 
       <div class="driver-eta-grid">
         <div class="eta-cell">
-          <div class="label">Pickup</div>
+          <div class="label" data-i18n="driver.pickup">Pickup</div>
           <div class="value">13:30</div>
         </div>
         <div class="eta-cell">
-          <div class="label">Driver arrives</div>
-          <div class="value" style="color:var(--coral-dark);">in 4 min</div>
+          <div class="label" data-i18n="driver.arrives">Driver arrives</div>
+          <div class="value" style="color:var(--coral-dark);"><span data-i18n="driver.in">in</span> 4 <span data-i18n="driver.min">min</span></div>
         </div>
         <div class="eta-cell">
-          <div class="label">Fare locked</div>
+          <div class="label" data-i18n="driver.fare">Fare locked</div>
           <div class="value">฿220</div>
         </div>
       </div>
 
       <div class="driver-actions">
-        <button class="btn btn-primary">📞 Call driver</button>
-        <button class="btn btn-outline">↗ Open in Grab</button>
+        <button class="btn btn-primary"><span data-i18n="driver.call">📞 Call driver</span></button>
+        <button class="btn btn-outline"><span data-i18n="driver.openGrab">↗ Open in Grab</span></button>
       </div>
 
       <div class="webhook-note">
@@ -9361,6 +9361,12 @@ const i18n = {
     'checkout.pay': 'Pay now →',
     'checkout.termsNote': 'By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.',
     'checkout.noFee': 'No fee', 'checkout.cardFeeShort': '+3% fee',
+    'confirm.emailSent': 'A confirmation email has been sent to', 'confirm.ref': 'Ref',
+    'driver.title': 'Your ride to the Sanctuary', 'driver.assigned': 'DRIVER ASSIGNED',
+    'driver.trips': 'trips', 'driver.speaks': 'Speaks',
+    'driver.pickup': 'Pickup', 'driver.arrives': 'Driver arrives',
+    'driver.in': 'in', 'driver.min': 'min', 'driver.fare': 'Fare locked',
+    'driver.call': '📞 Call driver', 'driver.openGrab': '↗ Open in Grab',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9506,6 +9512,12 @@ const i18n = {
     'checkout.pay': 'ชำระเงิน →',
     'checkout.termsNote': 'การยืนยันถือว่ายอมรับเงื่อนไขและนโยบาย PDPA · ใบเสร็จจะส่งทางอีเมลอัตโนมัติ',
     'checkout.noFee': 'ไม่มีค่าธรรมเนียม', 'checkout.cardFeeShort': '+ค่าธรรมเนียม 3%',
+    'confirm.emailSent': 'อีเมลยืนยันถูกส่งไปที่', 'confirm.ref': 'รหัสอ้างอิง',
+    'driver.title': 'รถไปยังสถานที่', 'driver.assigned': 'มีคนขับแล้ว',
+    'driver.trips': 'เที่ยว', 'driver.speaks': 'พูด',
+    'driver.pickup': 'รับ', 'driver.arrives': 'คนขับมาถึง',
+    'driver.in': 'ใน', 'driver.min': 'นาที', 'driver.fare': 'ค่าโดยสารคงที่',
+    'driver.call': '📞 โทรหาคนขับ', 'driver.openGrab': '↗ เปิดใน Grab',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9648,6 +9660,12 @@ const i18n = {
     'checkout.pay': '立即支付 →',
     'checkout.termsNote': '确认即表示您同意我们的条款和 PDPA 隐私政策 · 收据将自动通过电子邮件发送',
     'checkout.noFee': '免手续费', 'checkout.cardFeeShort': '+3% 手续费',
+    'confirm.emailSent': '确认邮件已发送至', 'confirm.ref': '订单号',
+    'driver.title': '前往场地的车辆', 'driver.assigned': '已分配司机',
+    'driver.trips': '次行程', 'driver.speaks': '语言',
+    'driver.pickup': '上车时间', 'driver.arrives': '司机到达',
+    'driver.in': '还有', 'driver.min': '分钟', 'driver.fare': '费用已锁定',
+    'driver.call': '📞 联系司机', 'driver.openGrab': '↗ 在 Grab 打开',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9790,6 +9808,12 @@ const i18n = {
     'checkout.pay': '결제하기 →',
     'checkout.termsNote': '확인 시 약관 및 PDPA 개인정보 보호정책에 동의하는 것입니다 · 영수증은 자동으로 이메일로 발송됩니다',
     'checkout.noFee': '수수료 없음', 'checkout.cardFeeShort': '+3% 수수료',
+    'confirm.emailSent': '확인 이메일이 발송되었습니다:', 'confirm.ref': '예약 번호',
+    'driver.title': '시설로 가는 차량', 'driver.assigned': '기사 배정 완료',
+    'driver.trips': '회 운행', 'driver.speaks': '사용 언어',
+    'driver.pickup': '픽업', 'driver.arrives': '기사 도착',
+    'driver.in': '약', 'driver.min': '분', 'driver.fare': '요금 고정',
+    'driver.call': '📞 기사에게 전화', 'driver.openGrab': '↗ Grab에서 열기',
   }
 };
 
