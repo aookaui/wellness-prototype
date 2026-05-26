@@ -6146,14 +6146,6 @@ a { color: inherit; text-decoration: none; }
 
       <!-- ===== PARTNERS ===== -->
       <div class="adm-page" data-adm-page="partners">
-        <div style="background:linear-gradient(135deg,#fff8f3,#ffeee5);border:1px solid #ffd9c5;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-          <span style="font-size:24px;">📝</span>
-          <div style="flex:1;min-width:200px;">
-            <strong>Partner Content CMS (§3.1):</strong>
-            <span style="font-size:13px;color:var(--text-soft);">คลิก "📝 เนื้อหา" ในแต่ละแถว เพื่อจัดการ Video · Photo Gallery · Storytelling (Multi-language)</span>
-          </div>
-          <button class="adm-btn primary" onclick="openPcms(1)">📝 ลองเปิด CMS</button>
-        </div>
         <div class="adm-filter-bar">
           <div class="adm-search-wrap"><input placeholder="ค้นหาพาร์ตเนอร์ ตามชื่อ ที่ตั้ง หมวดหมู่..."/></div>
           <select class="adm-filter-select"><option>ทุกจังหวัด</option><option>เชียงใหม่ (Pilot)</option><option>กรุงเทพฯ (เร็วๆ นี้)</option></select>
@@ -6173,9 +6165,7 @@ a { color: inherit; text-decoration: none; }
       <div class="adm-page" data-adm-page="programs">
         <div class="adm-filter-bar">
           <div class="adm-search-wrap"><input placeholder="ค้นหาโปรแกรม..."/></div>
-          <select class="adm-filter-select"><option>ทุกพาร์ตเนอร์</option></select>
-          <select class="adm-filter-select"><option>ทุกหมวดหมู่</option></select>
-          <select class="adm-filter-select"><option>ทุก Tier</option></select>
+          <select class="adm-filter-select" id="admProgramPartnerFilter" onchange="renderAdmPrograms()"><option value="">ทุกพาร์ตเนอร์</option></select>
           <button class="adm-btn primary adm-btn-spacer" onclick="admProgramAdd()">+ เพิ่มโปรแกรม</button>
         </div>
 
@@ -6473,8 +6463,7 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== PAYMENT GATEWAYS ===== -->
       <div class="adm-page" data-adm-page="payments">
         <div class="adm-filter-bar">
-          <div style="font-size:13px;color:var(--text-soft);">💳 ตั้งค่า Payment Provider · เพิ่ม Gateway ใหม่ได้โดยไม่ต้องแก้ Core</div>
-          <button class="adm-btn primary adm-btn-spacer" onclick="admAct('gateway','add','Gateway ใหม่')">+ เพิ่ม Gateway</button>
+          <div style="font-size:13px;color:var(--text-soft);">💳 ตั้งค่า Payment Provider</div>
         </div>
 
         <!-- Help banner: explains both toggles -->
@@ -6685,6 +6674,7 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== CERTIFICATIONS ===== -->
       <div class="adm-page" data-adm-page="certs">
         <div class="adm-filter-bar">
+          <div class="adm-search-wrap"><input placeholder="ค้นหาใบรับรอง / พาร์ตเนอร์ / หน่วยงานที่ออก..."/></div>
           <select class="adm-filter-select"><option>ทุกสถานะ</option><option>ยังใช้ได้</option><option>ใกล้หมดอายุ (&lt;90 วัน)</option><option>หมดอายุ</option></select>
           <button class="adm-btn secondary adm-btn-spacer" onclick="admAct('cert','export','ใบรับรอง')">⬇ Export</button>
         </div>
@@ -6780,8 +6770,7 @@ a { color: inherit; text-decoration: none; }
       <div class="adm-page" data-adm-page="specialists">
         <div class="adm-filter-bar">
           <div class="adm-search-wrap"><input placeholder="ค้นหาผู้เชี่ยวชาญ..."/></div>
-          <select class="adm-filter-select"><option>ทุกพาร์ตเนอร์</option></select>
-          <select class="adm-filter-select"><option>ทุกภาษา</option></select>
+          <select class="adm-filter-select" id="admSpecialistsPartnerFilter" onchange="filterAdmSpecialists()"><option value="">ทุกพาร์ตเนอร์</option></select>
         </div>
         <div class="adm-card">
           <table class="adm-table">
@@ -12424,7 +12413,6 @@ function renderAdmPartners() {
       <td>
         <span class="adm-table-act" onclick="admPartnerView(${p.id})">ดู</span>
         <span class="adm-table-act" onclick="admPartnerEdit(${p.id})">แก้ไข</span>
-        <span class="adm-table-act" onclick="openPcms(${p.id})" title="จัดการสื่อ &amp; Storytelling">📝 เนื้อหา</span>
         ${isPublished
           ? `<span class="adm-table-act muted" onclick="admPartnerUnpublish(${p.id})">ปิดเผยแพร่</span>`
           : `<span class="adm-table-act success" onclick="admPartnerPublish(${p.id})">เผยแพร่</span>`}
@@ -12508,11 +12496,64 @@ function admSwitchProgramsLang(tabEl, lang) {
   renderAdmPrograms();
 }
 
+function populateAdmSpecialistsPartnerFilter() {
+  const sel = document.getElementById('admSpecialistsPartnerFilter');
+  if (!sel) return;
+  const current = sel.value;
+  const rows = document.querySelectorAll('.adm-page[data-adm-page="specialists"] tbody tr');
+  const seen = new Set();
+  const names = [];
+  rows.forEach(tr => {
+    const partner = tr.cells[1]?.textContent.trim();
+    if (partner && !seen.has(partner)) {
+      seen.add(partner);
+      names.push(partner);
+    }
+  });
+  names.sort((a, b) => a.localeCompare(b, 'th'));
+  sel.innerHTML = '<option value="">ทุกพาร์ตเนอร์</option>' +
+    names.map(n => `<option value="${n.replace(/"/g, '&quot;')}"${n === current ? ' selected' : ''}>${n}</option>`).join('');
+}
+
+function filterAdmSpecialists() {
+  const sel = document.getElementById('admSpecialistsPartnerFilter');
+  const filter = sel ? sel.value : '';
+  const rows = document.querySelectorAll('.adm-page[data-adm-page="specialists"] tbody tr');
+  rows.forEach(tr => {
+    const partner = tr.cells[1]?.textContent.trim() || '';
+    tr.style.display = (!filter || partner === filter) ? '' : 'none';
+  });
+}
+
+function populateAdmProgramPartnerFilter() {
+  const sel = document.getElementById('admProgramPartnerFilter');
+  if (!sel) return;
+  const current = sel.value;
+  const seen = new Set();
+  const names = [];
+  admState.programs.forEach(p => {
+    if (p.partner && !seen.has(p.partner)) {
+      seen.add(p.partner);
+      names.push(p.partner);
+    }
+  });
+  names.sort((a, b) => a.localeCompare(b, 'th'));
+  sel.innerHTML = '<option value="">ทุกพาร์ตเนอร์</option>' +
+    names.map(n => `<option value="${n.replace(/"/g, '&quot;')}"${n === current ? ' selected' : ''}>${n}</option>`).join('');
+}
+
 function renderAdmPrograms() {
+  populateAdmProgramPartnerFilter();
   const tbody = document.getElementById('admProgramsBody');
   if (!tbody) return;
   const lang = admCurrentProgramsLang();
-  tbody.innerHTML = admState.programs.map(p => {
+  const partnerFilter = (document.getElementById('admProgramPartnerFilter') || {}).value || '';
+  const rows = admState.programs.filter(p => !partnerFilter || p.partner === partnerFilter);
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--muted);">ไม่พบโปรแกรมของพาร์ตเนอร์ที่เลือก</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(p => {
     const status = STATUS_PILLS[p.status] || `<span class="adm-pill muted">${p.status}</span>`;
     const isLive = p.status === 'live';
     const toggle = `<div class="toggle-switch${isLive ? ' on' : ''}" title="${isLive ? 'กำลังใช้งาน · คลิกเพื่อปิด' : 'ปิดอยู่ · คลิกเพื่อเปิด'}" onclick="admProgramToggle(${p.id})"></div>`;
@@ -12534,6 +12575,7 @@ function renderAdmPrograms() {
       <td>
         <span class="adm-table-act" onclick="admProgramView(${p.id})">ดู</span>
         <span class="adm-table-act" onclick="admProgramEdit(${p.id})">แก้ไข</span>
+        <span class="adm-table-act" onclick="openPcmsForProgram(${p.id})" title="จัดการรายละเอียดโปรแกรม &amp; ตารางเวลา">📝 เนื้อหา</span>
         <span class="adm-table-act danger" onclick="admProgramDelete(${p.id})">ลบ</span>
       </td>
     </tr>`;
@@ -14322,6 +14364,34 @@ function openPcms(partnerId) {
 }
 function closePcms() { document.getElementById('pcmsModal').classList.remove('open'); }
 
+// Open PCMS scoped to the program's partner, auto-switch to Programs (indicators) tab,
+// and scroll to the target program card.
+function openPcmsForProgram(programId) {
+  const prog = admState.programs.find(p => String(p.id) === String(programId));
+  if (!prog) { showToast('ไม่พบโปรแกรม', 'error'); return; }
+  const needle = String(prog.partner || '').toLowerCase().trim();
+  const partner = admState.partners.find(x => {
+    const name = String(x.name || '').toLowerCase();
+    return needle && (name.includes(needle) || needle.includes(name));
+  });
+  if (!partner) { showToast(`ไม่พบ Partner "${prog.partner}"`, 'warn'); return; }
+  openPcms(partner.id);
+  // Switch to Programs tab (4th tab: video, photos, story, indicators, certs, specialists)
+  setTimeout(() => {
+    const tabs = document.querySelectorAll('#pcmsModal .pcms-tab');
+    if (tabs && tabs[3]) tabs[3].click();
+    // Scroll the matching program card into view (if it exists in this partner's PCMS)
+    setTimeout(() => {
+      const card = document.querySelector(`.pcms-program-card[data-program-id="${programId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.outline = '2px solid var(--primary)';
+        setTimeout(() => { card.style.outline = ''; }, 1600);
+      }
+    }, 80);
+  }, 50);
+}
+
 function pcmsTab(el, name) {
   document.querySelectorAll('.pcms-tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
@@ -15643,6 +15713,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAdmPartners();
   renderAdmPrograms();
   renderAdmBookings();
+  populateAdmSpecialistsPartnerFilter();
   populateCheckoutCountry();
   populateAdmUsersCountryFilter();
   renderAdminUsers();
