@@ -4724,7 +4724,7 @@ body.back-office #mobileLangSection { display: none !important; }
 
         <div class="checkout-step">
           <h3><span class="step-num">2</span> <span data-i18n="checkout.step.payment">Choose payment method</span></h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;" data-i18n="checkout.pay.note">PCI DSS compliant · End-to-end encrypted · Auto Tax Invoice issued after payment</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;" data-i18n="checkout.pay.note">End-to-end encrypted · Auto Tax Invoice issued after payment</p>
 
           <!-- Group: Thai Payment Methods -->
           <div class="payment-group">
@@ -4735,7 +4735,7 @@ body.back-office #mobileLangSection { display: none !important; }
             <div class="payment-list">
               <div class="payment-option selected" onclick="selectPayment(this, 'qr', 0)">
                 <div class="payment-icon">📱</div>
-                <div class="payment-name">QR Code / PromptPay <span style="font-size:11px;color:var(--muted);font-weight:500;">Most popular in TH</span></div>
+                <div class="payment-name">QR Code / PromptPay <span style="font-size:11px;color:var(--muted);font-weight:500;" data-i18n="checkout.popularTh">Most popular in TH</span></div>
                 <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'bank', 0)">
@@ -4785,12 +4785,12 @@ body.back-office #mobileLangSection { display: none !important; }
             <div class="payment-list">
               <div class="payment-option" onclick="selectPayment(this, 'alipay', 0)">
                 <div class="payment-icon" style="background:#1677ff;color:white;">支</div>
-                <div class="payment-name">Alipay <span style="font-size:11px;color:var(--muted);font-weight:500;">支付宝 · CNY recommended</span></div>
+                <div class="payment-name">Alipay <span style="font-size:11px;color:var(--muted);font-weight:500;">支付宝 · <span data-i18n="checkout.cnyRec">CNY recommended</span></span></div>
                 <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'wechat', 0)">
                 <div class="payment-icon" style="background:#07c160;color:white;">微</div>
-                <div class="payment-name">WeChat Pay <span style="font-size:11px;color:var(--muted);font-weight:500;">微信支付 · CNY recommended</span></div>
+                <div class="payment-name">WeChat Pay <span style="font-size:11px;color:var(--muted);font-weight:500;">微信支付 · <span data-i18n="checkout.cnyRec">CNY recommended</span></span></div>
                 <span class="payment-fee free" data-i18n="checkout.noFee">No fee</span>
               </div>
               <div class="payment-option" onclick="selectPayment(this, 'unionpay', 0)">
@@ -4804,14 +4804,14 @@ body.back-office #mobileLangSection { display: none !important; }
           <!-- Payment Detail Panel (expands based on selection) -->
           <div class="payment-detail-wrap show" id="paymentDetailWrap">
             <div class="payment-detail-panel" id="paymentDetailPanel">
-              <h5>📱 Scan QR with any Thai banking app</h5>
+              <h5 data-i18n="checkout.qr.title">📱 Scan QR with any Thai banking app</h5>
               <div class="qr-block">
                 <div class="qr-preview"></div>
                 <div class="qr-text">
                   <strong>PromptPay · Wellness Co., Ltd.</strong>
-                  Open your bank app → Scan QR → Confirm payment.<br/>
-                  Booking is reserved for 10 minutes while we wait for payment.
-                  <div class="qr-amount" id="qrAmount">Amount: ฿3,000</div>
+                  <span data-i18n="checkout.qr.steps">Open your bank app → Scan QR → Confirm payment.</span><br/>
+                  <span data-i18n="checkout.qr.reserved">Booking is reserved for 10 minutes while we wait for payment.</span>
+                  <div class="qr-amount" id="qrAmount"><span data-i18n="checkout.qr.amount">Amount</span>: ฿3,000</div>
                 </div>
               </div>
             </div>
@@ -4821,21 +4821,12 @@ body.back-office #mobileLangSection { display: none !important; }
           <div class="fee-alert" id="feeAlert">
             <div class="fee-alert-icon">⚠️</div>
             <div class="fee-alert-body">
-              <strong>3% card processing fee applies</strong>
-              Credit/Debit card payments include a 3% processing fee charged by the card issuer. Shown clearly before you confirm.
-              <div class="fee-breakdown" id="feeBreakdown">
-                <div class="fee-breakdown-row"><span>Program subtotal (2 × ฿1,390)</span><span>฿2,780</span></div>
-                <div class="fee-breakdown-row"><span>Transportation</span><span>฿220</span></div>
-                <div class="fee-breakdown-row"><span>Card fee (3% of ฿3,000)</span><span>+ ฿90</span></div>
-                <div class="fee-breakdown-row total"><span>You will be charged</span><span>฿3,090</span></div>
-              </div>
+              <strong data-i18n="checkout.fee.title">3% card processing fee applies</strong>
+              <span data-i18n="checkout.fee.desc">Credit/Debit card payments include a 3% processing fee charged by the card issuer. Shown clearly before you confirm.</span>
+              <div class="fee-breakdown" id="feeBreakdown"></div>
             </div>
           </div>
 
-          <div style="margin-top:18px;padding:14px 16px;background:var(--primary-light);border-radius:var(--radius);font-size:13px;color:var(--primary-dark);display:flex;align-items:center;gap:10px;">
-            <span style="font-size:20px;">🛡</span>
-            <span><strong>PCI DSS Compliant.</strong> End-to-end encryption. We never store full card details. A Tax Invoice (e-Receipt) is issued automatically after successful payment.</span>
-          </div>
         </div>
 
       </div>
@@ -8758,7 +8749,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <!-- Single-lang: Badge label -->
       <div>
         <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">🏷 ป้ายแสดงบนการ์ด <span style="font-size:10px;color:var(--muted);background:var(--bg);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">ใช้ร่วม</span></label>
-        <input type="text" id="programFormBadge" placeholder="เช่น ★ ตอบรับด่วน หรือ 💚 ยอดนิยม" maxlength="40" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
+        <input type="text" id="programFormBadge" placeholder="เช่น ★ ยอดนิยม หรือ 🌅 พิเศษเฉพาะวันหยุด" maxlength="40" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;"/>
         <div style="font-size:11px;color:var(--muted);margin-top:4px;">ใส่ emoji + ข้อความสั้นๆ ที่จะโชว์มุมการ์ดในหน้า Partner · เว้นว่าง = ไม่แสดงป้าย</div>
       </div>
 
@@ -8981,7 +8972,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <p class="footer-desc" data-i18n="footer.brand.desc">Asia's wellness marketplace. Curated retreats and certified specialists, starting from Chiang Mai.</p>
     </div>
     <div class="footer-bottom">
-      <div data-i18n="footer.copyright">© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand</div>
+      <div data-i18n="footer.copyright">© 2026 Wellness · PDPA Compliant · 🇹🇭 Operating in Thailand</div>
       <div class="footer-langs">
         <span onclick="setLang('en')">🇬🇧 English</span>
         <span onclick="setLang('th')">🇹🇭 ไทย</span>
@@ -9247,7 +9238,7 @@ const i18n = {
     'checkout.contact.email': 'Email', 'checkout.contact.mobile': 'Mobile (for LINE / WhatsApp reminder)',
     'checkout.contact.notiflang': 'Notification language',
     'checkout.contact.notifch': 'Notification',
-    'checkout.pay.note': 'PCI DSS compliant · End-to-end encrypted · Auto Tax Invoice issued after payment',
+    'checkout.pay.note': 'End-to-end encrypted · Auto Tax Invoice issued after payment',
     'checkout.pay.currency': '💱 Pay in your currency',
     'checkout.pay.thai': 'Thai Payment Methods',
     'checkout.pay.cards': 'Cards (Worldwide)',
@@ -9291,7 +9282,7 @@ const i18n = {
     'price.under1k': 'Under 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000+',
     'cert.award': 'Award winners', 'cert.health': 'Public Health Std.', 'cert.verified': 'Verified',
     'browse.clear': 'Clear filters',
-    'footer.copyright': '© 2026 Wellness · PDPA Compliant · PCI DSS · 🇹🇭 Operating in Thailand',
+    'footer.copyright': '© 2026 Wellness · PDPA Compliant · 🇹🇭 Operating in Thailand',
     'card.from': 'From', 'card.verifiedPartner': 'Verified Partner', 'card.programs': 'programs',
     'partner.back': '← Back to programs', 'partner.album': 'Photo album',
     'partner.reviews.unit': 'reviews', 'partner.minSessions': 'min sessions',
@@ -9322,6 +9313,39 @@ const i18n = {
     'checkout.pay': 'Pay now →',
     'checkout.termsNote': 'By confirming, you agree to our Terms & PDPA Privacy Policy. Receipt will be emailed automatically.',
     'checkout.noFee': 'No fee', 'checkout.cardFeeShort': '+3% fee',
+    'checkout.popularTh': 'Most popular in TH', 'checkout.cnyRec': 'CNY recommended',
+    'checkout.qr.title': '📱 Scan QR with any Thai banking app',
+    'checkout.qr.steps': 'Open your bank app → Scan QR → Confirm payment.',
+    'checkout.qr.reserved': 'Booking is reserved for 10 minutes while we wait for payment.',
+    'checkout.qr.amount': 'Amount',
+    'checkout.fee.title': '3% card processing fee applies',
+    'checkout.fee.desc': 'Credit/Debit card payments include a 3% processing fee charged by the card issuer. Shown clearly before you confirm.',
+    'checkout.fee.programSubtotal': 'Program subtotal',
+    'checkout.fee.cardProcessing': 'Card processing fee',
+    'checkout.fee.willCharge': 'You will be charged',
+    'checkout.pci': 'PCI DSS Compliant. End-to-end encryption. We never store full card details. A Tax Invoice (e-Receipt) is issued automatically after successful payment.',
+    'checkout.bank.title': '🏦 Transfer to our company account',
+    'checkout.bank.accName': 'Account name', 'checkout.bank.bank': 'Bank', 'checkout.bank.accNum': 'Account #',
+    'checkout.bank.branch': 'Branch', 'checkout.bank.amount': 'Amount', 'checkout.bank.ref': 'Reference',
+    'checkout.bank.copy': '📋 Copy',
+    'checkout.bank.uploadNote': '⏱ Upload slip within 24h to confirm. Booking auto-confirms on slip match.',
+    'checkout.wallet.title': '📱 Redirect to {name} app',
+    'checkout.wallet.desc': "After clicking Pay, you'll be redirected to the {name} app to confirm.",
+    'checkout.wallet.step1': 'Open {name} app and authenticate',
+    'checkout.wallet.step2': 'Confirm the amount',
+    'checkout.wallet.step3': "You'll be redirected back automatically",
+    'checkout.card.title': '💳 Enter card details',
+    'checkout.card.numberPh': 'Card number · 4242 4242 4242 4242',
+    'checkout.card.namePh': 'Cardholder name', 'checkout.card.accept': 'We accept:',
+    'checkout.alipay.title': '💙 Pay with Alipay 支付宝',
+    'checkout.alipay.desc': 'Scan with Alipay app or enter your phone number to receive a payment link.',
+    'checkout.alipay.recCurr': 'Recommended currency: CNY',
+    'checkout.alipay.tip': '💡 Tip: Switch currency to CNY above for the best Alipay experience.',
+    'checkout.wechat.title': '💚 Pay with WeChat Pay 微信支付',
+    'checkout.wechat.desc': 'Scan QR with WeChat or enter your WeChat ID.',
+    'checkout.unionpay.title': '🔴 Pay with UnionPay 银联',
+    'checkout.unionpay.desc': 'Enter your UnionPay card details on the secure UnionPay page.',
+    'checkout.payAction': 'Pay',
     'confirm.emailSent': 'A confirmation email has been sent to', 'confirm.ref': 'Ref',
     'driver.title': 'Your ride to the Sanctuary', 'driver.assigned': 'DRIVER ASSIGNED',
     'driver.trips': 'trips', 'driver.speaks': 'Speaks',
@@ -10142,7 +10166,7 @@ const i18n = {
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
     'mob.nav.title': 'นำทาง', 'mob.nav.home': 'หน้าแรก', 'mob.nav.browse': 'ค้นหาโปรแกรม',
-    'mob.nav.partners': 'พาร์ตเนอร์แนะนำ', 'mob.nav.admin': 'หลังบ้าน',
+    'mob.nav.partners': 'พาร์ตเนอร์แนะนำ', 'mob.nav.admin': 'Admin',
     'mob.lang.title': 'ภาษา · Language · 语言 · 언어',
     'mob.prov.title': 'จังหวัด', 'mob.from': 'เริ่มต้นที่', 'mob.book': 'จองเลย →',
     'hero.eyebrow': 'แพลตฟอร์ม Wellness · นำร่องที่เชียงใหม่',
@@ -10208,7 +10232,7 @@ const i18n = {
     'checkout.contact.email': 'อีเมล', 'checkout.contact.mobile': 'มือถือ (สำหรับ LINE / WhatsApp)',
     'checkout.contact.notiflang': 'ภาษาแจ้งเตือน',
     'checkout.contact.notifch': 'การแจ้งเตือน',
-    'checkout.pay.note': 'PCI DSS · เข้ารหัสปลายทาง · ใบกำกับภาษีอัตโนมัติ',
+    'checkout.pay.note': 'เข้ารหัสปลายทาง · ใบกำกับภาษีอัตโนมัติ',
     'checkout.pay.currency': '💱 ชำระด้วยสกุลเงินที่คุณต้องการ',
     'checkout.pay.thai': 'ช่องทางชำระเงินไทย',
     'checkout.pay.cards': 'บัตรเครดิต (ทั่วโลก)',
@@ -10245,14 +10269,14 @@ const i18n = {
     'partner.reviews': '💬 รีวิว',
     'partner.check': 'เช็กความว่าง →',
     'mod.modify': 'แก้ไข', 'mod.cancel': 'ยกเลิก',
-    'nav.admin': 'หลังบ้าน',
+    'nav.admin': 'Admin',
     'prov.cm': 'เชียงใหม่', 'prov.bkk': 'กรุงเทพฯ', 'prov.phuket': 'ภูเก็ต', 'prov.krabi': 'กระบี่',
     'prov.pilot': 'นำร่อง', 'prov.soon': 'เร็วๆ นี้',
     'where.cm': 'เชียงใหม่, ประเทศไทย', 'where.oldcity': 'เมืองเก่า', 'where.maerim': 'แม่ริม', 'where.doisuthep': 'ดอยสุเทพ',
     'price.under1k': 'ต่ำกว่า 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000+',
     'cert.award': 'ได้รับรางวัล', 'cert.health': 'มาตรฐานสาธารณสุข', 'cert.verified': 'ผ่านการตรวจสอบ',
     'browse.clear': 'ล้างตัวกรอง',
-    'footer.copyright': '© 2026 Wellness · เป็นไปตาม PDPA · PCI DSS · 🇹🇭 ดำเนินการในประเทศไทย',
+    'footer.copyright': '© 2026 Wellness · เป็นไปตาม PDPA · 🇹🇭 ดำเนินการในประเทศไทย',
     'card.from': 'เริ่มต้น', 'card.verifiedPartner': 'พาร์ตเนอร์ผ่านการตรวจสอบ', 'card.programs': 'โปรแกรม',
     'partner.back': '← กลับไปหน้าโปรแกรม', 'partner.album': 'อัลบั้มภาพ',
     'partner.reviews.unit': 'รีวิว', 'partner.minSessions': 'นาที ต่อเซสชั่น',
@@ -10283,6 +10307,39 @@ const i18n = {
     'checkout.pay': 'ชำระเงิน →',
     'checkout.termsNote': 'การยืนยันถือว่ายอมรับเงื่อนไขและนโยบาย PDPA · ใบเสร็จจะส่งทางอีเมลอัตโนมัติ',
     'checkout.noFee': 'ไม่มีค่าธรรมเนียม', 'checkout.cardFeeShort': '+ค่าธรรมเนียม 3%',
+    'checkout.popularTh': 'ยอดนิยมในไทย', 'checkout.cnyRec': 'แนะนำสกุล CNY',
+    'checkout.qr.title': '📱 สแกน QR ด้วยแอปธนาคารไทย',
+    'checkout.qr.steps': 'เปิดแอปธนาคาร → สแกน QR → ยืนยันการชำระเงิน',
+    'checkout.qr.reserved': 'ระบบจองค้างไว้ 10 นาที ระหว่างรอการชำระเงิน',
+    'checkout.qr.amount': 'ยอด',
+    'checkout.fee.title': 'มีค่าธรรมเนียมบัตร 3%',
+    'checkout.fee.desc': 'การชำระด้วยบัตรเครดิต/เดบิตจะถูกหักค่าธรรมเนียม 3% โดยผู้ออกบัตร · ระบบจะแสดงค่าธรรมเนียมให้เห็นชัดเจนก่อนยืนยัน',
+    'checkout.fee.programSubtotal': 'ยอดรวมโปรแกรม',
+    'checkout.fee.cardProcessing': 'ค่าธรรมเนียมบัตร',
+    'checkout.fee.willCharge': 'ยอดที่จะถูกเรียกเก็บ',
+    'checkout.pci': 'เป็นไปตามมาตรฐาน PCI DSS · เข้ารหัสปลายทาง · ไม่เก็บข้อมูลบัตรเต็มหมายเลข · ออกใบกำกับภาษี (e-Receipt) อัตโนมัติหลังชำระเงินสำเร็จ',
+    'checkout.bank.title': '🏦 โอนเข้าบัญชีบริษัท',
+    'checkout.bank.accName': 'ชื่อบัญชี', 'checkout.bank.bank': 'ธนาคาร', 'checkout.bank.accNum': 'เลขบัญชี',
+    'checkout.bank.branch': 'สาขา', 'checkout.bank.amount': 'ยอดโอน', 'checkout.bank.ref': 'หมายเลขอ้างอิง',
+    'checkout.bank.copy': '📋 คัดลอก',
+    'checkout.bank.uploadNote': '⏱ อัปโหลดสลิปภายใน 24 ชม. เพื่อยืนยัน · ระบบยืนยันอัตโนมัติเมื่อตรวจสลิปสำเร็จ',
+    'checkout.wallet.title': '📱 ไปยังแอป {name}',
+    'checkout.wallet.desc': 'หลังกด "ชำระเงิน" ระบบจะนำคุณไปยังแอป {name} เพื่อยืนยัน',
+    'checkout.wallet.step1': 'เปิดแอป {name} และยืนยันตัวตน',
+    'checkout.wallet.step2': 'ยืนยันยอดที่จะชำระ',
+    'checkout.wallet.step3': 'ระบบจะนำกลับมาที่หน้านี้อัตโนมัติ',
+    'checkout.card.title': '💳 กรอกข้อมูลบัตร',
+    'checkout.card.numberPh': 'หมายเลขบัตร · 4242 4242 4242 4242',
+    'checkout.card.namePh': 'ชื่อผู้ถือบัตร', 'checkout.card.accept': 'เรารับ:',
+    'checkout.alipay.title': '💙 ชำระด้วย Alipay 支付宝',
+    'checkout.alipay.desc': 'สแกนด้วยแอป Alipay หรือกรอกเบอร์โทรเพื่อรับลิงก์ชำระเงิน',
+    'checkout.alipay.recCurr': 'แนะนำสกุลเงิน: CNY',
+    'checkout.alipay.tip': '💡 เคล็ดลับ: เปลี่ยนสกุลเงินด้านบนเป็น CNY เพื่อประสบการณ์ Alipay ที่ดีที่สุด',
+    'checkout.wechat.title': '💚 ชำระด้วย WeChat Pay 微信支付',
+    'checkout.wechat.desc': 'สแกน QR ด้วย WeChat หรือกรอก WeChat ID ของคุณ',
+    'checkout.unionpay.title': '🔴 ชำระด้วย UnionPay 银联',
+    'checkout.unionpay.desc': 'กรอกข้อมูลบัตร UnionPay บนหน้าเว็บปลอดภัยของ UnionPay',
+    'checkout.payAction': 'ชำระเงิน',
     'confirm.emailSent': 'อีเมลยืนยันถูกส่งไปที่', 'confirm.ref': 'รหัสอ้างอิง',
     'driver.title': 'รถไปยังสถานที่', 'driver.assigned': 'มีคนขับแล้ว',
     'driver.trips': 'เที่ยว', 'driver.speaks': 'พูด',
@@ -11166,7 +11223,7 @@ const i18n = {
     'checkout.contact.email': '邮箱', 'checkout.contact.mobile': '手机 (LINE / WhatsApp 提醒)',
     'checkout.contact.notiflang': '通知语言',
     'checkout.contact.notifch': '通知',
-    'checkout.pay.note': 'PCI DSS 合规 · 端到端加密 · 支付后自动开发票',
+    'checkout.pay.note': '端到端加密 · 支付后自动开发票',
     'checkout.pay.currency': '💱 使用您的货币支付',
     'checkout.pay.thai': '泰国支付方式',
     'checkout.pay.cards': '信用卡 (全球)',
@@ -11210,7 +11267,7 @@ const i18n = {
     'price.under1k': '低于 1,000', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000 以上',
     'cert.award': '获奖商家', 'cert.health': '公共卫生标准', 'cert.verified': '已认证',
     'browse.clear': '清除筛选',
-    'footer.copyright': '© 2026 Wellness · 符合 PDPA · PCI DSS · 🇹🇭 在泰国运营',
+    'footer.copyright': '© 2026 Wellness · 符合 PDPA · 🇹🇭 在泰国运营',
     'card.from': '起价', 'card.verifiedPartner': '认证合作伙伴', 'card.programs': '个项目',
     'partner.back': '← 返回项目列表', 'partner.album': '相册',
     'partner.reviews.unit': '条评价', 'partner.minSessions': '分钟课程',
@@ -11241,6 +11298,39 @@ const i18n = {
     'checkout.pay': '立即支付 →',
     'checkout.termsNote': '确认即表示您同意我们的条款和 PDPA 隐私政策 · 收据将自动通过电子邮件发送',
     'checkout.noFee': '免手续费', 'checkout.cardFeeShort': '+3% 手续费',
+    'checkout.popularTh': '泰国最受欢迎', 'checkout.cnyRec': '推荐使用 CNY',
+    'checkout.qr.title': '📱 用任何泰国银行 App 扫码',
+    'checkout.qr.steps': '打开银行 App → 扫描 QR → 确认付款',
+    'checkout.qr.reserved': '等待付款期间，预订保留 10 分钟。',
+    'checkout.qr.amount': '金额',
+    'checkout.fee.title': '需收取 3% 信用卡手续费',
+    'checkout.fee.desc': '信用卡/借记卡支付需收取发卡机构的 3% 手续费。确认前会清楚显示。',
+    'checkout.fee.programSubtotal': '课程小计',
+    'checkout.fee.cardProcessing': '信用卡手续费',
+    'checkout.fee.willCharge': '您将被收取',
+    'checkout.pci': '符合 PCI DSS 标准 · 端到端加密 · 不存储完整卡号 · 付款成功后自动开具发票（e-Receipt）。',
+    'checkout.bank.title': '🏦 转账到公司账户',
+    'checkout.bank.accName': '账户名', 'checkout.bank.bank': '银行', 'checkout.bank.accNum': '账号',
+    'checkout.bank.branch': '支行', 'checkout.bank.amount': '金额', 'checkout.bank.ref': '参考号',
+    'checkout.bank.copy': '📋 复制',
+    'checkout.bank.uploadNote': '⏱ 24 小时内上传转账截图以确认 · 系统核对成功后自动确认。',
+    'checkout.wallet.title': '📱 跳转到 {name} 应用',
+    'checkout.wallet.desc': '点击付款后，您将被重定向到 {name} 应用以确认。',
+    'checkout.wallet.step1': '打开 {name} 应用并完成认证',
+    'checkout.wallet.step2': '确认支付金额',
+    'checkout.wallet.step3': '完成后将自动返回',
+    'checkout.card.title': '💳 输入卡片信息',
+    'checkout.card.numberPh': '卡号 · 4242 4242 4242 4242',
+    'checkout.card.namePh': '持卡人姓名', 'checkout.card.accept': '我们接受:',
+    'checkout.alipay.title': '💙 使用支付宝付款',
+    'checkout.alipay.desc': '使用支付宝 App 扫码或输入您的电话号码以接收支付链接。',
+    'checkout.alipay.recCurr': '推荐货币：CNY',
+    'checkout.alipay.tip': '💡 提示：将上方货币切换为 CNY 以获得最佳支付宝体验。',
+    'checkout.wechat.title': '💚 使用微信支付',
+    'checkout.wechat.desc': '用微信扫码或输入您的微信号。',
+    'checkout.unionpay.title': '🔴 使用银联付款',
+    'checkout.unionpay.desc': '在银联的安全页面输入您的银联卡信息。',
+    'checkout.payAction': '支付',
     'confirm.emailSent': '确认邮件已发送至', 'confirm.ref': '订单号',
     'driver.title': '前往场地的车辆', 'driver.assigned': '已分配司机',
     'driver.trips': '次行程', 'driver.speaks': '语言',
@@ -11585,7 +11675,7 @@ const i18n = {
     'checkout.contact.email': '이메일', 'checkout.contact.mobile': '휴대폰 (LINE / WhatsApp 알림)',
     'checkout.contact.notiflang': '알림 언어',
     'checkout.contact.notifch': '알림',
-    'checkout.pay.note': 'PCI DSS 준수 · 종단간 암호화 · 결제 후 세금계산서 자동 발급',
+    'checkout.pay.note': '종단간 암호화 · 결제 후 세금계산서 자동 발급',
     'checkout.pay.currency': '💱 원하는 통화로 결제',
     'checkout.pay.thai': '태국 결제 수단',
     'checkout.pay.cards': '카드 (전세계)',
@@ -11629,7 +11719,7 @@ const i18n = {
     'price.under1k': '1,000 미만', 'price.1k3k': '1,000 – 3,000', 'price.3k6k': '3,000 – 6,000', 'price.6kplus': '6,000 이상',
     'cert.award': '수상 업체', 'cert.health': '공중보건 표준', 'cert.verified': '인증 완료',
     'browse.clear': '필터 초기화',
-    'footer.copyright': '© 2026 Wellness · PDPA 준수 · PCI DSS · 🇹🇭 태국 운영',
+    'footer.copyright': '© 2026 Wellness · PDPA 준수 · 🇹🇭 태국 운영',
     'card.from': '시작가', 'card.verifiedPartner': '인증 파트너', 'card.programs': '개 프로그램',
     'partner.back': '← 프로그램 목록으로', 'partner.album': '사진 앨범',
     'partner.reviews.unit': '개 리뷰', 'partner.minSessions': '분 세션',
@@ -11660,6 +11750,39 @@ const i18n = {
     'checkout.pay': '결제하기 →',
     'checkout.termsNote': '확인 시 약관 및 PDPA 개인정보 보호정책에 동의하는 것입니다 · 영수증은 자동으로 이메일로 발송됩니다',
     'checkout.noFee': '수수료 없음', 'checkout.cardFeeShort': '+3% 수수료',
+    'checkout.popularTh': '태국 인기 결제', 'checkout.cnyRec': 'CNY 권장',
+    'checkout.qr.title': '📱 태국 은행 앱으로 QR 스캔',
+    'checkout.qr.steps': '은행 앱 열기 → QR 스캔 → 결제 확인',
+    'checkout.qr.reserved': '결제 대기 동안 예약은 10분 동안 유지됩니다.',
+    'checkout.qr.amount': '금액',
+    'checkout.fee.title': '3% 카드 수수료 적용',
+    'checkout.fee.desc': '신용/체크카드 결제 시 카드사로부터 3% 수수료가 부과됩니다. 확인 전에 명확히 표시됩니다.',
+    'checkout.fee.programSubtotal': '프로그램 소계',
+    'checkout.fee.cardProcessing': '카드 처리 수수료',
+    'checkout.fee.willCharge': '결제될 금액',
+    'checkout.pci': 'PCI DSS 준수 · 종단간 암호화 · 카드 정보 미저장 · 결제 완료 후 세금 계산서(e-Receipt) 자동 발행',
+    'checkout.bank.title': '🏦 회사 계좌로 이체',
+    'checkout.bank.accName': '계좌명', 'checkout.bank.bank': '은행', 'checkout.bank.accNum': '계좌번호',
+    'checkout.bank.branch': '지점', 'checkout.bank.amount': '금액', 'checkout.bank.ref': '참조번호',
+    'checkout.bank.copy': '📋 복사',
+    'checkout.bank.uploadNote': '⏱ 확인을 위해 24시간 내에 영수증 업로드 · 영수증 일치 시 자동 확인됩니다.',
+    'checkout.wallet.title': '📱 {name} 앱으로 이동',
+    'checkout.wallet.desc': '결제 클릭 후 {name} 앱으로 이동하여 확인합니다.',
+    'checkout.wallet.step1': '{name} 앱 열기 및 인증',
+    'checkout.wallet.step2': '결제 금액 확인',
+    'checkout.wallet.step3': '자동으로 돌아옵니다',
+    'checkout.card.title': '💳 카드 정보 입력',
+    'checkout.card.numberPh': '카드 번호 · 4242 4242 4242 4242',
+    'checkout.card.namePh': '카드 소지자명', 'checkout.card.accept': '지원 카드:',
+    'checkout.alipay.title': '💙 Alipay 支付宝 결제',
+    'checkout.alipay.desc': 'Alipay 앱으로 QR 스캔 또는 전화번호로 결제 링크 받기.',
+    'checkout.alipay.recCurr': '권장 통화: CNY',
+    'checkout.alipay.tip': '💡 팁: 최상의 Alipay 경험을 위해 상단 통화를 CNY로 전환하세요.',
+    'checkout.wechat.title': '💚 WeChat Pay 微信支付 결제',
+    'checkout.wechat.desc': 'WeChat으로 QR 스캔하거나 WeChat ID 입력.',
+    'checkout.unionpay.title': '🔴 UnionPay 银联 결제',
+    'checkout.unionpay.desc': 'UnionPay 보안 페이지에서 카드 정보를 입력하세요.',
+    'checkout.payAction': '결제',
     'confirm.emailSent': '확인 이메일이 발송되었습니다:', 'confirm.ref': '예약 번호',
     'driver.title': '시설로 가는 차량', 'driver.assigned': '기사 배정 완료',
     'driver.trips': '회 운행', 'driver.speaks': '사용 언어',
@@ -12421,6 +12544,15 @@ registerI18nRerender(() => {
   }
 });
 
+// Re-render checkout payment detail panel + totals when language changes
+registerI18nRerender(() => {
+  if (state.page !== 'checkout') return;
+  if (state.selectedPayment && state.selectedPayment.id) {
+    renderPaymentDetail(state.selectedPayment.id);
+  }
+  if (typeof updateCheckoutTotal === 'function') updateCheckoutTotal();
+});
+
 function switchEmailTab(el, kind) {
   document.querySelectorAll('.email-tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
@@ -12476,50 +12608,53 @@ function renderPaymentDetail(id) {
   let html = '';
   const total = Math.round(state.selectedTier.price * state.guests);
   const totalDisplay = fmt(total);
+  const amountLabel = t('checkout.qr.amount', 'Amount');
   if (id === 'qr') {
-    html = `<h5>📱 Scan QR with any Thai banking app</h5>
+    html = `<h5>${t('checkout.qr.title','📱 Scan QR with any Thai banking app')}</h5>
       <div class="qr-block">
         <div class="qr-preview"></div>
         <div class="qr-text">
           <strong>PromptPay · Wellness Co., Ltd.</strong>
-          Open your bank app → Scan QR → Confirm payment.<br/>
-          Booking is reserved for 10 minutes while we wait for payment.
-          <div class="qr-amount">Amount: ${totalDisplay}</div>
+          ${t('checkout.qr.steps','Open your bank app → Scan QR → Confirm payment.')}<br/>
+          ${t('checkout.qr.reserved','Booking is reserved for 10 minutes while we wait for payment.')}
+          <div class="qr-amount">${amountLabel}: ${totalDisplay}</div>
         </div>
       </div>`;
   } else if (id === 'bank') {
-    html = `<h5>🏦 Transfer to our company account</h5>
+    html = `<h5>${t('checkout.bank.title','🏦 Transfer to our company account')}</h5>
       <dl class="bank-details">
-        <dt>Account name</dt><dd>Wellness Co., Ltd.</dd>
-        <dt>Bank</dt><dd>Kasikornbank (KBank)</dd>
-        <dt>Account #</dt><dd>123-4-56789-0 <span class="bank-copy-btn">📋 Copy</span></dd>
-        <dt>Branch</dt><dd>Nimmanhaemin, Chiang Mai</dd>
-        <dt>Amount</dt><dd>${totalDisplay}</dd>
-        <dt>Reference</dt><dd>WLN-CM-2026-058391</dd>
+        <dt>${t('checkout.bank.accName','Account name')}</dt><dd>Wellness Co., Ltd.</dd>
+        <dt>${t('checkout.bank.bank','Bank')}</dt><dd>Kasikornbank (KBank)</dd>
+        <dt>${t('checkout.bank.accNum','Account #')}</dt><dd>123-4-56789-0 <span class="bank-copy-btn">${t('checkout.bank.copy','📋 Copy')}</span></dd>
+        <dt>${t('checkout.bank.branch','Branch')}</dt><dd>Nimmanhaemin, Chiang Mai</dd>
+        <dt>${t('checkout.bank.amount','Amount')}</dt><dd>${totalDisplay}</dd>
+        <dt>${t('checkout.bank.ref','Reference')}</dt><dd>WLN-CM-2026-058391</dd>
       </dl>
-      <div style="margin-top:10px;font-size:12px;color:var(--text-soft);">⏱ Upload slip within 24h to confirm. Booking auto-confirms on slip match.</div>`;
+      <div style="margin-top:10px;font-size:12px;color:var(--text-soft);">${t('checkout.bank.uploadNote','⏱ Upload slip within 24h to confirm. Booking auto-confirms on slip match.')}</div>`;
   } else if (id === 'truemoney' || id === 'rabbit' || id === 'shopee') {
     const wallets = { truemoney: 'TrueMoney Wallet', rabbit: 'Rabbit LINE Pay', shopee: 'ShopeePay' };
-    html = `<h5>📱 Redirect to ${wallets[id]} app</h5>
+    const name = wallets[id];
+    const fillName = (key, fb) => t(key, fb).replace(/\{name\}/g, name);
+    html = `<h5>${fillName('checkout.wallet.title','📱 Redirect to {name} app')}</h5>
       <div style="font-size:13px;color:var(--text-soft);">
-        After clicking Pay, you'll be redirected to the ${wallets[id]} app to confirm.
+        ${fillName('checkout.wallet.desc',"After clicking Pay, you'll be redirected to the {name} app to confirm.")}
         <ul style="margin:10px 0 0 18px;font-size:13px;line-height:1.7;">
-          <li>Open ${wallets[id]} app and authenticate</li>
-          <li>Confirm the amount: <strong>${totalDisplay}</strong></li>
-          <li>You'll be redirected back automatically</li>
+          <li>${fillName('checkout.wallet.step1','Open {name} app and authenticate')}</li>
+          <li>${t('checkout.wallet.step2','Confirm the amount')}: <strong>${totalDisplay}</strong></li>
+          <li>${t('checkout.wallet.step3',"You'll be redirected back automatically")}</li>
         </ul>
       </div>`;
   } else if (id === 'card') {
-    html = `<h5>💳 Enter card details</h5>
+    html = `<h5>${t('checkout.card.title','💳 Enter card details')}</h5>
       <div class="card-form">
-        <input class="card-input" placeholder="Card number · 4242 4242 4242 4242"/>
+        <input class="card-input" placeholder="${t('checkout.card.numberPh','Card number · 4242 4242 4242 4242')}"/>
         <div class="card-form-row">
-          <input class="card-input" placeholder="Cardholder name"/>
+          <input class="card-input" placeholder="${t('checkout.card.namePh','Cardholder name')}"/>
           <input class="card-input" placeholder="MM/YY"/>
           <input class="card-input" placeholder="CVV"/>
         </div>
         <div class="card-brands">
-          We accept:
+          ${t('checkout.card.accept','We accept:')}
           <span class="card-brand-chip">VISA</span>
           <span class="card-brand-chip">MC</span>
           <span class="card-brand-chip">AMEX</span>
@@ -12529,25 +12664,25 @@ function renderPaymentDetail(id) {
         </div>
       </div>`;
   } else if (id === 'alipay') {
-    html = `<h5>💙 Pay with Alipay 支付宝</h5>
+    html = `<h5>${t('checkout.alipay.title','💙 Pay with Alipay 支付宝')}</h5>
       <div style="font-size:13px;color:var(--text-soft);">
-        Scan with Alipay app or enter your phone number to receive a payment link.<br/>
-        Amount: <strong>${totalDisplay}</strong> · Recommended currency: CNY
+        ${t('checkout.alipay.desc','Scan with Alipay app or enter your phone number to receive a payment link.')}<br/>
+        ${amountLabel}: <strong>${totalDisplay}</strong> · ${t('checkout.alipay.recCurr','Recommended currency: CNY')}
         <div style="margin-top:10px;padding:10px 14px;background:white;border-radius:8px;font-size:12px;">
-          💡 Tip: Switch currency to <strong>CNY</strong> above for the best Alipay experience.
+          ${t('checkout.alipay.tip','💡 Tip: Switch currency to CNY above for the best Alipay experience.')}
         </div>
       </div>`;
   } else if (id === 'wechat') {
-    html = `<h5>💚 Pay with WeChat Pay 微信支付</h5>
+    html = `<h5>${t('checkout.wechat.title','💚 Pay with WeChat Pay 微信支付')}</h5>
       <div style="font-size:13px;color:var(--text-soft);">
-        Scan QR with WeChat or enter your WeChat ID.<br/>
-        Amount: <strong>${totalDisplay}</strong> · Recommended currency: CNY
+        ${t('checkout.wechat.desc','Scan QR with WeChat or enter your WeChat ID.')}<br/>
+        ${amountLabel}: <strong>${totalDisplay}</strong> · ${t('checkout.alipay.recCurr','Recommended currency: CNY')}
       </div>`;
   } else if (id === 'unionpay') {
-    html = `<h5>🔴 Pay with UnionPay 银联</h5>
+    html = `<h5>${t('checkout.unionpay.title','🔴 Pay with UnionPay 银联')}</h5>
       <div style="font-size:13px;color:var(--text-soft);">
-        Enter your UnionPay card details on the secure UnionPay page.<br/>
-        Amount: <strong>${totalDisplay}</strong>
+        ${t('checkout.unionpay.desc','Enter your UnionPay card details on the secure UnionPay page.')}<br/>
+        ${amountLabel}: <strong>${totalDisplay}</strong>
       </div>`;
   }
   panel.innerHTML = html;
@@ -12703,9 +12838,9 @@ function updateCheckoutTotal() {
       feeAlert.classList.add('show');
       const fb = document.getElementById('feeBreakdown');
       if (fb) fb.innerHTML = `
-        <div class="fee-breakdown-row"><span>Program subtotal (${state.guests} × ${fmt(state.selectedTier.price)})</span><span>${fmt(subtotal)}</span></div>
-        <div class="fee-breakdown-row"><span>Card processing fee (3% of ${fmt(subtotal)})</span><span>+ ${fmt(cardFee)}</span></div>
-        <div class="fee-breakdown-row total"><span>You will be charged</span><span>${fmt(total)}</span></div>`;
+        <div class="fee-breakdown-row"><span>${t('checkout.fee.programSubtotal','Program subtotal')} (${state.guests} × ${fmt(state.selectedTier.price)})</span><span>${fmt(subtotal)}</span></div>
+        <div class="fee-breakdown-row"><span>${t('checkout.fee.cardProcessing','Card processing fee')} (3% × ${fmt(subtotal)})</span><span>+ ${fmt(cardFee)}</span></div>
+        <div class="fee-breakdown-row total"><span>${t('checkout.fee.willCharge','You will be charged')}</span><span>${fmt(total)}</span></div>`;
     }
   } else {
     if (feeRow) feeRow.style.display = 'none';
@@ -12718,11 +12853,11 @@ function updateCheckoutTotal() {
   const origEl = document.getElementById('checkoutOrigPrice');
   if (origEl) origEl.textContent = fmt(Math.round(subtotal * 1.111));
   const payBtn = document.getElementById('payBtn');
-  if (payBtn) payBtn.textContent = `ชำระเงิน ${fmt(total)} →`;
+  if (payBtn) payBtn.textContent = `${t('checkout.payAction','Pay')} ${fmt(total)} →`;
 
   // Update QR amount if visible
   const qrAmountEl = document.querySelector('#paymentDetailPanel .qr-amount');
-  if (qrAmountEl) qrAmountEl.textContent = `Amount: ${fmt(total)}`;
+  if (qrAmountEl) qrAmountEl.textContent = `${t('checkout.qr.amount','Amount')}: ${fmt(total)}`;
 }
 
 function confirmBooking() {
@@ -17483,7 +17618,7 @@ const AGDP_PROGRAMS = [
     discountPct: 10,
     times: ['10:00', '14:00', '16:00', '18:30'],
     schedule: ['sun','mon','tue','wed','thu','fri','sat'],
-    badge: '★ ตอบรับด่วน',
+    badge: '★ ยอดนิยม',
   },
   {
     id: 102,
