@@ -3788,7 +3788,7 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 4px;
 }
 .agdp-date-cell {
-  flex: 0 0 auto;
+  flex: 1 1 64px;
   min-width: 64px;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -6150,15 +6150,15 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== PARTNERS ===== -->
       <div class="adm-page" data-adm-page="partners">
         <div class="adm-filter-bar">
-          <div class="adm-search-wrap"><input placeholder="ค้นหาพาร์ตเนอร์ ตามชื่อ ที่ตั้ง หมวดหมู่..."/></div>
-          <select class="adm-filter-select"><option>ทุกจังหวัด</option><option>เชียงใหม่ (Pilot)</option><option>กรุงเทพฯ (เร็วๆ นี้)</option></select>
-          <select class="adm-filter-select"><option>ทุกสถานะ</option><option>ใช้งาน</option><option>รอดำเนินการ</option></select>
-          <select class="adm-filter-select"><option>ทุกหมวดหมู่</option><option>เซาด์บาธ</option><option>โยคะ</option><option>สปา</option></select>
-          <button class="adm-btn primary adm-btn-spacer" onclick="admPartnerAdd()">+ เพิ่มพาร์ตเนอร์</button>
+          <div class="adm-search-wrap"><input placeholder="Search partners by name, location, category..." data-i18n-attr="placeholder" data-i18n-key="adm.p.search"/></div>
+          <select class="adm-filter-select"><option data-i18n="adm.f.allProvinces">All provinces</option><option data-i18n="adm.f.cmPilot">Chiang Mai (Pilot)</option><option data-i18n="adm.f.bkkSoon">Bangkok (Soon)</option></select>
+          <select class="adm-filter-select"><option data-i18n="adm.f.allStatus">All status</option><option data-i18n="adm.f.active">Active</option><option data-i18n="adm.f.pending">Pending</option></select>
+          <select class="adm-filter-select"><option data-i18n="adm.f.allCategories">All categories</option><option data-i18n="cat.sound">Sound Bath</option><option data-i18n="cat.yoga">Yoga</option><option data-i18n="cat.spa">Spa</option></select>
+          <button class="adm-btn primary adm-btn-spacer" onclick="admPartnerAdd()"><span data-i18n="adm.p.add">+ Add partner</span></button>
         </div>
         <div class="adm-card">
           <table class="adm-table">
-            <thead><tr><th>พาร์ตเนอร์</th><th>หมวดหมู่</th><th>จังหวัด</th><th>โปรแกรม</th><th>คะแนน</th><th>ใบรับรอง</th><th>สถานะ</th><th>การจัดการ</th></tr></thead>
+            <thead><tr><th data-i18n="adm.p.col.partner">Partner</th><th data-i18n="adm.p.col.category">Category</th><th data-i18n="adm.p.col.province">Province</th><th data-i18n="adm.p.col.programs">Programs</th><th data-i18n="adm.p.col.rating">Rating</th><th data-i18n="adm.p.col.certs">Certs</th><th data-i18n="adm.p.col.status">Status</th><th data-i18n="adm.p.col.actions">Actions</th></tr></thead>
             <tbody id="admPartnersBody"></tbody>
           </table>
         </div>
@@ -6167,9 +6167,9 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== PROGRAMS ===== -->
       <div class="adm-page" data-adm-page="programs">
         <div class="adm-filter-bar">
-          <div class="adm-search-wrap"><input placeholder="ค้นหาโปรแกรม..."/></div>
-          <select class="adm-filter-select" id="admProgramPartnerFilter" onchange="renderAdmPrograms()"><option value="">ทุกพาร์ตเนอร์</option></select>
-          <button class="adm-btn primary adm-btn-spacer" onclick="admProgramAdd()">+ เพิ่มโปรแกรม</button>
+          <div class="adm-search-wrap"><input placeholder="Search programs..." data-i18n-attr="placeholder" data-i18n-key="adm.pr.search"/></div>
+          <select class="adm-filter-select" id="admProgramPartnerFilter" onchange="renderAdmPrograms()"><option value="" data-i18n="adm.pr.allPartners">All partners</option></select>
+          <button class="adm-btn primary adm-btn-spacer" onclick="admProgramAdd()"><span data-i18n="adm.pr.add">+ Add program</span></button>
         </div>
 
         <!-- Language switcher for the programs table -->
@@ -6178,12 +6178,12 @@ a { color: inherit; text-decoration: none; }
           <div class="story-tab" data-adm-prog-lang="th" onclick="admSwitchProgramsLang(this,'th')">🇹🇭 ไทย <span class="cms-flag">CMS</span></div>
           <div class="story-tab" data-adm-prog-lang="zh" onclick="admSwitchProgramsLang(this,'zh')">🇨🇳 中文 <span class="cms-flag">CMS</span></div>
           <div class="story-tab" data-adm-prog-lang="ko" onclick="admSwitchProgramsLang(this,'ko')">🇰🇷 한국어 <span class="cms-flag" style="background:#fff6d8;color:#8a6d1e;">DRAFT</span></div>
-          <span style="margin-left:auto;font-size:11px;color:var(--muted);align-self:center;">🌐 ชื่อโปรแกรมแสดงตามภาษาที่เลือก · ภาษาที่ไม่มีจะ fallback เป็น EN</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--muted);align-self:center;" data-i18n="adm.pr.langHint">🌐 Program names show in the selected language · Missing translations fall back to EN</span>
         </div>
 
         <div class="adm-card">
           <table class="adm-table">
-            <thead><tr><th>โปรแกรม</th><th>พาร์ตเนอร์</th><th>Tier ที่เปิด</th><th>ราคา (บาท)</th><th>การจอง · 30 วัน</th><th>เปิด/ปิด</th><th>สถานะ</th><th>การจัดการ</th></tr></thead>
+            <thead><tr><th data-i18n="adm.pr.col.program">Program</th><th data-i18n="adm.pr.col.partner">Partner</th><th data-i18n="adm.pr.col.tiers">Tiers</th><th data-i18n="adm.pr.col.price">Price (THB)</th><th data-i18n="adm.pr.col.bookings">Bookings · 30d</th><th data-i18n="adm.pr.col.toggle">On/Off</th><th data-i18n="adm.pr.col.status">Status</th><th data-i18n="adm.pr.col.actions">Actions</th></tr></thead>
             <tbody id="admProgramsBody" data-adm-prog-lang="en"></tbody>
           </table>
         </div>
@@ -9397,6 +9397,31 @@ const i18n = {
     'adm.chart.bookings7d': 'Bookings · Last 7 days', 'adm.chart.viewReport': 'View report →',
     'adm.dash.topPartners': 'Top Partners · This month',
     'adm.dash.recentActivity': 'Recent Activity', 'adm.dash.viewLive': 'View live →',
+    'adm.p.search': 'Search partners by name, location, category...',
+    'adm.p.add': '+ Add partner',
+    'adm.f.allProvinces': 'All provinces', 'adm.f.cmPilot': 'Chiang Mai (Pilot)',
+    'adm.f.bkkSoon': 'Bangkok (Soon)',
+    'adm.f.allStatus': 'All status', 'adm.f.active': 'Active', 'adm.f.pending': 'Pending',
+    'adm.f.allCategories': 'All categories',
+    'adm.p.col.partner': 'Partner', 'adm.p.col.category': 'Category',
+    'adm.p.col.province': 'Province', 'adm.p.col.programs': 'Programs',
+    'adm.p.col.rating': 'Rating', 'adm.p.col.certs': 'Certs',
+    'adm.p.col.status': 'Status', 'adm.p.col.actions': 'Actions',
+    'adm.pr.search': 'Search programs...', 'adm.pr.allPartners': 'All partners',
+    'adm.pr.add': '+ Add program',
+    'adm.pr.langHint': '🌐 Program names show in the selected language · Missing translations fall back to EN',
+    'adm.pr.col.program': 'Program', 'adm.pr.col.partner': 'Partner',
+    'adm.pr.col.tiers': 'Tiers', 'adm.pr.col.price': 'Price (THB)',
+    'adm.pr.col.bookings': 'Bookings · 30d', 'adm.pr.col.toggle': 'On/Off',
+    'adm.pr.col.status': 'Status', 'adm.pr.col.actions': 'Actions',
+    'adm.act.view': 'View', 'adm.act.edit': 'Edit',
+    'adm.act.publish': 'Publish', 'adm.act.unpublish': 'Unpublish', 'adm.act.delete': 'Delete',
+    'adm.act.content': 'Content', 'adm.act.contentTitle': 'Manage program details & schedule',
+    'pill.active': 'Active', 'pill.pendingCert': 'Pending cert', 'pill.disabled': 'Disabled',
+    'pill.draft': 'Draft',
+    'pill.confirmed': 'Confirmed', 'pill.pendingPay': 'Pending payment',
+    'pill.completed': 'Completed', 'pill.cancelled': 'Cancelled · Refunded',
+    'pill.noshow': 'No-show',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9578,6 +9603,31 @@ const i18n = {
     'adm.chart.bookings7d': 'การจอง · 7 วันล่าสุด', 'adm.chart.viewReport': 'ดูรายงาน →',
     'adm.dash.topPartners': 'พาร์ตเนอร์ยอดเยี่ยม · เดือนนี้',
     'adm.dash.recentActivity': 'กิจกรรมล่าสุด', 'adm.dash.viewLive': 'ดูสด →',
+    'adm.p.search': 'ค้นหาพาร์ตเนอร์ ตามชื่อ ที่ตั้ง หมวดหมู่...',
+    'adm.p.add': '+ เพิ่มพาร์ตเนอร์',
+    'adm.f.allProvinces': 'ทุกจังหวัด', 'adm.f.cmPilot': 'เชียงใหม่ (Pilot)',
+    'adm.f.bkkSoon': 'กรุงเทพฯ (เร็วๆ นี้)',
+    'adm.f.allStatus': 'ทุกสถานะ', 'adm.f.active': 'ใช้งาน', 'adm.f.pending': 'รอดำเนินการ',
+    'adm.f.allCategories': 'ทุกหมวดหมู่',
+    'adm.p.col.partner': 'พาร์ตเนอร์', 'adm.p.col.category': 'หมวดหมู่',
+    'adm.p.col.province': 'จังหวัด', 'adm.p.col.programs': 'โปรแกรม',
+    'adm.p.col.rating': 'คะแนน', 'adm.p.col.certs': 'ใบรับรอง',
+    'adm.p.col.status': 'สถานะ', 'adm.p.col.actions': 'การจัดการ',
+    'adm.pr.search': 'ค้นหาโปรแกรม...', 'adm.pr.allPartners': 'ทุกพาร์ตเนอร์',
+    'adm.pr.add': '+ เพิ่มโปรแกรม',
+    'adm.pr.langHint': '🌐 ชื่อโปรแกรมแสดงตามภาษาที่เลือก · ภาษาที่ไม่มีจะ fallback เป็น EN',
+    'adm.pr.col.program': 'โปรแกรม', 'adm.pr.col.partner': 'พาร์ตเนอร์',
+    'adm.pr.col.tiers': 'Tier ที่เปิด', 'adm.pr.col.price': 'ราคา (บาท)',
+    'adm.pr.col.bookings': 'การจอง · 30 วัน', 'adm.pr.col.toggle': 'เปิด/ปิด',
+    'adm.pr.col.status': 'สถานะ', 'adm.pr.col.actions': 'การจัดการ',
+    'adm.act.view': 'ดู', 'adm.act.edit': 'แก้ไข',
+    'adm.act.publish': 'เผยแพร่', 'adm.act.unpublish': 'ปิดเผยแพร่', 'adm.act.delete': 'ลบ',
+    'adm.act.content': 'เนื้อหา', 'adm.act.contentTitle': 'จัดการรายละเอียดโปรแกรม & ตารางเวลา',
+    'pill.active': 'ใช้งาน', 'pill.pendingCert': 'รอใบรับรอง', 'pill.disabled': 'ปิดใช้งาน',
+    'pill.draft': 'ฉบับร่าง',
+    'pill.confirmed': 'ยืนยันแล้ว', 'pill.pendingPay': 'รอชำระเงิน',
+    'pill.completed': 'เสร็จสมบูรณ์', 'pill.cancelled': 'ยกเลิก · คืนเงินแล้ว',
+    'pill.noshow': 'ไม่มาตามนัด',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9756,6 +9806,31 @@ const i18n = {
     'adm.chart.bookings7d': '预订 · 最近 7 天', 'adm.chart.viewReport': '查看报告 →',
     'adm.dash.topPartners': '本月顶尖合作伙伴',
     'adm.dash.recentActivity': '最新活动', 'adm.dash.viewLive': '查看实时 →',
+    'adm.p.search': '按名称、位置或类别搜索合作伙伴...',
+    'adm.p.add': '+ 添加合作伙伴',
+    'adm.f.allProvinces': '所有省份', 'adm.f.cmPilot': '清迈 (试点)',
+    'adm.f.bkkSoon': '曼谷 (即将开放)',
+    'adm.f.allStatus': '所有状态', 'adm.f.active': '使用中', 'adm.f.pending': '待处理',
+    'adm.f.allCategories': '所有类别',
+    'adm.p.col.partner': '合作伙伴', 'adm.p.col.category': '类别',
+    'adm.p.col.province': '省份', 'adm.p.col.programs': '项目',
+    'adm.p.col.rating': '评分', 'adm.p.col.certs': '证书',
+    'adm.p.col.status': '状态', 'adm.p.col.actions': '操作',
+    'adm.pr.search': '搜索项目...', 'adm.pr.allPartners': '所有合作伙伴',
+    'adm.pr.add': '+ 添加项目',
+    'adm.pr.langHint': '🌐 项目名称按所选语言显示 · 缺失翻译将回退到英文',
+    'adm.pr.col.program': '项目', 'adm.pr.col.partner': '合作伙伴',
+    'adm.pr.col.tiers': '可用 Tier', 'adm.pr.col.price': '价格 (THB)',
+    'adm.pr.col.bookings': '预订 · 30 天', 'adm.pr.col.toggle': '开/关',
+    'adm.pr.col.status': '状态', 'adm.pr.col.actions': '操作',
+    'adm.act.view': '查看', 'adm.act.edit': '编辑',
+    'adm.act.publish': '发布', 'adm.act.unpublish': '取消发布', 'adm.act.delete': '删除',
+    'adm.act.content': '内容', 'adm.act.contentTitle': '管理项目详情和时间表',
+    'pill.active': '使用中', 'pill.pendingCert': '待证书', 'pill.disabled': '已禁用',
+    'pill.draft': '草稿',
+    'pill.confirmed': '已确认', 'pill.pendingPay': '待付款',
+    'pill.completed': '已完成', 'pill.cancelled': '已取消 · 已退款',
+    'pill.noshow': '未到场',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9934,6 +10009,31 @@ const i18n = {
     'adm.chart.bookings7d': '예약 · 최근 7일', 'adm.chart.viewReport': '리포트 보기 →',
     'adm.dash.topPartners': '이달의 우수 파트너',
     'adm.dash.recentActivity': '최근 활동', 'adm.dash.viewLive': '실시간 보기 →',
+    'adm.p.search': '이름, 위치, 카테고리로 파트너 검색...',
+    'adm.p.add': '+ 파트너 추가',
+    'adm.f.allProvinces': '모든 지역', 'adm.f.cmPilot': '치앙마이 (시범)',
+    'adm.f.bkkSoon': '방콕 (준비 중)',
+    'adm.f.allStatus': '모든 상태', 'adm.f.active': '사용 중', 'adm.f.pending': '대기 중',
+    'adm.f.allCategories': '모든 카테고리',
+    'adm.p.col.partner': '파트너', 'adm.p.col.category': '카테고리',
+    'adm.p.col.province': '지역', 'adm.p.col.programs': '프로그램',
+    'adm.p.col.rating': '평점', 'adm.p.col.certs': '인증',
+    'adm.p.col.status': '상태', 'adm.p.col.actions': '관리',
+    'adm.pr.search': '프로그램 검색...', 'adm.pr.allPartners': '모든 파트너',
+    'adm.pr.add': '+ 프로그램 추가',
+    'adm.pr.langHint': '🌐 프로그램명은 선택한 언어로 표시 · 누락된 번역은 EN으로 대체',
+    'adm.pr.col.program': '프로그램', 'adm.pr.col.partner': '파트너',
+    'adm.pr.col.tiers': '활성 Tier', 'adm.pr.col.price': '가격 (THB)',
+    'adm.pr.col.bookings': '예약 · 30일', 'adm.pr.col.toggle': '활성/비활성',
+    'adm.pr.col.status': '상태', 'adm.pr.col.actions': '관리',
+    'adm.act.view': '보기', 'adm.act.edit': '편집',
+    'adm.act.publish': '게시', 'adm.act.unpublish': '게시 취소', 'adm.act.delete': '삭제',
+    'adm.act.content': '콘텐츠', 'adm.act.contentTitle': '프로그램 상세 및 일정 관리',
+    'pill.active': '사용 중', 'pill.pendingCert': '인증 대기', 'pill.disabled': '비활성',
+    'pill.draft': '초안',
+    'pill.confirmed': '확정됨', 'pill.pendingPay': '결제 대기',
+    'pill.completed': '완료됨', 'pill.cancelled': '취소됨 · 환불됨',
+    'pill.noshow': '미참석',
   }
 };
 
@@ -10221,6 +10321,12 @@ function renderGrids() {
   updateBrowseFilterCounts();
 }
 registerI18nRerender(renderGrids);
+// Re-render admin tables that contain i18n-driven status pills + action labels
+registerI18nRerender(() => {
+  if (typeof renderAdmPartners === 'function') renderAdmPartners();
+  if (typeof renderAdmPrograms === 'function') renderAdmPrograms();
+  if (typeof renderAdmBookings === 'function') renderAdmBookings();
+});
 // Re-translate admin topbar title/sub on lang switch
 registerI18nRerender(() => {
   if (typeof _admCurrentKey === 'undefined') return;
@@ -11121,22 +11227,38 @@ const ENTITY_LABELS = {
   language: 'ภาษา',
 };
 
-const STATUS_PILLS = {
-  active:      '<span class="adm-pill success">ใช้งาน</span>',
-  pending:     '<span class="adm-pill warn">รอใบรับรอง</span>',
-  unpublished: '<span class="adm-pill muted">ปิดใช้งาน</span>',
-  paused:      '<span class="adm-pill muted">ปิดใช้งาน</span>',
-  live:        '<span class="adm-pill success">ใช้งาน</span>',
-  draft:       '<span class="adm-pill warn">ฉบับร่าง</span>',
+// Status pills are Proxy objects that resolve text via i18n on access — so renderers
+// always emit the user's current language. Class (success/warn/etc) is fixed per status.
+const _STATUS_PILL_META = {
+  active:      { cls: 'success', key: 'pill.active' },
+  pending:     { cls: 'warn',    key: 'pill.pendingCert' },
+  unpublished: { cls: 'muted',   key: 'pill.disabled' },
+  paused:      { cls: 'muted',   key: 'pill.disabled' },
+  live:        { cls: 'success', key: 'pill.active' },
+  draft:       { cls: 'warn',    key: 'pill.draft' },
 };
+const STATUS_PILLS = new Proxy({}, {
+  get(_, status) {
+    const m = _STATUS_PILL_META[status];
+    if (!m) return undefined;
+    return `<span class="adm-pill ${m.cls}">${t(m.key, status)}</span>`;
+  },
+});
 
-const BOOKING_STATUS_PILLS = {
-  confirmed: '<span class="adm-pill success">ยืนยันแล้ว</span>',
-  pending:   '<span class="adm-pill warn">รอชำระเงิน</span>',
-  completed: '<span class="adm-pill info">เสร็จสมบูรณ์</span>',
-  cancelled: '<span class="adm-pill muted">ยกเลิก · คืนเงินแล้ว</span>',
-  noshow:    '<span class="adm-pill danger">ไม่มาตามนัด</span>',
+const _BOOKING_PILL_META = {
+  confirmed: { cls: 'success', key: 'pill.confirmed' },
+  pending:   { cls: 'warn',    key: 'pill.pendingPay' },
+  completed: { cls: 'info',    key: 'pill.completed' },
+  cancelled: { cls: 'muted',   key: 'pill.cancelled' },
+  noshow:    { cls: 'danger',  key: 'pill.noshow' },
 };
+const BOOKING_STATUS_PILLS = new Proxy({}, {
+  get(_, status) {
+    const m = _BOOKING_PILL_META[status];
+    if (!m) return undefined;
+    return `<span class="adm-pill ${m.cls}">${t(m.key, status)}</span>`;
+  },
+});
 
 const TIER_PILLS = {
   'Flex':       '<span class="adm-pill info">Flex</span>',
@@ -12752,12 +12874,12 @@ function renderAdmPartners() {
       <td>${p.certs}</td>
       <td>${status}</td>
       <td>
-        <span class="adm-table-act" onclick="admPartnerView(${p.id})">ดู</span>
-        <span class="adm-table-act" onclick="admPartnerEdit(${p.id})">แก้ไข</span>
+        <span class="adm-table-act" onclick="admPartnerView(${p.id})">${t('adm.act.view','View')}</span>
+        <span class="adm-table-act" onclick="admPartnerEdit(${p.id})">${t('adm.act.edit','Edit')}</span>
         ${isPublished
-          ? `<span class="adm-table-act muted" onclick="admPartnerUnpublish(${p.id})">ปิดเผยแพร่</span>`
-          : `<span class="adm-table-act success" onclick="admPartnerPublish(${p.id})">เผยแพร่</span>`}
-        <span class="adm-table-act danger" onclick="admPartnerDelete(${p.id})">ลบ</span>
+          ? `<span class="adm-table-act muted" onclick="admPartnerUnpublish(${p.id})">${t('adm.act.unpublish','Unpublish')}</span>`
+          : `<span class="adm-table-act success" onclick="admPartnerPublish(${p.id})">${t('adm.act.publish','Publish')}</span>`}
+        <span class="adm-table-act danger" onclick="admPartnerDelete(${p.id})">${t('adm.act.delete','Delete')}</span>
       </td>
     </tr>`;
   }).join('');
@@ -12914,10 +13036,10 @@ function renderAdmPrograms() {
       <td>${toggle}</td>
       <td>${status}</td>
       <td>
-        <span class="adm-table-act" onclick="admProgramView(${p.id})">ดู</span>
-        <span class="adm-table-act" onclick="admProgramEdit(${p.id})">แก้ไข</span>
-        <span class="adm-table-act" onclick="openPcmsForProgram(${p.id})" title="จัดการรายละเอียดโปรแกรม &amp; ตารางเวลา">📝 เนื้อหา</span>
-        <span class="adm-table-act danger" onclick="admProgramDelete(${p.id})">ลบ</span>
+        <span class="adm-table-act" onclick="admProgramView(${p.id})">${t('adm.act.view','View')}</span>
+        <span class="adm-table-act" onclick="admProgramEdit(${p.id})">${t('adm.act.edit','Edit')}</span>
+        <span class="adm-table-act" onclick="openPcmsForProgram(${p.id})" title="${t('adm.act.contentTitle','Manage program details & schedule')}">📝 ${t('adm.act.content','Content')}</span>
+        <span class="adm-table-act danger" onclick="admProgramDelete(${p.id})">${t('adm.act.delete','Delete')}</span>
       </td>
     </tr>`;
   }).join('');
