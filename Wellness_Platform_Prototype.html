@@ -676,74 +676,6 @@ a { color: inherit; text-decoration: none; }
 .results-count { font-size: 14px; color: var(--muted); }
 .results-count strong { color: var(--text); font-weight: 700; }
 
-/* ========= CHATBOT WIDGET ========= */
-.chat-fab {
-  position: fixed; bottom: 24px; right: 24px; z-index: 90;
-  width: 60px; height: 60px; border-radius: 50%;
-  background: var(--primary); color: white; font-size: 26px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 28px rgba(14, 124, 94, 0.4); cursor: pointer;
-  transition: all 0.2s;
-}
-.chat-fab:hover { transform: scale(1.08); background: var(--primary-dark); }
-.chat-pulse {
-  position: absolute; inset: -4px; border-radius: 50%;
-  border: 2px solid var(--primary); animation: pulse 2s infinite; opacity: 0;
-}
-@keyframes pulse { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
-
-.chat-panel {
-  position: fixed; bottom: 24px; right: 24px; width: 380px; height: 540px;
-  background: white; border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg); z-index: 95;
-  display: none; flex-direction: column; overflow: hidden;
-  border: 1px solid var(--border);
-}
-.chat-panel.open { display: flex; }
-.chat-header {
-  background: var(--primary); color: white; padding: 16px 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-.chat-header-info h4 { font-size: 15px; }
-.chat-header-info .status { font-size: 11px; opacity: 0.85; display: flex; align-items: center; gap: 5px; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #67e3a3; display: inline-block; }
-.chat-close { margin-left: auto; font-size: 22px; opacity: 0.8; cursor: pointer; }
-.chat-body { flex: 1; overflow-y: auto; padding: 18px; background: #f8faf9; }
-.chat-msg {
-  margin-bottom: 12px; display: flex; gap: 8px; max-width: 85%;
-}
-.chat-msg.bot .chat-bubble {
-  background: white; border: 1px solid var(--border);
-  border-radius: 14px 14px 14px 4px; padding: 10px 14px;
-  font-size: 14px;
-}
-.chat-msg.user { margin-left: auto; flex-direction: row-reverse; }
-.chat-msg.user .chat-bubble {
-  background: var(--primary); color: white;
-  border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 14px;
-}
-.chat-quick-replies { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
-.chat-quick {
-  padding: 6px 12px; border-radius: var(--radius-pill);
-  background: white; border: 1px solid var(--primary);
-  color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.chat-quick:hover { background: var(--primary-light); }
-.chat-input {
-  display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: white;
-}
-.chat-input input {
-  flex: 1; padding: 10px 14px; border: 1.5px solid var(--border);
-  border-radius: var(--radius-pill); font-size: 14px;
-}
-.chat-input input:focus { outline: none; border-color: var(--primary); }
-.chat-send {
-  background: var(--primary); color: white; width: 40px; height: 40px;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-}
-
 /* ========= ADMIN CRUD — TOAST / CONFIRM / EDIT ========= */
 .toast-container {
   position: fixed; top: 80px; right: 20px;
@@ -1324,6 +1256,26 @@ a { color: inherit; text-decoration: none; }
 .pcms-day-chip.active {
   background: var(--primary); color: white; border-color: var(--primary);
 }
+.pcms-date-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px; margin-bottom: 12px;
+}
+.pcms-date-chip {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 8px 4px; cursor: pointer;
+  text-align: center; user-select: none; transition: all 0.15s;
+}
+.pcms-date-chip:hover { border-color: var(--primary); background: var(--primary-light); }
+.pcms-date-chip .dow { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.pcms-date-chip .day { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.1; margin-top: 2px; }
+.pcms-date-chip .mo { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.pcms-date-chip.weekend .dow { color: var(--coral); }
+.pcms-date-chip.active {
+  background: var(--primary); border-color: var(--primary);
+}
+.pcms-date-chip.active .dow,
+.pcms-date-chip.active .day,
+.pcms-date-chip.active .mo { color: white; }
 .pcms-slot-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
 .pcms-slot-row {
   display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px;
@@ -1348,13 +1300,6 @@ a { color: inherit; text-decoration: none; }
 .pcms-sched-actions {
   display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
 }
-
-.pcms-suitable-input {
-  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-  border-radius: 8px; font-size: 13px; margin-top: 8px;
-  font-family: inherit;
-}
-.pcms-suitable-input:focus { outline: none; border-color: var(--primary); }
 
 /* §3.3 Certifications — list & upload */
 .pcms-cert-card {
@@ -2182,13 +2127,6 @@ a { color: inherit; text-decoration: none; }
 .service-rules ul { margin: 6px 0 0 18px; }
 .service-rules li { margin-bottom: 4px; color: var(--text-soft); line-height: 1.5; }
 .service-rules li strong { color: var(--primary-dark); }
-.service-sla-pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--primary); color: white;
-  padding: 4px 12px; border-radius: var(--radius-pill);
-  font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
-}
-
 /* Communication channels grid */
 .cs-channel-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
@@ -2209,7 +2147,6 @@ a { color: inherit; text-decoration: none; }
 .cs-channel-card .logo.line { background: #06c755; }
 .cs-channel-card .logo.whatsapp { background: #25d366; }
 .cs-channel-card .logo.wechat { background: #1aad19; }
-.cs-channel-card .logo.chatbot { background: linear-gradient(135deg, var(--primary), #4ecca3); }
 .cs-channel-card .name { font-weight: 700; font-size: 13px; }
 .cs-channel-card .market { font-size: 11px; color: var(--muted); margin-top: 2px; }
 .cs-channel-card .badge {
@@ -2217,65 +2154,6 @@ a { color: inherit; text-decoration: none; }
   background: var(--primary-light); color: var(--primary-dark);
   font-weight: 700; margin-top: 6px; display: inline-block;
 }
-
-/* ===== Chatbot Enhancements ===== */
-.chat-service-banner {
-  padding: 8px 14px;
-  background: var(--primary-light);
-  border-bottom: 1px solid var(--border);
-  font-size: 11px; color: var(--primary-dark);
-  display: flex; align-items: center; gap: 6px;
-  font-weight: 600;
-}
-.chat-service-banner.standby { background: #fff4e6; color: var(--coral-dark); }
-.chat-service-banner.bot-only { background: var(--bg); color: var(--text-soft); }
-.chat-service-banner .dot-anim {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: currentColor;
-  animation: pulse-dot 1.5s infinite;
-}
-
-.chat-channel-switcher {
-  display: flex; gap: 6px; padding: 10px 14px;
-  background: white; border-bottom: 1px solid var(--border);
-  font-size: 11px; align-items: center; flex-wrap: wrap;
-}
-.chat-channel-switcher > span:first-child { color: var(--muted); font-weight: 600; }
-.chat-channel-btn {
-  background: var(--bg); padding: 4px 10px; border-radius: var(--radius-pill);
-  font-size: 11px; cursor: pointer; transition: all 0.15s;
-  display: inline-flex; align-items: center; gap: 4px; font-weight: 600;
-}
-.chat-channel-btn:hover { background: var(--primary-light); color: var(--primary-dark); }
-.chat-channel-btn .logo-mini {
-  width: 14px; height: 14px; border-radius: 50%; color: white;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 9px;
-}
-.chat-channel-btn .logo-mini.line { background: #06c755; }
-.chat-channel-btn .logo-mini.whatsapp { background: #25d366; }
-.chat-channel-btn .logo-mini.wechat { background: #1aad19; }
-
-.chat-capabilities {
-  background: white; border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px;
-  margin: 8px 0; max-width: 100%;
-}
-.chat-cap-head { font-size: 11px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
-.chat-cap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.chat-cap-item {
-  background: var(--bg); padding: 7px 9px; border-radius: 6px;
-  font-size: 11px; cursor: pointer; text-align: center; font-weight: 600;
-  transition: all 0.15s; color: var(--text-soft);
-}
-.chat-cap-item:hover { background: var(--primary-light); color: var(--primary-dark); }
-
-.chat-escalate-btn {
-  width: 100%; margin-top: 10px; padding: 8px;
-  background: var(--coral); color: white;
-  border-radius: 8px; font-size: 12px; font-weight: 700;
-  cursor: pointer; text-align: center;
-}
-.chat-escalate-btn:hover { background: var(--coral-dark); }
 
 /* Omnichannel Dashboard Preview */
 .omnichannel-modal { max-width: 720px !important; }
@@ -2291,7 +2169,7 @@ a { color: inherit; text-decoration: none; }
 .omni-tab.active { background: white; color: var(--text); box-shadow: var(--shadow-sm); }
 
 .omni-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
   margin-bottom: 16px;
 }
 .omni-stat {
@@ -2320,7 +2198,6 @@ a { color: inherit; text-decoration: none; }
 .omni-channel-badge.line { background: #06c755; }
 .omni-channel-badge.whatsapp { background: #25d366; }
 .omni-channel-badge.wechat { background: #1aad19; }
-.omni-channel-badge.chatbot { background: var(--primary); }
 .omni-channel-badge.email { background: #5dade2; }
 .omni-message-info { font-size: 13px; min-width: 0; }
 .omni-message-info .from { font-weight: 700; display: flex; align-items: center; gap: 6px; }
@@ -2335,7 +2212,6 @@ a { color: inherit; text-decoration: none; }
   display: inline-block; margin-top: 4px; letter-spacing: 0.04em;
 }
 .omni-priority-pill.urgent { background: var(--coral); color: white; }
-.omni-priority-pill.bot { background: var(--primary-light); color: var(--primary-dark); }
 .omni-priority-pill.queue { background: #fff6d8; color: #8a6d1e; }
 
 /* ========= §8 NOTIFICATION SYSTEM ========= */
@@ -3810,10 +3686,6 @@ a { color: inherit; text-decoration: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
 
-  /* Chatbot */
-  .chat-panel { width: calc(100vw - 24px); height: calc(100vh - 96px); right: 12px; left: 12px; bottom: 12px; max-height: 600px; }
-  .chat-fab { bottom: 18px; right: 18px; width: 56px; height: 56px; }
-  body.show-mobile-cta .chat-fab { bottom: 80px; }
   body.show-mobile-cta .mobile-filter-fab { bottom: 90px; }
 
   /* Browse filter mobile drawer button */
@@ -5078,7 +4950,7 @@ a { color: inherit; text-decoration: none; }
         <div class="detail-item"><div class="label" data-i18n="confirm.detail.tier">Pricing tier</div><div class="value">Semi-Flexible (cancel 7+ days free)</div></div>
         <div class="detail-item"><div class="label" data-i18n="confirm.detail.paid">Total paid</div><div class="value" style="color:var(--primary);">฿2,780 via QR / PromptPay</div></div>
         <div class="detail-item"><div class="label" data-i18n="confirm.detail.loc">Location</div><div class="value">Mae Rim, Chiang Mai 50180 <a style="color:var(--primary);font-weight:500;font-size:13px;">View map →</a></div></div>
-        <div class="detail-item"><div class="label" data-i18n="confirm.detail.cs">Customer service</div><div class="value">+66 53 XXX XXX · 24/7 chatbot</div></div>
+        <div class="detail-item"><div class="label" data-i18n="confirm.detail.cs">Customer service</div><div class="value">+66 53 XXX XXX</div></div>
       </div>
 
       <div class="confirm-actions" style="margin-top:28px;">
@@ -5140,7 +5012,7 @@ a { color: inherit; text-decoration: none; }
       <div onclick="toggleNotifSection()" style="cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <div style="flex:1;min-width:0;">
           <h3 data-i18n="confirm.notif.title" style="margin:0;">📬 Notifications & Communications</h3>
-          <div class="sub" data-i18n="confirm.notif.sub">Multi-channel delivery · SLA 5 minutes · Multi-language templates · Retry on failure</div>
+          <div class="sub" data-i18n="confirm.notif.sub">Multi-channel delivery · Multi-language templates · Retry on failure</div>
         </div>
         <span style="font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;flex-shrink:0;">
           <span id="notifSectionToggleText">แสดง</span>
@@ -5259,7 +5131,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 View status</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 Need help?</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · 24/7 chatbot
+                  <strong>🤝 Need help?</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5321,7 +5193,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 ดูสถานะ</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 ต้องการความช่วยเหลือ?</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · แชตบอท 24/7
+                  <strong>🤝 ต้องการความช่วยเหลือ?</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5382,7 +5254,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 查看状态</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 需要帮助？</strong> WeChat @wellnaya_cn · +66 53 XXX XXX · 24/7 聊天机器人
+                  <strong>🤝 需要帮助？</strong> WeChat @wellnaya_cn · +66 53 XXX XXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5443,7 +5315,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 상태 확인</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 도움이 필요하신가요?</strong> WhatsApp +66 99 XXX XXXX · +66 53 XXX XXX · 24/7 챗봇
+                  <strong>🤝 도움이 필요하신가요?</strong> WhatsApp +66 99 XXX XXXX · +66 53 XXX XXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5500,7 +5372,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn">📋 View Booking</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 Customer Service:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · 24/7 chatbot at wellnaya.app/chat
+                  <strong>🤝 Customer Service:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5545,7 +5417,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn">📋 ดูการจอง</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 บริการลูกค้า:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · แชตบอท 24/7 ที่ wellnaya.app/chat
+                  <strong>🤝 บริการลูกค้า:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5633,7 +5505,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn">📋 예약 보기</a>
                 </div>
                 <div class="email-cs-box">
-                  <strong>🤝 고객 서비스:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · 24/7 챗봇 wellnaya.app/chat
+                  <strong>🤝 고객 서비스:</strong> +66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX
                 </div>
               </div>
               <div class="email-footer">
@@ -5697,7 +5569,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 ดูการจอง</a>
                 </div>
                 <div class="email-cs-box" style="background:#fff4e6;">
-                  <strong>🚨 ฉุกเฉิน:</strong> ติดต่อ Partner โดยตรง +66 89 XXX XXXX (อาจารย์นิรันดร์) · แชตบอท 24/7 ที่ wellnaya.app/chat
+                  <strong>🚨 ฉุกเฉิน:</strong> ติดต่อ Partner โดยตรง +66 89 XXX XXXX (อาจารย์นิรันดร์)
                 </div>
               </div>
               <div class="email-footer">
@@ -5749,7 +5621,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 View booking</a>
                 </div>
                 <div class="email-cs-box" style="background:#fff4e6;">
-                  <strong>🚨 Emergency:</strong> Contact Partner directly +66 89 XXX XXXX (Ajarn Niran) · 24/7 chatbot at wellnaya.app/chat
+                  <strong>🚨 Emergency:</strong> Contact Partner directly +66 89 XXX XXXX (Ajarn Niran)
                 </div>
               </div>
               <div class="email-footer">
@@ -5853,7 +5725,7 @@ a { color: inherit; text-decoration: none; }
                   <a class="email-cta-btn secondary">📋 예약 보기</a>
                 </div>
                 <div class="email-cs-box" style="background:#fff4e6;">
-                  <strong>🚨 긴급:</strong> 파트너 직접 연락 +66 89 XXX XXXX (Ajarn Niran) · 24/7 챗봇 wellnaya.app/chat
+                  <strong>🚨 긴급:</strong> 파트너 직접 연락 +66 89 XXX XXXX (Ajarn Niran)
                 </div>
               </div>
               <div class="email-footer">
@@ -6123,26 +5995,15 @@ a { color: inherit; text-decoration: none; }
           <div class="service-layer-hours">09:00 – 22:00</div>
           <div class="service-layer-status standby">⚪ STANDBY</div>
         </div>
-        <div class="service-layer" id="layerBot">
-          <div class="service-layer-emoji">🤖</div>
-          <div class="service-layer-info">
-            <div class="name">Chatbot · First response</div>
-            <div class="note">FAQ, booking status, cancellation, partner info · auto-queues for human follow-up</div>
-          </div>
-          <div class="service-layer-hours">24 / 7</div>
-          <div class="service-layer-status online">● ALWAYS ON</div>
-        </div>
       </div>
 
       <div class="service-rules">
         <strong style="display:flex;align-items:center;gap:8px;color:var(--primary-dark);">
           ⏱ Operating Rules
-          <span class="service-sla-pill">SLA: 15 min response (in-hours)</span>
         </strong>
         <ul>
           <li><strong>18:01 – 22:00:</strong> Team Standby answers only Urgent Cases (e.g. bookings happening tomorrow)</li>
-          <li><strong>22:01 – 08:59:</strong> Chatbot receives & queues messages — Human Agent follows up next morning</li>
-          <li><strong>Chatbot escalation:</strong> auto-escalates to Human when it can't answer, or when customer asks for an agent</li>
+          <li><strong>22:01 – 08:59:</strong> Messages are queued — Human Agent follows up next morning at 09:00</li>
         </ul>
       </div>
 
@@ -6166,12 +6027,6 @@ a { color: inherit; text-decoration: none; }
           <div class="name">WeChat / Weibo</div>
           <div class="market">🇨🇳 China · Primary</div>
           <div class="badge">@wellnaya_cn</div>
-        </div>
-        <div class="cs-channel-card" onclick="toggleChat();">
-          <div class="logo chatbot">🤖</div>
-          <div class="name">Chatbot</div>
-          <div class="market">🌐 All markets · 24/7</div>
-          <div class="badge">First response</div>
         </div>
       </div>
 
@@ -6281,7 +6136,6 @@ a { color: inherit; text-decoration: none; }
             <div class="adm-card-head"><div class="adm-card-title">🔔 กิจกรรมล่าสุด</div><div class="adm-card-link">ดูสด →</div></div>
             <div class="adm-card-body">
               <div class="adm-feed-item"><div class="adm-feed-icon success">✓</div><div class="adm-feed-text">การจอง <strong>WLN-CM-058391</strong> ยืนยันแล้ว · Sarah K.<div class="adm-feed-time">2 นาทีที่แล้ว</div></div></div>
-              <div class="adm-feed-item"><div class="adm-feed-icon info">🤖</div><div class="adm-feed-text">Chatbot ส่งต่อให้เจ้าหน้าที่ · ลูกค้าเกาหลี<div class="adm-feed-time">5 นาทีที่แล้ว</div></div></div>
               <div class="adm-feed-item"><div class="adm-feed-icon success">⭐</div><div class="adm-feed-text">รีวิว 5 ดาวใหม่ · Wei L. (ZH)<div class="adm-feed-time">12 นาทีที่แล้ว</div></div></div>
               <div class="adm-feed-item"><div class="adm-feed-icon warn">⚡</div><div class="adm-feed-text">Partner แก้ไขเนื้อหา story · Lanna Yoga (TH)<div class="adm-feed-time">28 นาทีที่แล้ว</div></div></div>
               <div class="adm-feed-item"><div class="adm-feed-icon info">💳</div><div class="adm-feed-text">เปิด WeChat Pay สำหรับลูกค้าต่างประเทศ<div class="adm-feed-time">1 ชม. ที่แล้ว</div></div></div>
@@ -6959,8 +6813,6 @@ a { color: inherit; text-decoration: none; }
             <div class="adm-card-body">
               <div class="adm-settings-row"><div><div class="lab">Human Agent</div><div class="meta">Phase 1: จันทร์–อาทิตย์</div></div><div class="ctrl"><input type="text" value="09:00 – 18:00"/></div></div>
               <div class="adm-settings-row"><div><div class="lab">Team Standby</div><div class="meta">รับเรื่องด่วนเท่านั้น</div></div><div class="ctrl"><input type="text" value="09:00 – 22:00"/></div></div>
-              <div class="adm-settings-row"><div><div class="lab">SLA ตอบกลับ (ในเวลา)</div><div class="meta">Escalate อัตโนมัติเมื่อพลาด</div></div><div class="ctrl"><input type="text" value="15 นาที"/></div></div>
-              <div class="adm-settings-row"><div><div class="lab">Chatbot</div><div class="meta">เปิด 24 ชม. ทุกวัน</div></div><div class="ctrl"><div class="toggle-switch on disabled"></div></div></div>
             </div>
           </div>
         </div>
@@ -6972,15 +6824,6 @@ a { color: inherit; text-decoration: none; }
               <div class="adm-settings-row"><div><div class="lab">จองล่วงหน้าขั้นต่ำ</div><div class="meta">ก่อนเริ่มกิจกรรม</div></div><div class="ctrl"><input type="text" value="6 ชั่วโมง"/></div></div>
               <div class="adm-settings-row"><div><div class="lab">จองล่วงหน้าสูงสุด</div><div class="meta">นับจากวันนี้</div></div><div class="ctrl"><input type="text" value="60 วัน"/></div></div>
               <div class="adm-settings-row"><div><div class="lab">ความถี่ Sync ปฏิทิน</div><div class="meta">Real-time availability</div></div><div class="ctrl"><input type="text" value="30 วินาที"/></div></div>
-            </div>
-          </div>
-          <div class="adm-card">
-            <div class="adm-card-head"><div class="adm-card-title">🛡 มาตรฐาน Compliance</div></div>
-            <div class="adm-card-body">
-              <div class="adm-settings-row"><div><div class="lab">PDPA Compliance</div><div class="meta">ประเทศไทย · เก็บข้อมูล 5 ปี</div></div><div class="ctrl"><div class="toggle-switch on disabled"></div></div></div>
-              <div class="adm-settings-row"><div><div class="lab">PCI DSS</div><div class="meta">สำหรับ Payment Gateway</div></div><div class="ctrl"><div class="toggle-switch on disabled"></div></div></div>
-              <div class="adm-settings-row"><div><div class="lab">HTTPS อย่างเดียว</div><div class="meta">ทุก Endpoint</div></div><div class="ctrl"><div class="toggle-switch on disabled"></div></div></div>
-              <div class="adm-settings-row"><div><div class="lab">DDoS Protection</div><div class="meta">CloudFlare</div></div><div class="ctrl"><div class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div></div>
             </div>
           </div>
         </div>
@@ -8500,10 +8343,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-th="เซสชั่นเซาด์บาธทิเบต"
            data-name-zh="藏式颂钵疗愈"
            data-name-ko="티베트 사운드 배스 세션"
-           data-suitable-en="Stressed professionals · Light sleepers · First-time visitors · Age 18–70"
-           data-suitable-th="คนทำงานที่มีความเครียด · คนนอนหลับยาก · มือใหม่ · อายุ 18–70 ปี"
-           data-suitable-zh="压力大的上班族 · 浅眠者 · 初次体验者 · 18–70 岁"
-           data-suitable-ko="스트레스 받는 직장인 · 얕은 잠을 자는 분 · 첫 방문자 · 18–70세"
            data-langs="4">
         <div class="pcms-program-head">
           <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=120&q=70"/></div>
@@ -8514,14 +8353,10 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="adm-pill success program-status-pill">ใช้งาน</span>
             <div class="toggle-switch on" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(101)">✏ แก้ไข</button>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(101)">✏ แก้ไขรายละเอียด</button>
           </div>
         </div>
 
-        <div style="margin-top:12px;">
-          <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);">👤 Program นี้เหมาะกับใคร</label>
-          <textarea class="pcms-suitable-input" rows="2" placeholder="เช่น Stressed professionals · Light sleepers · First-time visitors · Age 18-70">Stressed professionals · Light sleepers · First-time visitors · Age 18–70</textarea>
-        </div>
         <div class="pcms-schedule-section" data-schedule-for="101"></div>
       </div>
 
@@ -8531,10 +8366,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-th="บำบัดเชิงลึกด้วยเสียงและอบสมุนไพร"
            data-name-zh="深度疗愈颂钵 + 草药蒸浴"
            data-name-ko="딥 힐링 사운드 + 허브 스팀"
-           data-suitable-en="Burnout recovery · Long-haul travelers · Couples · Premium-experience seekers"
-           data-suitable-th="ฟื้นฟูจาก Burnout · นักเดินทางระยะไกล · คู่รัก · ผู้ต้องการประสบการณ์พรีเมียม"
-           data-suitable-zh="倦怠恢复 · 长途旅行者 · 情侣 · 高端体验追求者"
-           data-suitable-ko="번아웃 회복 · 장거리 여행자 · 커플 · 프리미엄 경험 추구자"
            data-langs="4">
         <div class="pcms-program-head">
           <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?w=120&q=70"/></div>
@@ -8545,14 +8376,10 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="adm-pill success program-status-pill">ใช้งาน</span>
             <div class="toggle-switch on" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(102)">✏ แก้ไข</button>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(102)">✏ แก้ไขรายละเอียด</button>
           </div>
         </div>
 
-        <div style="margin-top:12px;">
-          <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);">👤 Program นี้เหมาะกับใคร</label>
-          <textarea class="pcms-suitable-input" rows="2">Burnout recovery · Long-haul travelers · Couples · Premium-experience seekers</textarea>
-        </div>
         <div class="pcms-schedule-section" data-schedule-for="102"></div>
       </div>
 
@@ -8562,10 +8389,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
            data-name-th="รีทรีท Reset 3 วัน (รวมทุกอย่าง)"
            data-name-zh="3 天重启疗愈营（全包式）"
            data-name-ko=""
-           data-suitable-en="Digital detox seekers · Career transitioners · Solo travelers · Spiritual journeyers"
-           data-suitable-th="คนที่ต้องการดีท็อกซ์ดิจิทัล · ผู้กำลังเปลี่ยนสายงาน · นักเดินทางคนเดียว · ผู้แสวงหาทางจิตวิญญาณ"
-           data-suitable-zh="数字排毒寻求者 · 职业转型者 · 独行旅人 · 灵性追寻者"
-           data-suitable-ko=""
            data-langs="3">
         <div class="pcms-program-head">
           <div class="pcms-program-thumb"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=120&q=70"/></div>
@@ -8576,14 +8399,10 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
           <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="adm-pill warn program-status-pill">ฉบับร่าง</span>
             <div class="toggle-switch" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(103)">✏ แก้ไข</button>
+            <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm(103)">✏ แก้ไขรายละเอียด</button>
           </div>
         </div>
 
-        <div style="margin-top:12px;">
-          <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);">👤 Program นี้เหมาะกับใคร</label>
-          <textarea class="pcms-suitable-input" rows="2">Digital detox seekers · Career transitioners · Solo travelers · Spiritual journeyers</textarea>
-        </div>
         <div class="pcms-schedule-section" data-schedule-for="105"></div>
       </div>
 
@@ -8937,7 +8756,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
     </div>
 
     <div style="font-size:11px;color:var(--text-soft);background:var(--primary-light);border:1px solid #c9e3da;padding:8px 12px;border-radius:6px;margin-bottom:14px;">
-      ℹ <strong>ชื่อโปรแกรม</strong> และ <strong>👤 เหมาะกับใคร</strong> รองรับ 4 ภาษา · สลับ tab ด้านบนเพื่อกรอกแต่ละภาษา · ภาษาที่เว้นว่างจะ fallback เป็น EN อัตโนมัติ
+      ℹ <strong>ชื่อโปรแกรม</strong> และ <strong>รายละเอียดใน Detail Drawer</strong> (บริการที่รวม · ราคาไม่รวม · นโยบายยกเลิก · ข้อควรทราบ · สถานที่) รองรับ 4 ภาษา · สลับ tab ด้านบนเพื่อกรอกแต่ละภาษา · ภาษาที่เว้นว่างจะ fallback เป็น EN อัตโนมัติ
     </div>
 
     <div style="display:flex;flex-direction:column;gap:14px;">
@@ -8969,17 +8788,61 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
         </div>
       </div>
 
-      <!-- Multi-lang: Suitable For -->
+      <!-- ============ DRAWER DETAILS (per-program · multi-lang · shown on Partner page) ============ -->
+      <div style="margin-top:6px;padding-top:14px;border-top:1px dashed var(--border);">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary-dark);margin-bottom:8px;">📋 รายละเอียดในหน้า Partner (Detail Drawer)</div>
+        <div style="font-size:11px;color:var(--text-soft);background:var(--bg);padding:8px 12px;border-radius:6px;">
+          ℹ ข้อมูลด้านล่างจะแสดงเมื่อลูกค้ากด <strong>"รายละเอียด ›"</strong> บนการ์ดโปรแกรม · รายการ (✓/✗/ข้อควรทราบ): กรอก <strong>1 บรรทัด = 1 รายการ</strong>
+        </div>
+      </div>
+
+      <!-- Multi-lang: Includes (list) -->
       <div>
-        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">👤 เหมาะกับใคร <span id="programFormSuitableLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
-        <textarea data-pform-field="suitable" data-lang="en" rows="2" placeholder="e.g. Stressed professionals · Light sleepers · Age 18–70" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
-        <textarea data-pform-field="suitable" data-lang="th" rows="2" placeholder="เช่น คนทำงานที่มีความเครียด · คนที่นอนหลับยาก · อายุ 18–70 ปี" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
-        <textarea data-pform-field="suitable" data-lang="zh" rows="2" placeholder="例如：压力大的上班族 · 失眠者 · 18–70 岁" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
-        <textarea data-pform-field="suitable" data-lang="ko" rows="2" placeholder="예: 스트레스 받는 직장인 · 불면증이 있는 분 · 18–70세" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">✓ บริการที่รวมอยู่ด้วย <span id="programFormIncludesLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
+        <textarea data-pform-field="includes" data-lang="en" rows="5" placeholder="One item per line&#10;Session led by a certified specialist&#10;Welcome herbal tea..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="includes" data-lang="th" rows="5" placeholder="1 บรรทัดต่อ 1 รายการ&#10;เซสชั่นนำโดยผู้เชี่ยวชาญ..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="includes" data-lang="zh" rows="5" placeholder="每行一项&#10;由认证专家主导..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="includes" data-lang="ko" rows="5" placeholder="한 줄에 하나씩&#10;인증된 전문가가 진행..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+      </div>
+
+      <!-- Multi-lang: Excludes (list) -->
+      <div>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">✗ ราคานี้ยังไม่รวม <span id="programFormExcludesLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
+        <textarea data-pform-field="excludes" data-lang="en" rows="3" placeholder="One item per line&#10;Hotel pickup/drop-off fee&#10;Tips and gratuities" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="excludes" data-lang="th" rows="3" placeholder="1 บรรทัดต่อ 1 รายการ" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="excludes" data-lang="zh" rows="3" placeholder="每行一项" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="excludes" data-lang="ko" rows="3" placeholder="한 줄에 하나씩" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+      </div>
+
+      <!-- Multi-lang: Cancel policy (text) -->
+      <div>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">📋 นโยบายการยกเลิกการจอง <span id="programFormCancelLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
+        <textarea data-pform-field="cancelPolicy" data-lang="en" rows="2" placeholder="e.g. Free cancellation up to 24 hours before..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="cancelPolicy" data-lang="th" rows="2" placeholder="เช่น ยกเลิกได้ฟรีภายใน 24 ชม. ก่อนเซสชั่น..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="cancelPolicy" data-lang="zh" rows="2" placeholder="例如：24小时内免费取消..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="cancelPolicy" data-lang="ko" rows="2" placeholder="예: 24시간 전 무료 취소..." style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+      </div>
+
+      <!-- Multi-lang: Tips (list) -->
+      <div>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">📝 ข้อควรทราบ <span id="programFormTipsLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
+        <textarea data-pform-field="tips" data-lang="en" rows="4" placeholder="One tip per line&#10;Arrive 10–15 minutes before...&#10;Wear loose clothing..." style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="tips" data-lang="th" rows="4" placeholder="1 บรรทัดต่อ 1 ข้อ" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="tips" data-lang="zh" rows="4" placeholder="每行一条" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="tips" data-lang="ko" rows="4" placeholder="한 줄에 하나씩" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+      </div>
+
+      <!-- Multi-lang: Venue (text, multi-line address) -->
+      <div>
+        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);display:block;margin-bottom:6px;">📍 สถานที่ทำกิจกรรม <span id="programFormVenueLangBadge" style="font-size:10px;color:var(--primary-dark);background:var(--primary-light);padding:2px 6px;border-radius:3px;margin-left:4px;letter-spacing:0;text-transform:none;font-weight:700;">🇬🇧 EN</span></label>
+        <textarea data-pform-field="venue" data-lang="en" rows="3" placeholder="Venue name&#10;Address&#10;🚗 Distance from city" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="venue" data-lang="th" rows="3" placeholder="ชื่อสถานที่&#10;ที่อยู่&#10;🚗 ระยะทางจากตัวเมือง" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="venue" data-lang="zh" rows="3" placeholder="场地名称&#10;地址&#10;🚗 距市区距离" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
+        <textarea data-pform-field="venue" data-lang="ko" rows="3" placeholder="장소명&#10;주소&#10;🚗 시내에서 거리" style="display:none;width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;"></textarea>
       </div>
 
       <!-- Single: Active -->
-      <div>
+      <div style="margin-top:4px;padding-top:14px;border-top:1px dashed var(--border);">
         <label class="filter-check" style="display:flex;align-items:center;gap:10px;font-size:13px;">
           <input type="checkbox" id="programFormActive" checked/>
           เปิดใช้งานทันที (Active) · ปิดเพื่อบันทึกเป็นฉบับร่าง
@@ -9051,14 +8914,12 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <div class="omni-tab active">📥 Inbox (24)</div>
       <div class="omni-tab">⏰ คิวรอติดตาม (8)</div>
       <div class="omni-tab">✓ จัดการแล้ว (142)</div>
-      <div class="omni-tab">🤖 Bot ตอบ (76)</div>
     </div>
 
     <div class="omni-stats">
       <div class="omni-stat"><div class="val">24</div><div class="label">เปิดอยู่</div></div>
       <div class="omni-stat"><div class="val" style="color:var(--coral-dark);">3</div><div class="label">ด่วน</div></div>
       <div class="omni-stat"><div class="val">12 นาที</div><div class="label">ตอบเฉลี่ย</div></div>
-      <div class="omni-stat"><div class="val" style="color:var(--primary);">94%</div><div class="label">ตรง SLA</div></div>
     </div>
 
     <div class="omni-message-list">
@@ -9076,7 +8937,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <div class="omni-message">
         <div class="omni-channel-badge line">L</div>
         <div class="omni-message-info">
-          <div class="from">ปรียา ส. <span class="omni-priority-pill bot">BOT HANDLING</span></div>
+          <div class="from">ปรียา ส.</div>
           <div class="preview">สอบถามนโยบายยกเลิกการจอง Reference WLN-CM-2026-058391...</div>
         </div>
         <div class="omni-message-meta">
@@ -9107,17 +8968,6 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
         </div>
       </div>
       <div class="omni-message">
-        <div class="omni-channel-badge chatbot">🤖</div>
-        <div class="omni-message-info">
-          <div class="from">Anonymous web visitor <span class="omni-priority-pill bot">BOT ANSWERED</span></div>
-          <div class="preview">"What payment methods are accepted?" → Bot replied with full list</div>
-        </div>
-        <div class="omni-message-meta">
-          <div class="time">13:12</div>
-          <div style="margin-top:2px;">🌐 chatbot</div>
-        </div>
-      </div>
-      <div class="omni-message">
         <div class="omni-channel-badge email">📧</div>
         <div class="omni-message-info">
           <div class="from">john.smith@example.com</div>
@@ -9131,7 +8981,7 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
       <div class="omni-message">
         <div class="omni-channel-badge wechat">微</div>
         <div class="omni-message-info">
-          <div class="from">李太太 <span class="omni-priority-pill bot">BOT HANDLING</span></div>
+          <div class="from">李太太</div>
           <div class="preview">支付宝付款失败，请帮忙。Order: WLN-CM-2026-058074</div>
         </div>
         <div class="omni-message-meta">
@@ -9444,7 +9294,7 @@ const i18n = {
     'confirm.modify': '✏️ Modify Booking',
     'confirm.cancel': '❌ Cancel',
     'confirm.notif.title': '📬 Notifications & Communications',
-    'confirm.notif.sub': 'Multi-channel delivery · SLA 5 minutes · Multi-language templates · Retry on failure',
+    'confirm.notif.sub': 'Multi-channel delivery · Multi-language templates · Retry on failure',
     'confirm.cs.title': '🤝 Customer Service · Right now',
     'confirm.cs.sub': 'Phase 1 service hours · 3-layer support · Real-time status',
     'footer.brand.desc': "Asia's wellness marketplace. Curated retreats and certified specialists, starting from Chiang Mai.",
@@ -9551,7 +9401,7 @@ const i18n = {
     'confirm.modify': '✏️ แก้ไขการจอง',
     'confirm.cancel': '❌ ยกเลิก',
     'confirm.notif.title': '📬 การแจ้งเตือนและการสื่อสาร',
-    'confirm.notif.sub': 'ส่งหลายช่องทาง · SLA 5 นาที · เทมเพลตหลายภาษา · ลองส่งใหม่หากล้มเหลว',
+    'confirm.notif.sub': 'ส่งหลายช่องทาง · เทมเพลตหลายภาษา · ลองส่งใหม่หากล้มเหลว',
     'confirm.cs.title': '🤝 ฝ่ายลูกค้าสัมพันธ์ · ตอนนี้',
     'confirm.cs.sub': 'เวลาทำการ Phase 1 · ระบบ 3 ชั้น · สถานะแบบเรียลไทม์',
     'footer.brand.desc': 'แพลตฟอร์ม Wellness แห่งเอเชีย รวมรีทรีทและผู้เชี่ยวชาญที่ผ่านการรับรอง เริ่มต้นจากเชียงใหม่',
@@ -9655,7 +9505,7 @@ const i18n = {
     'confirm.modify': '✏️ 修改预订',
     'confirm.cancel': '❌ 取消',
     'confirm.notif.title': '📬 通知和沟通',
-    'confirm.notif.sub': '多渠道发送 · SLA 5 分钟 · 多语言模板 · 失败自动重试',
+    'confirm.notif.sub': '多渠道发送 · 多语言模板 · 失败自动重试',
     'confirm.cs.title': '🤝 客户服务 · 当前',
     'confirm.cs.sub': '第一阶段服务时间 · 三层支持 · 实时状态',
     'footer.brand.desc': '亚洲健康养生平台 — 精选静修、认证专家 · 从清迈起步',
@@ -9759,7 +9609,7 @@ const i18n = {
     'confirm.modify': '✏️ 예약 변경',
     'confirm.cancel': '❌ 취소',
     'confirm.notif.title': '📬 알림 및 커뮤니케이션',
-    'confirm.notif.sub': '다채널 전송 · SLA 5분 · 다국어 템플릿 · 실패 시 재시도',
+    'confirm.notif.sub': '다채널 전송 · 다국어 템플릿 · 실패 시 재시도',
     'confirm.cs.title': '🤝 고객 서비스 · 지금',
     'confirm.cs.sub': '1단계 서비스 시간 · 3계층 지원 · 실시간 상태',
     'footer.brand.desc': '아시아 웰니스 마켓플레이스 — 큐레이션된 리트릿, 인증 전문가. 치앙마이부터',
@@ -10704,31 +10554,25 @@ function computeServiceStatus() {
   const hhmm = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ICT`;
 
   // Layer logic:
-  // 09:00 – 17:59 → Human Agent ONLINE, Team Standby ONLINE (in-window), Bot ALWAYS ON
-  // 18:00 – 21:59 → Human Agent OFFLINE, Team Standby ONLINE (urgent only), Bot ALWAYS ON
-  // 22:00 – 08:59 → Human Agent OFFLINE, Team Standby OFFLINE, Bot ONLY (queue)
-  let mode, title, meta, statusClass, chatBanner, chatStatus;
+  // 09:00 – 17:59 → Human Agent ONLINE, Team Standby ONLINE (in-window)
+  // 18:00 – 21:59 → Human Agent OFFLINE, Team Standby ONLINE (urgent only)
+  // 22:00 – 08:59 → Human Agent OFFLINE, Team Standby OFFLINE — messages queued for morning
+  let mode, title, meta, statusClass;
   let humanStatus, standbyStatus;
   if (h >= 9 && h < 18) {
     mode = 'live'; statusClass = 'live';
     title = '🟢 Human Agent available now';
-    meta = 'All channels active · SLA: 15 min · Today 09:00–18:00';
-    chatBanner = 'Human Agent online · Avg response 8 min · SLA 15 min';
-    chatStatus = '🟢 Chatbot + Human Agent · 09:00–18:00';
+    meta = 'All channels active · Today 09:00–18:00';
     humanStatus = 'online'; standbyStatus = 'online';
   } else if (h >= 18 && h < 22) {
     mode = 'standby'; statusClass = 'standby';
     title = '🟡 After-hours · Team Standby for urgent cases only';
     meta = 'Urgent only (e.g. tomorrow\'s bookings) · 18:00–22:00';
-    chatBanner = 'After-hours · Standby for URGENT cases only · Bot handles everything else';
-    chatStatus = '🟡 Chatbot + Standby · 18:00–22:00';
     humanStatus = 'offline'; standbyStatus = 'standby';
   } else {
-    mode = 'bot-only'; statusClass = 'bot-only';
-    title = '🤖 Night mode · Chatbot only · Queued for morning';
-    meta = 'Human Agent returns at 09:00 · Your message will be queued';
-    chatBanner = 'Night mode (22:00–09:00) · Bot only · Messages queued for Human at 09:00';
-    chatStatus = '🤖 Chatbot only · Human returns 09:00';
+    mode = 'queued'; statusClass = 'bot-only';
+    title = '🌙 Night mode · Messages queued for morning';
+    meta = 'Human Agent returns at 09:00 · Your message will be answered first thing';
     humanStatus = 'offline'; standbyStatus = 'offline';
   }
 
@@ -10738,7 +10582,7 @@ function computeServiceStatus() {
     statusEl.classList.remove('live', 'standby', 'bot-only');
     statusEl.classList.add(statusClass);
     const emoji = statusEl.querySelector('.service-current-emoji');
-    if (emoji) emoji.textContent = mode === 'live' ? '🟢' : mode === 'standby' ? '🟡' : '🤖';
+    if (emoji) emoji.textContent = mode === 'live' ? '🟢' : mode === 'standby' ? '🟡' : '🌙';
   }
   const titleEl = document.getElementById('serviceCurrentTitle');
   if (titleEl) titleEl.textContent = title;
@@ -10762,18 +10606,6 @@ function computeServiceStatus() {
     s.className = 'service-layer-status ' + standbyStatus;
     s.textContent = standbyStatus === 'online' ? '● ONLINE' : standbyStatus === 'standby' ? '⚪ STANDBY' : '○ OFFLINE';
   }
-
-  // Update Chatbot banner + status
-  const banner = document.getElementById('chatServiceBanner');
-  if (banner) {
-    banner.classList.remove('standby', 'bot-only');
-    if (mode === 'standby') banner.classList.add('standby');
-    else if (mode === 'bot-only') banner.classList.add('bot-only');
-  }
-  const bannerText = document.getElementById('chatServiceBannerText');
-  if (bannerText) bannerText.textContent = chatBanner;
-  const chatStatusText = document.getElementById('chatStatusText');
-  if (chatStatusText) chatStatusText.textContent = chatStatus;
 
   return mode;
 }
@@ -12031,10 +11863,21 @@ function getProgramSchedule(programId) {
 }
 
 function summarizeSchedule(sched) {
-  if (!sched || !sched.days || sched.days.length === 0) return '⚠ ยังไม่ได้ตั้งตารางเวลา';
-  const days = DAY_ORDER.filter(d => sched.days.includes(d)).map(d => DAY_META[d].full).join(' · ');
-  const slots = (sched.slots || []).map(s => `${s.start}–${s.end}${s.capacity ? ` (${s.capacity})` : ''}`).join(' · ');
-  return `📅 ${days}   🕐 ${slots || 'ยังไม่ได้กำหนด slot'}`;
+  const dates = (sched && Array.isArray(sched.dates)) ? sched.dates : [];
+  const slots = (sched && Array.isArray(sched.slots)) ? sched.slots : [];
+  if (dates.length === 0) return '⚠ ยังไม่ได้ตั้งวันที่เปิดให้บริการ';
+  // Show first 3 dates + "(+N เพิ่มเติม)" if more
+  const fmtDate = (iso) => {
+    const parts = iso.split('-'); // YYYY-MM-DD
+    const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    return `${d.getDate()} ${THAI_MONTHS[d.getMonth()]}`;
+  };
+  const sortedDates = [...dates].sort();
+  const head = sortedDates.slice(0, 3).map(fmtDate).join(' · ');
+  const moreCount = sortedDates.length - 3;
+  const datesLabel = sortedDates.length <= 3 ? head : `${head} (+${moreCount} วันอื่น)`;
+  const slotsLabel = slots.map(s => `${s.start}–${s.end}${s.capacity ? ` (${s.capacity})` : ''}`).join(' · ');
+  return `📅 ${sortedDates.length} วัน · ${datesLabel}   🕐 ${slotsLabel || 'ยังไม่ได้กำหนด slot'}`;
 }
 
 /* ===== Partner Portal · Schedule Editor (read/write into admState.programs[].schedule) ===== */
@@ -12048,12 +11891,14 @@ function pcmsRenderProgramSchedule(programId) {
     container.innerHTML = '';
     return;
   }
-  if (!prog.schedule) prog.schedule = { days: [], slots: [] };
+  if (!prog.schedule) prog.schedule = { dates: [], slots: [] };
+  if (!Array.isArray(prog.schedule.dates)) prog.schedule.dates = [];
+  if (!Array.isArray(prog.schedule.slots)) prog.schedule.slots = [];
   const sched = prog.schedule;
   const isEditing = container.dataset.editing === '1';
 
   const summary = summarizeSchedule(sched);
-  const isEmpty = !sched.days || sched.days.length === 0 || !sched.slots || sched.slots.length === 0;
+  const isEmpty = sched.dates.length === 0 || sched.slots.length === 0;
 
   let html = `
     <div class="pcms-sched-header">
@@ -12066,14 +11911,32 @@ function pcmsRenderProgramSchedule(programId) {
   if (!isEditing) {
     html += `<div class="pcms-sched-summary${isEmpty ? ' empty' : ''}">${summary}</div>`;
   } else {
-    // Day chips
+    // Date chips — next 30 days from TODAY
+    const DAYS_AHEAD = 30;
+    const start = new Date(TODAY); start.setHours(0, 0, 0, 0);
+    const selectedSet = new Set(sched.dates);
     html += `<div class="pcms-sched-editor">
-      <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">วันที่เปิดให้บริการ (เลือกได้หลายวัน)</div>
-      <div class="pcms-day-row">`;
-    DAY_ORDER.forEach(d => {
-      const active = sched.days.includes(d);
-      html += `<span class="pcms-day-chip ${active ? 'active' : ''}" onclick="pcmsToggleScheduleDay('${programId}','${d}')">${DAY_META[d].full}</span>`;
-    });
+      <div style="font-size:11px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">วันที่เปิดให้บริการ (เลือกได้หลายวัน · 30 วันถัดไป)</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectAllDates('${programId}')">เลือกทุกวัน</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekdays('${programId}')">จันทร์–ศุกร์</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;" onclick="pcmsSelectWeekends('${programId}')">เสาร์–อาทิตย์</button>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:11px;color:var(--coral-dark);border-color:var(--coral);" onclick="pcmsClearDates('${programId}')">ล้างทั้งหมด</button>
+      </div>
+      <div class="pcms-date-grid">`;
+    for (let i = 0; i < DAYS_AHEAD; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const iso = _isoDate(d);
+      const active = selectedSet.has(iso);
+      const dowCode = DAY_ORDER.find(c => DAY_META[c].idx === d.getDay());
+      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+      html += `<div class="pcms-date-chip${active ? ' active' : ''}${isWeekend ? ' weekend' : ''}" onclick="pcmsToggleScheduleDate('${programId}','${iso}')">
+        <div class="dow">${DAY_META[dowCode].short}</div>
+        <div class="day">${d.getDate()}</div>
+        <div class="mo">${THAI_MONTHS[d.getMonth()]}</div>
+      </div>`;
+    }
     html += `</div>`;
 
     // Slots
@@ -12119,13 +11982,45 @@ function pcmsToggleScheduleEditor(programId) {
   }
 }
 
-function pcmsToggleScheduleDay(programId, day) {
+function pcmsToggleScheduleDate(programId, iso) {
   const prog = admState.programs.find(x => String(x.id) === String(programId));
   if (!prog) return;
-  if (!prog.schedule) prog.schedule = { days: [], slots: [] };
-  const idx = prog.schedule.days.indexOf(day);
-  if (idx >= 0) prog.schedule.days.splice(idx, 1);
-  else prog.schedule.days.push(day);
+  if (!prog.schedule) prog.schedule = { dates: [], slots: [] };
+  if (!Array.isArray(prog.schedule.dates)) prog.schedule.dates = [];
+  const idx = prog.schedule.dates.indexOf(iso);
+  if (idx >= 0) prog.schedule.dates.splice(idx, 1);
+  else prog.schedule.dates.push(iso);
+  pcmsRenderProgramSchedule(programId);
+}
+
+function _pcmsBulkSelectDates(programId, predicate) {
+  const prog = admState.programs.find(x => String(x.id) === String(programId));
+  if (!prog) return;
+  if (!prog.schedule) prog.schedule = { dates: [], slots: [] };
+  const start = new Date(TODAY); start.setHours(0, 0, 0, 0);
+  const set = new Set(prog.schedule.dates || []);
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    if (predicate(d)) set.add(_isoDate(d));
+  }
+  prog.schedule.dates = [...set].sort();
+  pcmsRenderProgramSchedule(programId);
+}
+
+function pcmsSelectAllDates(programId) {
+  _pcmsBulkSelectDates(programId, () => true);
+}
+function pcmsSelectWeekdays(programId) {
+  _pcmsBulkSelectDates(programId, d => d.getDay() >= 1 && d.getDay() <= 5);
+}
+function pcmsSelectWeekends(programId) {
+  _pcmsBulkSelectDates(programId, d => d.getDay() === 0 || d.getDay() === 6);
+}
+function pcmsClearDates(programId) {
+  const prog = admState.programs.find(x => String(x.id) === String(programId));
+  if (!prog || !prog.schedule) return;
+  prog.schedule.dates = [];
   pcmsRenderProgramSchedule(programId);
 }
 
@@ -12138,7 +12033,8 @@ function pcmsUpdateSlot(programId, index, field, value) {
 function pcmsAddSlot(programId) {
   const prog = admState.programs.find(x => String(x.id) === String(programId));
   if (!prog) return;
-  if (!prog.schedule) prog.schedule = { days: [], slots: [] };
+  if (!prog.schedule) prog.schedule = { dates: [], slots: [] };
+  if (!Array.isArray(prog.schedule.slots)) prog.schedule.slots = [];
   prog.schedule.slots.push({ start: '10:00', end: '11:00', capacity: 1 });
   pcmsRenderProgramSchedule(programId);
 }
@@ -12157,14 +12053,16 @@ function pcmsRemoveSlot(programId, index) {
 function generateSlotOptions(programId, daysAhead = 60) {
   const sched = getProgramSchedule(programId);
   if (!sched || !sched.slots || sched.slots.length === 0) return [];
-  const activeDayIdx = new Set(sched.days.map(d => DAY_META[d]?.idx).filter(i => i !== undefined));
+  const enabledDates = new Set(Array.isArray(sched.dates) ? sched.dates : []);
+  if (enabledDates.size === 0) return [];
   const out = [];
   const today = new Date(TODAY);
   today.setHours(0, 0, 0, 0);
   for (let offset = 0; offset < daysAhead; offset++) {
     const d = new Date(today);
     d.setDate(d.getDate() + offset);
-    if (!activeDayIdx.has(d.getDay())) continue;
+    const iso = _isoDate(d);
+    if (!enabledDates.has(iso)) continue;
     const dayCode = DAY_ORDER.find(c => DAY_META[c].idx === d.getDay());
     const dayName = DAY_META[dayCode].full;
     const dateLabel = `${dayName} ${d.getDate()} ${THAI_MONTHS[d.getMonth()]} ${d.getFullYear() + 543}`; // BE year
@@ -12172,7 +12070,7 @@ function generateSlotOptions(programId, daysAhead = 60) {
       out.push({
         value: `${dateLabel} · ${s.start}`,
         label: `${dateLabel} · ${s.start}–${s.end}${s.capacity ? ' · ' + s.capacity + ' ที่' : ''}`,
-        date: d.toISOString().slice(0, 10),
+        date: iso,
         start: s.start, end: s.end,
       });
     });
@@ -12732,16 +12630,16 @@ function fillTemplatePlaceholders(text) {
 }
 
 const TEMPLATE_PREVIEW_LOCALE = {
-  en: { from: 'From', to: 'To', date: 'Date', ref: 'Booking Reference', program: 'Program', partner: 'Partner', specialist: 'Specialist', datetime: 'Date · Time', location: 'Location', guests: 'Guests', tier: 'Pricing Tier', total: 'Total paid', dateVal: 'Wed, May 20, 2026 · 14:00', dateMeta: 'Wed, May 13, 2026 · 13:42 ICT', dateRemind: 'Tue, May 19, 2026 · 14:00 ICT · 24h before', dateCancel: 'Wed, May 13, 2026 · 13:58 ICT · Refund initiated', dateReceipt: 'Wed, May 13, 2026 · 13:59 ICT · Payment confirmed', viewMap: '📍 View on map', getDirections: '🧭 Get directions', dirRoute: '🧭 Open route', callPartner: '📞 Call partner', viewBooking: '📋 View booking', mapBlock: 'Mae Rim, Chiang Mai 50180', guestsVal: '2 adults', tierVal: 'Semi-Flexible · Free cancellation until May 13, 14:00', totalVal: '<strong>฿3,000</strong> via QR / PromptPay', csTitle: '🤝 Customer Service', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · 24/7 chatbot at wellnaya.app/chat', emergencyTitle: '🚨 Emergency', emergency: 'Contact Partner directly +66 89 XXX XXXX (Ajarn Niran) · 24/7 chatbot at wellnaya.app/chat', prepTitle: '📋 What to prepare (set by Partner):', prepList: ['Wear loose, comfortable clothing (yoga pants, t-shirt)', 'No heavy meals 2 hours before the session', 'Bring your own water bottle', 'Arrive 10 minutes early', "Let us know in advance if you're allergic to incense"], specialistContact: 'Ajarn Niran Khamphan · ☎ +66 89 XXX XXXX', refundTitle: '💰 Refund Details', refundService: 'Service amount', refundFee: 'Cancellation fee', refundTotal: 'Total refund', refundMethod: 'Refunded to <strong>QR / PromptPay</strong> · within <strong>3–5 business days</strong>',
+  en: { from: 'From', to: 'To', date: 'Date', ref: 'Booking Reference', program: 'Program', partner: 'Partner', specialist: 'Specialist', datetime: 'Date · Time', location: 'Location', guests: 'Guests', tier: 'Pricing Tier', total: 'Total paid', dateVal: 'Wed, May 20, 2026 · 14:00', dateMeta: 'Wed, May 13, 2026 · 13:42 ICT', dateRemind: 'Tue, May 19, 2026 · 14:00 ICT · 24h before', dateCancel: 'Wed, May 13, 2026 · 13:58 ICT · Refund initiated', dateReceipt: 'Wed, May 13, 2026 · 13:59 ICT · Payment confirmed', viewMap: '📍 View on map', getDirections: '🧭 Get directions', dirRoute: '🧭 Open route', callPartner: '📞 Call partner', viewBooking: '📋 View booking', mapBlock: 'Mae Rim, Chiang Mai 50180', guestsVal: '2 adults', tierVal: 'Semi-Flexible · Free cancellation until May 13, 14:00', totalVal: '<strong>฿3,000</strong> via QR / PromptPay', csTitle: '🤝 Customer Service', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX', emergencyTitle: '🚨 Emergency', emergency: 'Contact Partner directly +66 89 XXX XXXX (Ajarn Niran)', prepTitle: '📋 What to prepare (set by Partner):', prepList: ['Wear loose, comfortable clothing (yoga pants, t-shirt)', 'No heavy meals 2 hours before the session', 'Bring your own water bottle', 'Arrive 10 minutes early', "Let us know in advance if you're allergic to incense"], specialistContact: 'Ajarn Niran Khamphan · ☎ +66 89 XXX XXXX', refundTitle: '💰 Refund Details', refundService: 'Service amount', refundFee: 'Cancellation fee', refundTotal: 'Total refund', refundMethod: 'Refunded to <strong>QR / PromptPay</strong> · within <strong>3–5 business days</strong>',
     // Receipt
     receiptBadge: 'PAYMENT RECEIPT', receiptNo: 'Receipt No.', paidOn: 'Paid on', paidBy: 'Paid by', billTo: 'Bill to', desc: 'Description', qty: 'Qty', unit: 'Unit', amount: 'Amount', subtotal: 'Subtotal', cardFee: 'Card processing fee (3%)', transportation: 'Transportation', vat: 'VAT 7% (included)', totalPaid: 'TOTAL PAID', paymentMethod: 'Payment method', transactionId: 'Transaction ID', receiptItemDetails: '60 min session · May 20, 2026 · 14:00 · Semi-Flexible tier', legalReceipt: 'This is a payment receipt for record-keeping. For a full Thai Tax Invoice (VAT 7%), please request via your account dashboard.', requestTaxInv: '📄 Request Tax Invoice', companyAddress: 'Wellness Co., Ltd. · Tax ID: 0107556001234 · 123 Sukhumvit Rd, Bangkok 10110, Thailand' },
-  th: { from: 'จาก', to: 'ถึง', date: 'วันที่', ref: 'รหัสการจอง', program: 'โปรแกรม', partner: 'พาร์ตเนอร์', specialist: 'ผู้เชี่ยวชาญ', datetime: 'วัน · เวลา', location: 'สถานที่', guests: 'จำนวนผู้เข้าใช้บริการ', tier: 'ระดับราคา', total: 'ยอดชำระ', dateVal: 'พุธ 20 พ.ค. 2569 · 14:00', dateMeta: 'พุธ 13 พ.ค. 2569 · 13:42 ICT', dateRemind: 'อังคาร 19 พ.ค. 2569 · 14:00 ICT · 24 ชม. ก่อนกิจกรรม', dateCancel: 'พุธ 13 พ.ค. 2569 · 13:58 ICT · เริ่มคืนเงินแล้ว', dateReceipt: 'พุธ 13 พ.ค. 2569 · 13:59 ICT · ยืนยันการชำระเงินแล้ว', viewMap: '📍 ดูแผนที่', getDirections: '🧭 เปิดเส้นทาง', dirRoute: '🧭 เปิดเส้นทาง', callPartner: '📞 โทรหา Partner', viewBooking: '📋 ดูการจอง', mapBlock: 'แม่ริม เชียงใหม่ 50180', guestsVal: 'ผู้ใหญ่ 2 ท่าน', tierVal: 'Semi-Flexible · ยกเลิกฟรีถึง 13 พ.ค. 14:00', totalVal: '<strong>฿3,000</strong> ผ่าน QR / PromptPay', csTitle: '🤝 บริการลูกค้า', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · แชตบอท 24/7 ที่ wellnaya.app/chat', emergencyTitle: '🚨 ฉุกเฉิน', emergency: 'ติดต่อ Partner โดยตรง +66 89 XXX XXXX (อาจารย์นิรันดร์) · แชตบอท 24/7 ที่ wellnaya.app/chat', prepTitle: '📋 สิ่งที่ต้องเตรียม (กำหนดโดย Partner):', prepList: ['สวมเสื้อผ้าหลวม สบาย (โยคะแพนต์, เสื้อยืด)', 'งดอาหารหนัก 2 ชั่วโมงก่อนเริ่ม', 'นำขวดน้ำส่วนตัวมาเอง', 'มาถึง 10 นาทีก่อนเวลา', 'หากแพ้กลิ่นธูป กรุณาแจ้งล่วงหน้า'], specialistContact: 'อาจารย์นิรันดร์ คำพัน · ☎ +66 89 XXX XXXX', refundTitle: '💰 รายละเอียดคืนเงิน', refundService: 'ค่าโปรแกรม', refundFee: 'ค่าธรรมเนียมยกเลิก', refundTotal: 'คืนเงินรวม', refundMethod: 'คืนกลับ <strong>QR / PromptPay</strong> · ภายใน <strong>3–5 วันทำการ</strong>',
+  th: { from: 'จาก', to: 'ถึง', date: 'วันที่', ref: 'รหัสการจอง', program: 'โปรแกรม', partner: 'พาร์ตเนอร์', specialist: 'ผู้เชี่ยวชาญ', datetime: 'วัน · เวลา', location: 'สถานที่', guests: 'จำนวนผู้เข้าใช้บริการ', tier: 'ระดับราคา', total: 'ยอดชำระ', dateVal: 'พุธ 20 พ.ค. 2569 · 14:00', dateMeta: 'พุธ 13 พ.ค. 2569 · 13:42 ICT', dateRemind: 'อังคาร 19 พ.ค. 2569 · 14:00 ICT · 24 ชม. ก่อนกิจกรรม', dateCancel: 'พุธ 13 พ.ค. 2569 · 13:58 ICT · เริ่มคืนเงินแล้ว', dateReceipt: 'พุธ 13 พ.ค. 2569 · 13:59 ICT · ยืนยันการชำระเงินแล้ว', viewMap: '📍 ดูแผนที่', getDirections: '🧭 เปิดเส้นทาง', dirRoute: '🧭 เปิดเส้นทาง', callPartner: '📞 โทรหา Partner', viewBooking: '📋 ดูการจอง', mapBlock: 'แม่ริม เชียงใหม่ 50180', guestsVal: 'ผู้ใหญ่ 2 ท่าน', tierVal: 'Semi-Flexible · ยกเลิกฟรีถึง 13 พ.ค. 14:00', totalVal: '<strong>฿3,000</strong> ผ่าน QR / PromptPay', csTitle: '🤝 บริการลูกค้า', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX', emergencyTitle: '🚨 ฉุกเฉิน', emergency: 'ติดต่อ Partner โดยตรง +66 89 XXX XXXX (อาจารย์นิรันดร์)', prepTitle: '📋 สิ่งที่ต้องเตรียม (กำหนดโดย Partner):', prepList: ['สวมเสื้อผ้าหลวม สบาย (โยคะแพนต์, เสื้อยืด)', 'งดอาหารหนัก 2 ชั่วโมงก่อนเริ่ม', 'นำขวดน้ำส่วนตัวมาเอง', 'มาถึง 10 นาทีก่อนเวลา', 'หากแพ้กลิ่นธูป กรุณาแจ้งล่วงหน้า'], specialistContact: 'อาจารย์นิรันดร์ คำพัน · ☎ +66 89 XXX XXXX', refundTitle: '💰 รายละเอียดคืนเงิน', refundService: 'ค่าโปรแกรม', refundFee: 'ค่าธรรมเนียมยกเลิก', refundTotal: 'คืนเงินรวม', refundMethod: 'คืนกลับ <strong>QR / PromptPay</strong> · ภายใน <strong>3–5 วันทำการ</strong>',
     // Receipt
     receiptBadge: 'ใบเสร็จรับเงิน', receiptNo: 'เลขที่ใบเสร็จ', paidOn: 'วันที่ชำระเงิน', paidBy: 'ผู้ชำระ', billTo: 'ผู้รับใบเสร็จ', desc: 'รายการ', qty: 'จำนวน', unit: 'ราคา/หน่วย', amount: 'จำนวนเงิน', subtotal: 'ยอดรวมก่อนภาษี', cardFee: 'ค่าธรรมเนียมบัตรเครดิต (3%)', transportation: 'ค่าเดินทาง', vat: 'ภาษีมูลค่าเพิ่ม VAT 7% (รวมแล้ว)', totalPaid: 'ยอดชำระทั้งสิ้น', paymentMethod: 'ช่องทางชำระเงิน', transactionId: 'เลขที่รายการ', receiptItemDetails: 'เซสชั่น 60 นาที · 20 พ.ค. 2569 · 14:00 · Tier Semi-Flexible', legalReceipt: 'นี่คือใบเสร็จรับเงินสำหรับเก็บไว้เป็นหลักฐาน · หากต้องการ "ใบกำกับภาษีเต็มรูป (VAT 7%)" กรุณาขอผ่านบัญชีผู้ใช้ของคุณ', requestTaxInv: '📄 ขอใบกำกับภาษี', companyAddress: 'บริษัท เวลเนส จำกัด · เลขประจำตัวผู้เสียภาษี: 0107556001234 · 123 ถ.สุขุมวิท แขวงคลองตัน เขตวัฒนา กรุงเทพฯ 10110' },
-  zh: { from: '发件人', to: '收件人', date: '日期', ref: '预订编号', program: '项目', partner: '合作伙伴', specialist: '专家', datetime: '日期 · 时间', location: '地点', guests: '人数', tier: '价格层级', total: '已付金额', dateVal: '2026年5月20日 周三 · 14:00', dateMeta: '2026年5月13日 周三 · 13:42 ICT', dateRemind: '2026年5月19日 周二 · 14:00 ICT · 活动前 24 小时', dateCancel: '2026年5月13日 周三 · 13:58 ICT · 已启动退款', dateReceipt: '2026年5月13日 周三 · 13:59 ICT · 付款已确认', viewMap: '📍 查看地图', getDirections: '🧭 获取路线', dirRoute: '🧭 获取路线', callPartner: '📞 联系合作伙伴', viewBooking: '📋 查看预订', mapBlock: '清迈湄林 50180', guestsVal: '成人 2 位', tierVal: 'Semi-Flexible · 5月13日 14:00 前免费取消', totalVal: '<strong>฿3,000</strong> 通过 QR / PromptPay', csTitle: '🤝 客户服务', cs: '+66 53 XXX XXX · 微信 @wellnaya_cn · WhatsApp +66 99 XXX XXXX · 24/7 客服 wellnaya.app/chat', emergencyTitle: '🚨 紧急情况', emergency: '直接联系合作伙伴 +66 89 XXX XXXX (Niran 老师) · 24/7 客服 wellnaya.app/chat', prepTitle: '📋 准备清单（由合作伙伴设置）:', prepList: ['穿宽松舒适的衣服（瑜伽裤、T 恤）', '开始前 2 小时请勿进食', '自备水瓶', '请提前 10 分钟到达', '如果对香有过敏，请提前告知'], specialistContact: 'Niran Khamphan 老师 · ☎ +66 89 XXX XXXX', refundTitle: '💰 退款详情', refundService: '服务金额', refundFee: '取消费用', refundTotal: '退款总额', refundMethod: '退款方式 <strong>QR / PromptPay</strong> · 处理时间 <strong>3–5 个工作日</strong>',
+  zh: { from: '发件人', to: '收件人', date: '日期', ref: '预订编号', program: '项目', partner: '合作伙伴', specialist: '专家', datetime: '日期 · 时间', location: '地点', guests: '人数', tier: '价格层级', total: '已付金额', dateVal: '2026年5月20日 周三 · 14:00', dateMeta: '2026年5月13日 周三 · 13:42 ICT', dateRemind: '2026年5月19日 周二 · 14:00 ICT · 活动前 24 小时', dateCancel: '2026年5月13日 周三 · 13:58 ICT · 已启动退款', dateReceipt: '2026年5月13日 周三 · 13:59 ICT · 付款已确认', viewMap: '📍 查看地图', getDirections: '🧭 获取路线', dirRoute: '🧭 获取路线', callPartner: '📞 联系合作伙伴', viewBooking: '📋 查看预订', mapBlock: '清迈湄林 50180', guestsVal: '成人 2 位', tierVal: 'Semi-Flexible · 5月13日 14:00 前免费取消', totalVal: '<strong>฿3,000</strong> 通过 QR / PromptPay', csTitle: '🤝 客户服务', cs: '+66 53 XXX XXX · 微信 @wellnaya_cn · WhatsApp +66 99 XXX XXXX', emergencyTitle: '🚨 紧急情况', emergency: '直接联系合作伙伴 +66 89 XXX XXXX (Niran 老师)', prepTitle: '📋 准备清单（由合作伙伴设置）:', prepList: ['穿宽松舒适的衣服（瑜伽裤、T 恤）', '开始前 2 小时请勿进食', '自备水瓶', '请提前 10 分钟到达', '如果对香有过敏，请提前告知'], specialistContact: 'Niran Khamphan 老师 · ☎ +66 89 XXX XXXX', refundTitle: '💰 退款详情', refundService: '服务金额', refundFee: '取消费用', refundTotal: '退款总额', refundMethod: '退款方式 <strong>QR / PromptPay</strong> · 处理时间 <strong>3–5 个工作日</strong>',
     // Receipt
     receiptBadge: '付款收据', receiptNo: '收据编号', paidOn: '付款时间', paidBy: '付款人', billTo: '收款方', desc: '项目', qty: '数量', unit: '单价', amount: '金额', subtotal: '小计（不含税）', cardFee: '刷卡手续费 (3%)', transportation: '交通费', vat: '增值税 VAT 7% (含税)', totalPaid: '已付总额', paymentMethod: '支付方式', transactionId: '交易编号', receiptItemDetails: '60 分钟疗愈课程 · 2026年5月20日 · 14:00 · Semi-Flexible 套餐', legalReceipt: '本邮件为付款收据，仅供留存。如需正式「泰国增值税发票 (VAT 7%)」，请通过账户面板申请。', requestTaxInv: '📄 申请增值税发票', companyAddress: 'Wellness 有限公司 · 税号: 0107556001234 · 泰国曼谷素坤逸路 123 号 10110' },
-  ko: { from: '보낸사람', to: '받는사람', date: '날짜', ref: '예약 번호', program: '프로그램', partner: '파트너', specialist: '전문가', datetime: '일시', location: '장소', guests: '인원', tier: '가격 등급', total: '결제 금액', dateVal: '2026년 5월 20일 (수) · 14:00', dateMeta: '2026년 5월 13일 (수) · 13:42 ICT', dateRemind: '2026년 5월 19일 (화) · 14:00 ICT · 활동 24시간 전', dateCancel: '2026년 5월 13일 (수) · 13:58 ICT · 환불 처리 시작', dateReceipt: '2026년 5월 13일 (수) · 13:59 ICT · 결제 확인 완료', viewMap: '📍 지도 보기', getDirections: '🧭 길찾기', dirRoute: '🧭 길찾기', callPartner: '📞 파트너에게 전화', viewBooking: '📋 예약 보기', mapBlock: '매림, 치앙마이 50180', guestsVal: '성인 2명', tierVal: 'Semi-Flexible · 5월 13일 14:00까지 무료 취소 가능', totalVal: '<strong>฿3,000</strong> · QR / PromptPay', csTitle: '🤝 고객 서비스', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX · 24/7 챗봇 wellnaya.app/chat', emergencyTitle: '🚨 긴급', emergency: '파트너 직접 연락 +66 89 XXX XXXX (Ajarn Niran) · 24/7 챗봇 wellnaya.app/chat', prepTitle: '📋 준비 사항 (파트너 안내):', prepList: ['편안한 옷차림 (요가복, 티셔츠)', '세션 2시간 전에는 식사 자제', '개인 물병 지참', '10분 전에 도착', '향에 알레르기가 있으시면 미리 알려주세요'], specialistContact: 'Ajarn Niran Khamphan · ☎ +66 89 XXX XXXX', refundTitle: '💰 환불 상세', refundService: '서비스 금액', refundFee: '취소 수수료', refundTotal: '환불 총액', refundMethod: '환불 수단 <strong>QR / PromptPay</strong> · 영업일 기준 <strong>3–5일</strong> 이내',
+  ko: { from: '보낸사람', to: '받는사람', date: '날짜', ref: '예약 번호', program: '프로그램', partner: '파트너', specialist: '전문가', datetime: '일시', location: '장소', guests: '인원', tier: '가격 등급', total: '결제 금액', dateVal: '2026년 5월 20일 (수) · 14:00', dateMeta: '2026년 5월 13일 (수) · 13:42 ICT', dateRemind: '2026년 5월 19일 (화) · 14:00 ICT · 활동 24시간 전', dateCancel: '2026년 5월 13일 (수) · 13:58 ICT · 환불 처리 시작', dateReceipt: '2026년 5월 13일 (수) · 13:59 ICT · 결제 확인 완료', viewMap: '📍 지도 보기', getDirections: '🧭 길찾기', dirRoute: '🧭 길찾기', callPartner: '📞 파트너에게 전화', viewBooking: '📋 예약 보기', mapBlock: '매림, 치앙마이 50180', guestsVal: '성인 2명', tierVal: 'Semi-Flexible · 5월 13일 14:00까지 무료 취소 가능', totalVal: '<strong>฿3,000</strong> · QR / PromptPay', csTitle: '🤝 고객 서비스', cs: '+66 53 XXX XXX · LINE @wellnaya · WhatsApp +66 99 XXX XXXX', emergencyTitle: '🚨 긴급', emergency: '파트너 직접 연락 +66 89 XXX XXXX (Ajarn Niran)', prepTitle: '📋 준비 사항 (파트너 안내):', prepList: ['편안한 옷차림 (요가복, 티셔츠)', '세션 2시간 전에는 식사 자제', '개인 물병 지참', '10분 전에 도착', '향에 알레르기가 있으시면 미리 알려주세요'], specialistContact: 'Ajarn Niran Khamphan · ☎ +66 89 XXX XXXX', refundTitle: '💰 환불 상세', refundService: '서비스 금액', refundFee: '취소 수수료', refundTotal: '환불 총액', refundMethod: '환불 수단 <strong>QR / PromptPay</strong> · 영업일 기준 <strong>3–5일</strong> 이내',
     // Receipt
     receiptBadge: '결제 영수증', receiptNo: '영수증 번호', paidOn: '결제일시', paidBy: '결제자', billTo: '수취인', desc: '항목', qty: '수량', unit: '단가', amount: '금액', subtotal: '소계 (세금 별도)', cardFee: '카드 수수료 (3%)', transportation: '교통비', vat: '부가가치세 VAT 7% (포함)', totalPaid: '결제 총액', paymentMethod: '결제 수단', transactionId: '거래번호', receiptItemDetails: '60분 세션 · 2026년 5월 20일 · 14:00 · Semi-Flexible 등급', legalReceipt: '본 메일은 결제 보관용 영수증입니다. 정식 「태국 세금계산서 (VAT 7%)」가 필요하신 경우 계정 대시보드에서 신청해주세요.', requestTaxInv: '📄 세금계산서 신청', companyAddress: 'Wellness Co., Ltd. · 사업자등록번호: 0107556001234 · 태국 방콕 수쿰빗로 123, 10110' },
 };
@@ -14342,55 +14240,6 @@ function showAdmin(el, key, title, sub) {
   }
 }
 
-// ============ CHATBOT ============
-function toggleChat() {
-  document.getElementById('chatPanel').classList.toggle('open');
-  computeServiceStatus();
-}
-function chatQuick(intent) {
-  const mode = computeServiceStatus();
-  const humanReply = mode === 'live'
-    ? "Connecting you to a human agent now. Current hours: 09:00–18:00, every day. SLA: 15 min response. Stay here — an agent will join shortly."
-    : mode === 'standby'
-    ? "It's after standard CS hours (18:00–22:00). Standby team handles urgent cases (e.g. tomorrow's bookings). For your request, would you like me to flag this as Urgent?"
-    : "Human agents are offline (22:00–09:00). I've queued your message — an agent will follow up at 09:00 tomorrow. Want me to try answering meanwhile?";
-
-  const responses = {
-    faq: "Sure! Common questions:\n• What is the cancellation policy?\n• How do I modify my booking?\n• What payment methods are supported?\nPick one or type your question.",
-    booking: "I can look that up. Could you share your booking reference (WLN-CM-...)? Or sign in for one-click access.",
-    cancel: "Cancellation depends on your tier:\n• Flexible: free until 24h before\n• Semi-Flexible: free until 7 days before\n• Best Price: non-refundable\nWant me to check your booking?",
-    partner: "I can share info about any Partner — opening hours, certifications, programs, specialists, location and reviews. Which partner are you asking about?",
-    recommend: "Of course! Tell me your wellness goal — sleep, stress, energy, flexibility? I can suggest programs that fit.",
-    payment: "We accept: QR/PromptPay, Bank Transfer, TrueMoney, Rabbit LINE Pay, ShopeePay, Credit/Debit Card (+3% fee), Alipay, WeChat Pay, UnionPay. THB is default; USD/CNY supported.",
-    human: humanReply,
-  };
-  const labels = {
-    faq: 'Show me FAQs', booking: 'Check my booking', cancel: 'Cancellation policy',
-    partner: 'Partner info', recommend: 'Recommend a program', payment: 'Payment methods',
-    human: 'Talk to human agent',
-  };
-  appendMsg(labels[intent] || intent, 'user');
-  setTimeout(() => appendMsg(responses[intent], 'bot'), 600);
-}
-function appendMsg(text, who) {
-  const body = document.getElementById('chatBody');
-  const div = document.createElement('div');
-  div.className = 'chat-msg ' + who;
-  div.innerHTML = `<div class="chat-bubble">${text.replace(/\n/g, '<br/>')}</div>`;
-  body.appendChild(div);
-  body.scrollTop = body.scrollHeight;
-}
-function sendChat() {
-  const input = document.getElementById('chatInput');
-  const text = input.value.trim();
-  if (!text) return;
-  appendMsg(text, 'user');
-  input.value = '';
-  setTimeout(() => {
-    appendMsg("Thanks for your message — I'll do my best to help, or escalate to a human agent (09:00–22:00 standby).", 'bot');
-  }, 700);
-}
-
 /* ============ §3.1 PARTNER CONTENT CMS ============ */
 // Per-language storytelling content (in-memory store, would come from CMS API)
 const pcmsStoryData = {
@@ -14518,9 +14367,8 @@ const PCMS_LANG_LABEL = { en: '🇬🇧 EN', th: '🇹🇭 TH', zh: '🇨🇳 ZH
 
 /**
  * Switch the displayed language of the program list.
- * Reads data-name-{lang} / data-suitable-{lang} from each card and updates
- * the visible .pcms-program-name and .pcms-suitable-input · falls back to EN
- * if the chosen language is missing.
+ * Reads data-name-{lang} from each card and updates the visible
+ * .pcms-program-name · falls back to EN if the chosen language is missing.
  */
 function pcmsSwitchListLang(tabEl, lang) {
   // toggle tab state
@@ -14544,9 +14392,6 @@ function pcmsRenderCardForLang(card, lang) {
     name = card.dataset[`name${enSuffix}`] || card.querySelector('.pcms-program-name')?.firstChild?.textContent.trim() || '';
     isFallback = lang !== 'en';
   }
-  // Suitable (only fallback if empty)
-  let suitable = card.dataset[`suitable${suffix}`] || '';
-  if (!suitable) suitable = card.dataset[`suitable${enSuffix}`] || '';
 
   // Update name + langs pill
   const nameEl = card.querySelector('.pcms-program-name');
@@ -14559,9 +14404,6 @@ function pcmsRenderCardForLang(card, lang) {
       : '';
     nameEl.innerHTML = `${name}<span class="pcms-program-langs-pill" style="display:inline-block;margin-left:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:${pillBg};color:${pillColor};font-weight:700;letter-spacing:0.03em;vertical-align:middle;">🌐 ${langsFilled || 1}/4</span>${fallbackTag}`;
   }
-  // Update suitable textarea
-  const suitableEl = card.querySelector('.pcms-suitable-input');
-  if (suitableEl) suitableEl.value = suitable;
 }
 
 function pcmsCurrentListLang() {
@@ -14577,12 +14419,12 @@ function pcmsSwitchProgramLang(tabEl, lang) {
   document.querySelectorAll('#programFormModal [data-pform-field]').forEach(inp => {
     inp.style.display = (inp.dataset.lang === lang) ? '' : 'none';
   });
-  // update inline badges next to labels
+  // update inline badges next to labels (all multi-lang fields)
   const label = PCMS_LANG_LABEL[lang] || '🇬🇧 EN';
-  const nameBadge = document.getElementById('programFormNameLangBadge');
-  const sutBadge = document.getElementById('programFormSuitableLangBadge');
-  if (nameBadge) nameBadge.textContent = label;
-  if (sutBadge) sutBadge.textContent = label;
+  ['Name', 'Includes', 'Excludes', 'Cancel', 'Tips', 'Venue'].forEach(key => {
+    const badge = document.getElementById('programForm' + key + 'LangBadge');
+    if (badge) badge.textContent = label;
+  });
   pcmsRefreshProgramCoverage();
 }
 
@@ -14635,6 +14477,56 @@ function pcmsReadCardI18n(card, field) {
   return out;
 }
 
+// Drawer-detail helpers: bridge PROGRAM_DRAWER_DATA <-> program edit form
+const PCMS_DRAWER_LIST_FIELDS = ['includes', 'excludes', 'tips'];
+const PCMS_DRAWER_TEXT_FIELDS = ['cancelPolicy', 'venue'];
+
+function pcmsLoadDrawerData(programId) {
+  const data = PROGRAM_DRAWER_DATA[programId] || _cloneDrawerData();
+  PCMS_DRAWER_LIST_FIELDS.forEach(field => {
+    const values = {};
+    PCMS_PROGRAM_LANGS.forEach(lang => {
+      const arr = (data[field] && data[field][lang]) || [];
+      values[lang] = arr.join('\n');
+    });
+    pcmsSetProgramFormValues(field, values);
+  });
+  PCMS_DRAWER_TEXT_FIELDS.forEach(field => {
+    const values = {};
+    PCMS_PROGRAM_LANGS.forEach(lang => {
+      values[lang] = (data[field] && data[field][lang]) || '';
+    });
+    pcmsSetProgramFormValues(field, values);
+  });
+}
+
+function pcmsClearDrawerForm() {
+  [...PCMS_DRAWER_LIST_FIELDS, ...PCMS_DRAWER_TEXT_FIELDS].forEach(field => {
+    pcmsSetProgramFormValues(field, {});
+  });
+}
+
+function pcmsSaveDrawerData(programId) {
+  const data = PROGRAM_DRAWER_DATA[programId] || {};
+  PCMS_DRAWER_LIST_FIELDS.forEach(field => {
+    const raw = pcmsGetProgramFormValues(field);
+    data[field] = {};
+    PCMS_PROGRAM_LANGS.forEach(lang => {
+      data[field][lang] = raw[lang]
+        ? raw[lang].split('\n').map(s => s.trim()).filter(s => s.length)
+        : [];
+    });
+  });
+  PCMS_DRAWER_TEXT_FIELDS.forEach(field => {
+    const raw = pcmsGetProgramFormValues(field);
+    data[field] = {};
+    PCMS_PROGRAM_LANGS.forEach(lang => {
+      data[field][lang] = raw[lang] || '';
+    });
+  });
+  PROGRAM_DRAWER_DATA[programId] = data;
+}
+
 function pcmsOpenProgramForm(programId) {
   const modal = document.getElementById('programFormModal');
   const title = document.getElementById('programFormTitle');
@@ -14649,7 +14541,7 @@ function pcmsOpenProgramForm(programId) {
     pcmsProgramFormMode = 'edit';
     pcmsProgramFormTargetId = programId;
     const card = document.querySelector(`.pcms-program-card[data-program-id="${programId}"]`);
-    title.textContent = '✏ แก้ไขโปรแกรม';
+    title.textContent = '✏ แก้ไขรายละเอียดโปรแกรม';
     sub.textContent = 'แก้ไขรายละเอียดโปรแกรม · จะอัปเดต Partner Profile หลังบันทึก';
     submit.textContent = '💾 บันทึกการแก้ไข';
     if (card) {
@@ -14670,15 +14562,10 @@ function pcmsOpenProgramForm(programId) {
       dur.value = durMatch ? durMatch[1].trim() : '';
       price.value = priceMatch ? priceMatch[1].replace(/,/g, '') : '';
 
-      // Load multi-lang suitable (fallback to existing textarea value into EN)
-      const suitableI18n = pcmsReadCardI18n(card, 'suitable');
-      const suitableEl = card.querySelector('.pcms-suitable-input');
-      if (!suitableI18n.en && !suitableI18n.th && !suitableI18n.zh && !suitableI18n.ko) {
-        suitableI18n.en = suitableEl ? suitableEl.value : '';
-      }
-      pcmsSetProgramFormValues('suitable', suitableI18n);
-
       active.checked = card.dataset.active === '1';
+
+      // Load drawer details (includes/excludes/cancelPolicy/tips/venue × 4 langs)
+      pcmsLoadDrawerData(programId);
     }
   } else {
     pcmsProgramFormMode = 'add';
@@ -14687,11 +14574,11 @@ function pcmsOpenProgramForm(programId) {
     sub.textContent = 'กรอกรายละเอียดโปรแกรม · จะปรากฏใน Partner Profile หลังบันทึก';
     submit.textContent = '+ เพิ่มโปรแกรม';
     pcmsSetProgramFormValues('name', {});
-    pcmsSetProgramFormValues('suitable', {});
     img.value = '';
     dur.value = '';
     price.value = '';
     active.checked = true;
+    pcmsClearDrawerForm();
   }
 
   // Reset to EN tab and refresh coverage chips
@@ -14712,7 +14599,6 @@ function pcmsCloseProgramForm() {
 
 function pcmsSaveProgramForm() {
   const nameI18n = pcmsGetProgramFormValues('name');
-  const suitableI18n = pcmsGetProgramFormValues('suitable');
   const imgRaw = document.getElementById('programFormImg').value.trim();
   const dur = document.getElementById('programFormDuration').value.trim();
   const priceRaw = document.getElementById('programFormPrice').value.trim();
@@ -14730,7 +14616,6 @@ function pcmsSaveProgramForm() {
   // Resolve display values: prefer EN, else first non-empty
   const resolveLang = (i18n) => i18n.en || i18n.th || i18n.zh || i18n.ko || '';
   const displayName = resolveLang(nameI18n);
-  const displaySuitable = resolveLang(suitableI18n);
 
   // Count of languages translated
   const langsFilled = PCMS_PROGRAM_LANGS.filter(l => nameI18n[l]).length;
@@ -14744,7 +14629,6 @@ function pcmsSaveProgramForm() {
     PCMS_PROGRAM_LANGS.forEach(lang => {
       const suffix = lang.charAt(0).toUpperCase() + lang.slice(1);
       card.dataset[`name${suffix}`] = nameI18n[lang] || '';
-      card.dataset[`suitable${suffix}`] = suitableI18n[lang] || '';
     });
     card.dataset.langs = String(langsFilled);
   };
@@ -14773,6 +14657,7 @@ function pcmsSaveProgramForm() {
         pill.classList.add(isActive ? 'success' : 'warn');
         pill.textContent = isActive ? 'ใช้งาน' : 'ปิดใช้งาน';
       }
+      pcmsSaveDrawerData(pcmsProgramFormTargetId);
     }
     showToast(`✓ บันทึกการแก้ไข "${displayName}" · แปล ${langsFilled}/4 ภาษา`, 'success', 2200);
   } else {
@@ -14794,12 +14679,8 @@ function pcmsSaveProgramForm() {
         <div class="pcms-program-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="adm-pill ${isActive ? 'success' : 'warn'} program-status-pill">${isActive ? 'ใช้งาน' : 'ปิดใช้งาน'}</span>
           <div class="toggle-switch ${isActive ? 'on' : ''}" title="เปิด/ปิดการใช้งานโปรแกรม" onclick="pcmsToggleProgram(this)"></div>
-          <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm('${newId}')">✏ แก้ไข</button>
+          <button class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;" onclick="pcmsOpenProgramForm('${newId}')">✏ แก้ไขรายละเอียด</button>
         </div>
-      </div>
-      <div style="margin-top:12px;">
-        <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);">👤 Program นี้เหมาะกับใคร</label>
-        <textarea class="pcms-suitable-input" rows="2" placeholder="เช่น Stressed professionals · Light sleepers · Age 18-70">${displaySuitable}</textarea>
       </div>
       <div class="pcms-schedule-section" data-schedule-for="${newId}"></div>
     `;
@@ -14814,9 +14695,11 @@ function pcmsSaveProgramForm() {
         tiers: '', price: priceStr,
         bookings: 0,
         status: isActive ? 'live' : 'draft',
-        schedule: { days: [], slots: [] },
+        schedule: { dates: [], slots: [] },
       });
     }
+    // Save drawer details for the new program
+    pcmsSaveDrawerData(newId);
     // Render in the currently selected list language (adds the 🌐 X/4 pill and fallback warning if needed)
     pcmsRenderCardForLang(card, currentLang);
     pcmsRenderProgramSchedule(newId);
@@ -15151,6 +15034,63 @@ const AGDP_PROGRAMS = [
   },
 ];
 
+// Resolve schedule data from PCMS (admState.programs[].schedule) — single source of truth
+// Falls back to AGDP_PROGRAMS hardcoded defaults if no PCMS schedule exists yet.
+function _resolveAgdpTimes(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && adm.schedule && Array.isArray(adm.schedule.slots) && adm.schedule.slots.length) {
+    return adm.schedule.slots.map(s => s.start).filter(Boolean);
+  }
+  return p.times || [];
+}
+function _resolveAgdpDays(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && adm.schedule && Array.isArray(adm.schedule.days) && adm.schedule.days.length) {
+    return adm.schedule.days;
+  }
+  return p.schedule || [];
+}
+
+// ISO-date helpers for the per-date schedule model
+function _isoDate(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+function _resolveAgdpDates(p) {
+  const adm = (typeof admState !== 'undefined' && admState.programs)
+    ? admState.programs.find(x => String(x.id) === String(p.id))
+    : null;
+  if (adm && adm.schedule && Array.isArray(adm.schedule.dates) && adm.schedule.dates.length) {
+    return adm.schedule.dates;
+  }
+  return null;  // no per-date override · caller should fall back to day-of-week
+}
+// One-time migration: convert legacy schedule.days → schedule.dates for next N days
+function _migrateScheduleDays(daysAhead = 60) {
+  if (typeof admState === 'undefined' || !admState.programs) return;
+  const dayMap = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  admState.programs.forEach(prog => {
+    if (!prog.schedule) return;
+    if (prog.schedule.dates && prog.schedule.dates.length) return;  // already migrated
+    if (!Array.isArray(prog.schedule.days) || !prog.schedule.days.length) return;
+    const allowed = new Set(prog.schedule.days.map(d => dayMap[d]).filter(x => x !== undefined));
+    const dates = [];
+    const start = new Date(TODAY);
+    start.setHours(0, 0, 0, 0);
+    for (let i = 0; i < daysAhead; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      if (allowed.has(d.getDay())) dates.push(_isoDate(d));
+    }
+    prog.schedule.dates = dates;
+  });
+}
+
 const agdpState = {
   selectedDate: null,       // date strip date — for filtering programs
   bookingDate: null,        // mini-cal date — for right sidebar booking summary
@@ -15171,7 +15111,7 @@ function initAgdpPrograms() {
   if (!agdpState.bookingDate) agdpState.bookingDate = new Date(agdpState.selectedDate);
   if (!agdpState.selectedProgramId) agdpState.selectedProgramId = AGDP_PROGRAMS[0].id;
   if (!agdpState.sidebarProgramId) agdpState.sidebarProgramId = AGDP_PROGRAMS[0].id;
-  if (!agdpState.selectedTime) agdpState.selectedTime = AGDP_PROGRAMS[0].times[0];
+  if (!agdpState.selectedTime) agdpState.selectedTime = _resolveAgdpTimes(AGDP_PROGRAMS[0])[0];
   agdpState.calMonth = agdpState.bookingDate.getMonth();
   agdpState.calYear = agdpState.bookingDate.getFullYear();
   renderAgdpDateStrip();
@@ -15239,8 +15179,11 @@ function expandAgdpProgram(id) {
   agdpState.selectedProgramId = id;
   agdpState.sidebarProgramId = id;  // sidebar follows the most recently expanded program
   const p = AGDP_PROGRAMS.find(x => x.id === id);
-  if (p && (!agdpState.selectedTime || !p.times.includes(agdpState.selectedTime))) {
-    agdpState.selectedTime = p.times[0];
+  if (p) {
+    const times = _resolveAgdpTimes(p);
+    if (!agdpState.selectedTime || !times.includes(agdpState.selectedTime)) {
+      agdpState.selectedTime = times[0];
+    }
   }
   renderAgdpPrograms();
   renderPartnerSidebar();
@@ -15282,8 +15225,14 @@ function agdpNext() {
 
 function getAgdpAvailablePrograms() {
   if (!agdpState.selectedDate) return AGDP_PROGRAMS;
+  const selIso = _isoDate(agdpState.selectedDate);
   const dow = ['sun','mon','tue','wed','thu','fri','sat'][agdpState.selectedDate.getDay()];
-  return AGDP_PROGRAMS.filter(p => p.schedule && p.schedule.includes(dow));
+  return AGDP_PROGRAMS.filter(p => {
+    // Prefer per-date schedule (PCMS managed) — falls back to day-of-week for legacy/AGDP-only programs
+    const dates = _resolveAgdpDates(p);
+    if (dates) return dates.includes(selIso);
+    return _resolveAgdpDays(p).includes(dow);
+  });
 }
 
 function renderAgdpPrograms() {
@@ -15308,7 +15257,7 @@ function renderAgdpPrograms() {
   // If user explicitly collapsed (selectedProgramId === null), keep all collapsed.
   if (agdpState.selectedProgramId !== null && !available.find(p => p.id === agdpState.selectedProgramId)) {
     agdpState.selectedProgramId = available[0].id;
-    agdpState.selectedTime = available[0].times[0];
+    agdpState.selectedTime = _resolveAgdpTimes(available[0])[0];
   }
 
   available.forEach(p => {
@@ -15356,7 +15305,7 @@ function buildAgdpExpandedCard(p) {
 
         '<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">เลือกเวลา</div>' +
         '<div class="agdp-time-chips">' +
-          p.times.map(t =>
+          _resolveAgdpTimes(p).map(t =>
             '<span class="agdp-time-chip' + (t === agdpState.selectedTime ? ' active' : '') + '" onclick="selectAgdpTime(\'' + t + '\')">' + t + '</span>'
           ).join('') +
         '</div>' +
@@ -15477,9 +15426,10 @@ function renderPartnerSidebar() {
   // Time
   const timeEl = document.getElementById('psbTime');
   if (timeEl) {
-    timeEl.textContent = (agdpState.selectedTime && p.times.includes(agdpState.selectedTime))
+    const times = _resolveAgdpTimes(p);
+    timeEl.textContent = (agdpState.selectedTime && times.includes(agdpState.selectedTime))
       ? agdpState.selectedTime
-      : p.times[0];
+      : times[0];
   }
 
   // Price line: ฿ X,XXX X N
@@ -15513,77 +15463,141 @@ function isPrevAgdpMonthDisabled() {
 }
 
 // ===== Program Details Drawer (right side) =====
+// Default content shared by all programs at first; PCMS can override per-program.
+const PROGRAM_DRAWER_DEFAULTS = {
+  includes: {
+    en: [
+      'Session led by a certified specialist',
+      'Equipment used in session (singing bowls · herbs · mat · cushion)',
+      'Welcome herbal tea before & after session',
+      'Aromatherapy + essential oils',
+      'Clean restrooms · Parking · Free WiFi',
+      'Self-care guidance after session',
+      'Group insurance during session',
+    ],
+    th: [
+      'เซสชั่นนำโดยผู้เชี่ยวชาญที่ได้รับการรับรอง',
+      'อุปกรณ์ที่ใช้ในเซสชั่น (ขันธ์ขับเสียง · สมุนไพร · เสื่อ · หมอน)',
+      'ชาสมุนไพร welcome herbal tea ก่อน-หลังเซสชั่น',
+      'กลิ่นอโรมา + อโรมาบำบัด',
+      'ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi',
+      'คำแนะนำการดูแลตัวเองหลังเซสชั่น',
+      'ประกันภัยกลุ่มระหว่างเซสชั่น',
+    ],
+    zh: [],
+    ko: [],
+  },
+  excludes: {
+    en: ['Hotel pickup/drop-off fee', 'Tips and gratuities', 'Other personal expenses'],
+    th: ['ค่ารถรับ-ส่งจากที่พัก', 'ทิปและสินน้ำใจ', 'ค่าใช้จ่ายส่วนตัวอื่นๆ'],
+    zh: [],
+    ko: [],
+  },
+  cancelPolicy: {
+    en: 'Free cancellation up to 24 hours before the session · 50% fee charged after that · No-show: no refund',
+    th: 'ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น · หลังจากนั้นถูกหักค่าจอง 50% · ผู้ไม่มาตามนัด (No-show) ไม่ได้รับเงินคืน',
+    zh: '',
+    ko: '',
+  },
+  tips: {
+    en: [
+      'Arrive 10–15 minutes before the session',
+      'Wear loose, comfortable clothing',
+      'Not recommended for first-trimester pregnancy',
+      'Consult a doctor if you have health conditions',
+      'Please silence all devices in the session room',
+    ],
+    th: [
+      'ผู้เข้าร่วมควรมาก่อนเวลาเซสชั่น 10–15 นาที',
+      'สวมเสื้อผ้าหลวมๆ สบายๆ',
+      'ไม่แนะนำสำหรับผู้ตั้งครรภ์ในช่วงไตรมาสแรก',
+      'ผู้ที่มีปัญหาสุขภาพควรปรึกษาแพทย์ก่อนเข้าร่วม',
+      'กรุณาปิดเครื่องมือสื่อสารทุกชนิดในห้องเซสชั่น',
+    ],
+    zh: [],
+    ko: [],
+  },
+  venue: {
+    en: 'Saen Sabai Sound Bath Sanctuary\n88/9 Moo 2, Mae Rim Sub-district, Mae Rim District, Chiang Mai 50180\n🚗 ~30 minutes from Chiang Mai city · 12.4 km',
+    th: 'Saen Sabai Sound Bath Sanctuary\n88/9 หมู่ 2 ต.แม่ริม อ.แม่ริม จ.เชียงใหม่ 50180\n🚗 จากตัวเมืองเชียงใหม่ ~30 นาที · 12.4 กม.',
+    zh: '',
+    ko: '',
+  },
+};
+
+function _cloneDrawerData() { return JSON.parse(JSON.stringify(PROGRAM_DRAWER_DEFAULTS)); }
+
+// Per-program override store — PCMS edit form reads/writes here
+const PROGRAM_DRAWER_DATA = {
+  101: _cloneDrawerData(),
+  102: _cloneDrawerData(),
+  103: _cloneDrawerData(),
+};
+
+const DRAWER_LABELS = {
+  en: { cancelBadge: '✓ Free cancellation up to 24 hours', includes: "What's included", excludes: 'Not included', knowBeforeBooking: 'Know before booking', cancelPolicy: 'Cancellation policy', tips: 'Things to know', scheduleVenue: 'Schedule & venue', venue: 'Venue' },
+  th: { cancelBadge: '✓ ยกเลิกการจองฟรี ภายใน 24 ชั่วโมง', includes: 'บริการที่รวมอยู่ด้วย', excludes: 'ราคานี้ยังไม่รวม', knowBeforeBooking: 'สิ่งที่ควรรู้ก่อนจอง', cancelPolicy: 'นโยบายการยกเลิกการจอง', tips: 'ข้อควรทราบ', scheduleVenue: 'กำหนดการและสถานที่', venue: 'สถานที่ทำกิจกรรม' },
+  zh: { cancelBadge: '✓ 24 小时内免费取消', includes: '包含服务', excludes: '不包含', knowBeforeBooking: '预订前须知', cancelPolicy: '取消政策', tips: '注意事项', scheduleVenue: '行程与地点', venue: '活动场地' },
+  ko: { cancelBadge: '✓ 24시간 전 무료 취소', includes: '포함 사항', excludes: '불포함', knowBeforeBooking: '예약 전 알아두기', cancelPolicy: '취소 정책', tips: '주의사항', scheduleVenue: '일정 및 장소', venue: '장소' },
+};
+
+function _escDrawer(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function openProgramDrawer(programId) {
   const p = AGDP_PROGRAMS.find(x => x.id === programId);
   if (!p) return;
   const body = document.getElementById('agdpDrawerBody');
   if (!body) return;
 
-  body.innerHTML =
-    '<div class="agdp-drawer-title">' + p.name + '</div>' +
-    '<div class="agdp-drawer-cancel-badge">✓ ยกเลิกการจองฟรี ภายใน 24 ชั่วโมง</div>' +
+  const lang = state.lang || 'en';
+  const data = PROGRAM_DRAWER_DATA[programId] || PROGRAM_DRAWER_DEFAULTS;
+  const labels = DRAWER_LABELS[lang] || DRAWER_LABELS.en;
+  const resolveList = (field) => {
+    const obj = (data[field]) || {};
+    const v = obj[lang];
+    return (v && v.length ? v : (obj.en || [])) || [];
+  };
+  const resolveText = (field) => {
+    const obj = (data[field]) || {};
+    return obj[lang] || obj.en || '';
+  };
 
+  const includes = resolveList('includes');
+  const excludes = resolveList('excludes');
+  const cancelPolicy = resolveText('cancelPolicy');
+  const tips = resolveList('tips');
+  const venue = resolveText('venue');
+
+  const renderList = (title, items, liClass, ico) =>
+    !items.length ? '' :
     '<div class="agdp-drawer-section">' +
-      '<h4>บริการที่รวมอยู่ด้วย</h4>' +
+      '<h4>' + _escDrawer(title) + '</h4>' +
       '<ul class="agdp-drawer-list">' +
-        '<li class="included"><span class="ico">✓</span>เซสชั่นนำโดยผู้เชี่ยวชาญที่ได้รับการรับรอง</li>' +
-        '<li class="included"><span class="ico">✓</span>อุปกรณ์ที่ใช้ในเซสชั่น (ขันธ์ขับเสียง · สมุนไพร · เสื่อ · หมอน)</li>' +
-        '<li class="included"><span class="ico">✓</span>ชาสมุนไพร welcome herbal tea ก่อน-หลังเซสชั่น</li>' +
-        '<li class="included"><span class="ico">✓</span>กลิ่นอโรมา + อโรมาบำบัด</li>' +
-        '<li class="included"><span class="ico">✓</span>ห้องน้ำสะอาด · ที่จอดรถ · Free WiFi</li>' +
-        '<li class="included"><span class="ico">✓</span>คำแนะนำการดูแลตัวเองหลังเซสชั่น</li>' +
-        '<li class="included"><span class="ico">✓</span>ประกันภัยกลุ่มระหว่างเซสชั่น</li>' +
+        items.map(i => '<li class="' + liClass + '"><span class="ico">' + ico + '</span>' + _escDrawer(i) + '</li>').join('') +
       '</ul>' +
-    '</div>' +
-
-    '<div class="agdp-drawer-section">' +
-      '<h4>ราคานี้ยังไม่รวม</h4>' +
-      '<ul class="agdp-drawer-list">' +
-        '<li class="excluded"><span class="ico">✗</span>ค่ารถรับ-ส่งจากที่พัก</li>' +
-        '<li class="excluded"><span class="ico">✗</span>ทิปและสินน้ำใจ</li>' +
-        '<li class="excluded"><span class="ico">✗</span>ค่าใช้จ่ายส่วนตัวอื่นๆ</li>' +
-      '</ul>' +
-    '</div>' +
-
-    '<div class="agdp-drawer-section-header">สิ่งที่ควรรู้ก่อนจอง</div>' +
-
-    '<div class="agdp-drawer-accordion">' +
-      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
-        '<span>นโยบายการยกเลิกการจอง</span>' +
-        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
-      '</div>' +
-      '<div class="agdp-drawer-accordion-body">' +
-        'ยกเลิกได้ฟรีภายใน 24 ชั่วโมงก่อนเซสชั่น · หลังจากนั้นถูกหักค่าจอง 50% · ผู้ไม่มาตามนัด (No-show) ไม่ได้รับเงินคืน' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="agdp-drawer-accordion">' +
-      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
-        '<span>ข้อควรทราบ</span>' +
-        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
-      '</div>' +
-      '<div class="agdp-drawer-accordion-body">' +
-        '• ผู้เข้าร่วมควรมาก่อนเวลาเซสชั่น 10–15 นาที<br>' +
-        '• สวมเสื้อผ้าหลวมๆ สบายๆ<br>' +
-        '• ไม่แนะนำสำหรับผู้ตั้งครรภ์ในช่วงไตรมาสแรก<br>' +
-        '• ผู้ที่มีปัญหาสุขภาพควรปรึกษาแพทย์ก่อนเข้าร่วม<br>' +
-        '• กรุณาปิดเครื่องมือสื่อสารทุกชนิดในห้องเซสชั่น' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="agdp-drawer-section-header">กำหนดการและสถานที่</div>' +
-
-    '<div class="agdp-drawer-accordion">' +
-      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
-        '<span>สถานที่ทำกิจกรรม</span>' +
-        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
-      '</div>' +
-      '<div class="agdp-drawer-accordion-body">' +
-        '<strong>Saen Sabai Sound Bath Sanctuary</strong><br>' +
-        '88/9 หมู่ 2 ต.แม่ริม อ.แม่ริม จ.เชียงใหม่ 50180<br>' +
-        '🚗 จากตัวเมืองเชียงใหม่ ~30 นาที · 12.4 กม.' +
-      '</div>' +
     '</div>';
+
+  const renderAccordion = (title, bodyHtml) =>
+    !bodyHtml ? '' :
+    '<div class="agdp-drawer-accordion">' +
+      '<div class="agdp-drawer-accordion-head" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>' + _escDrawer(title) + '</span>' +
+        '<span class="agdp-drawer-accordion-toggle">▾</span>' +
+      '</div>' +
+      '<div class="agdp-drawer-accordion-body">' + bodyHtml + '</div>' +
+    '</div>';
+
+  body.innerHTML =
+    '<div class="agdp-drawer-title">' + _escDrawer(p.name) + '</div>' +
+    '<div class="agdp-drawer-cancel-badge">' + _escDrawer(labels.cancelBadge) + '</div>' +
+    renderList(labels.includes, includes, 'included', '✓') +
+    renderList(labels.excludes, excludes, 'excluded', '✗') +
+    ((cancelPolicy || tips.length) ? '<div class="agdp-drawer-section-header">' + _escDrawer(labels.knowBeforeBooking) + '</div>' : '') +
+    renderAccordion(labels.cancelPolicy, _escDrawer(cancelPolicy)) +
+    renderAccordion(labels.tips, tips.map(t => '• ' + _escDrawer(t)).join('<br>')) +
+    (venue ? '<div class="agdp-drawer-section-header">' + _escDrawer(labels.scheduleVenue) + '</div>' + renderAccordion(labels.venue, _escDrawer(venue).replace(/\n/g, '<br>')) : '');
 
   document.getElementById('agdpDrawerBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -15625,6 +15639,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCheckoutTotal();
   computeServiceStatus();
   setInterval(computeServiceStatus, 60 * 1000);
+  _migrateScheduleDays();
   renderAdmPartners();
   renderAdmPrograms();
   renderAdmBookings();
