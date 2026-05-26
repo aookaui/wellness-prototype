@@ -2129,7 +2129,7 @@ a { color: inherit; text-decoration: none; }
 .service-rules li strong { color: var(--primary-dark); }
 /* Communication channels grid */
 .cs-channel-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
   margin-top: 16px;
 }
 .cs-channel-card {
@@ -6192,31 +6192,31 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== BOOKINGS ===== -->
       <div class="adm-page" data-adm-page="bookings">
         <div class="adm-filter-bar">
-          <div class="adm-search-wrap"><input placeholder="ค้นหาด้วยรหัสอ้างอิง ลูกค้า พาร์ตเนอร์..."/></div>
+          <div class="adm-search-wrap"><input placeholder="Search by ref, customer, partner..." data-i18n-attr="placeholder" data-i18n-key="adm.bk.search"/></div>
           <select class="adm-filter-select" id="bookingStatusFilter" onchange="renderAdmBookings()">
-            <option value="">ทุกสถานะ</option>
-            <option value="confirmed">ยืนยันแล้ว</option>
-            <option value="pending">รอชำระเงิน</option>
-            <option value="completed">เสร็จสมบูรณ์</option>
-            <option value="cancelled">ยกเลิก</option>
-            <option value="noshow">ไม่มาตามนัด</option>
+            <option value="" data-i18n="adm.f.allStatus">All status</option>
+            <option value="confirmed" data-i18n="pill.confirmed">Confirmed</option>
+            <option value="pending" data-i18n="pill.pendingPay">Pending payment</option>
+            <option value="completed" data-i18n="pill.completed">Completed</option>
+            <option value="cancelled" data-i18n="adm.bk.cancelled">Cancelled</option>
+            <option value="noshow" data-i18n="pill.noshow">No-show</option>
           </select>
-          <select class="adm-filter-select"><option>ทุก Tier</option></select>
+          <select class="adm-filter-select"><option data-i18n="adm.bk.allTiers">All Tiers</option></select>
           <select class="adm-filter-select" id="bookingSourceFilter" onchange="renderAdmBookings()">
-            <option value="">ทุกที่มา (Source)</option>
+            <option value="" data-i18n="adm.bk.allSources">All sources</option>
             <option value="website">🌐 Website</option>
             <option value="walkin">🚶 Walk-in</option>
             <option value="phone">📞 Phone</option>
             <option value="line">💚 LINE</option>
             <option value="email">📧 Email</option>
-            <option value="partner">🏢 Partner รับเอง</option>
+            <option value="partner" data-i18n="adm.bk.srcPartner">🏢 Partner direct</option>
           </select>
-          <select class="adm-filter-select"><option>วันนี้</option><option>7 วันล่าสุด</option><option>30 วันล่าสุด</option></select>
-          <button class="adm-btn primary adm-btn-spacer" onclick="admBookingAdd()">+ จองให้ลูกค้า (Manual)</button>
+          <select class="adm-filter-select"><option data-i18n="adm.bk.today">Today</option><option data-i18n="adm.bk.last7">Last 7 days</option><option data-i18n="adm.bk.last30">Last 30 days</option></select>
+          <button class="adm-btn primary adm-btn-spacer" onclick="admBookingAdd()"><span data-i18n="adm.bk.addManual">+ Manual booking</span></button>
         </div>
         <div class="adm-card">
           <table class="adm-table">
-            <thead><tr><th>รหัสอ้างอิง</th><th>ลูกค้า</th><th>โปรแกรม · พาร์ตเนอร์</th><th>วัน-เวลา</th><th>Tier</th><th>ช่องทาง</th><th>ยอดรวม</th><th>สถานะ</th><th>การจัดการ</th></tr></thead>
+            <thead><tr><th data-i18n="adm.bk.col.ref">Ref ID</th><th data-i18n="adm.bk.col.customer">Customer</th><th data-i18n="adm.bk.col.programPartner">Program · Partner</th><th data-i18n="adm.bk.col.dateTime">Date · Time</th><th data-i18n="adm.bk.col.tier">Tier</th><th data-i18n="adm.bk.col.source">Source</th><th data-i18n="adm.bk.col.total">Total</th><th data-i18n="adm.bk.col.status">Status</th><th data-i18n="adm.bk.col.actions">Actions</th></tr></thead>
             <tbody id="admBookingsBody"></tbody>
           </table>
         </div>
@@ -9422,6 +9422,15 @@ const i18n = {
     'pill.confirmed': 'Confirmed', 'pill.pendingPay': 'Pending payment',
     'pill.completed': 'Completed', 'pill.cancelled': 'Cancelled · Refunded',
     'pill.noshow': 'No-show',
+    'adm.bk.search': 'Search by ref, customer, partner...',
+    'adm.bk.cancelled': 'Cancelled', 'adm.bk.allTiers': 'All Tiers',
+    'adm.bk.allSources': 'All sources', 'adm.bk.srcPartner': '🏢 Partner direct',
+    'adm.bk.today': 'Today', 'adm.bk.last7': 'Last 7 days', 'adm.bk.last30': 'Last 30 days',
+    'adm.bk.addManual': '+ Manual booking',
+    'adm.bk.col.ref': 'Ref ID', 'adm.bk.col.customer': 'Customer',
+    'adm.bk.col.programPartner': 'Program · Partner', 'adm.bk.col.dateTime': 'Date · Time',
+    'adm.bk.col.tier': 'Tier', 'adm.bk.col.source': 'Source',
+    'adm.bk.col.total': 'Total', 'adm.bk.col.status': 'Status', 'adm.bk.col.actions': 'Actions',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9628,6 +9637,15 @@ const i18n = {
     'pill.confirmed': 'ยืนยันแล้ว', 'pill.pendingPay': 'รอชำระเงิน',
     'pill.completed': 'เสร็จสมบูรณ์', 'pill.cancelled': 'ยกเลิก · คืนเงินแล้ว',
     'pill.noshow': 'ไม่มาตามนัด',
+    'adm.bk.search': 'ค้นหาด้วยรหัสอ้างอิง ลูกค้า พาร์ตเนอร์...',
+    'adm.bk.cancelled': 'ยกเลิก', 'adm.bk.allTiers': 'ทุก Tier',
+    'adm.bk.allSources': 'ทุกที่มา (Source)', 'adm.bk.srcPartner': '🏢 Partner รับเอง',
+    'adm.bk.today': 'วันนี้', 'adm.bk.last7': '7 วันล่าสุด', 'adm.bk.last30': '30 วันล่าสุด',
+    'adm.bk.addManual': '+ จองให้ลูกค้า (Manual)',
+    'adm.bk.col.ref': 'รหัสอ้างอิง', 'adm.bk.col.customer': 'ลูกค้า',
+    'adm.bk.col.programPartner': 'โปรแกรม · พาร์ตเนอร์', 'adm.bk.col.dateTime': 'วัน-เวลา',
+    'adm.bk.col.tier': 'Tier', 'adm.bk.col.source': 'ช่องทาง',
+    'adm.bk.col.total': 'ยอดรวม', 'adm.bk.col.status': 'สถานะ', 'adm.bk.col.actions': 'การจัดการ',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9831,6 +9849,15 @@ const i18n = {
     'pill.confirmed': '已确认', 'pill.pendingPay': '待付款',
     'pill.completed': '已完成', 'pill.cancelled': '已取消 · 已退款',
     'pill.noshow': '未到场',
+    'adm.bk.search': '按订单号、客户、合作伙伴搜索...',
+    'adm.bk.cancelled': '已取消', 'adm.bk.allTiers': '所有 Tier',
+    'adm.bk.allSources': '所有来源', 'adm.bk.srcPartner': '🏢 合作伙伴直接',
+    'adm.bk.today': '今天', 'adm.bk.last7': '最近 7 天', 'adm.bk.last30': '最近 30 天',
+    'adm.bk.addManual': '+ 手动预订',
+    'adm.bk.col.ref': '订单号', 'adm.bk.col.customer': '客户',
+    'adm.bk.col.programPartner': '项目 · 合作伙伴', 'adm.bk.col.dateTime': '日期 · 时间',
+    'adm.bk.col.tier': 'Tier', 'adm.bk.col.source': '来源',
+    'adm.bk.col.total': '总额', 'adm.bk.col.status': '状态', 'adm.bk.col.actions': '操作',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -10034,6 +10061,15 @@ const i18n = {
     'pill.confirmed': '확정됨', 'pill.pendingPay': '결제 대기',
     'pill.completed': '완료됨', 'pill.cancelled': '취소됨 · 환불됨',
     'pill.noshow': '미참석',
+    'adm.bk.search': '예약번호, 고객, 파트너로 검색...',
+    'adm.bk.cancelled': '취소됨', 'adm.bk.allTiers': '모든 Tier',
+    'adm.bk.allSources': '모든 출처', 'adm.bk.srcPartner': '🏢 파트너 직접',
+    'adm.bk.today': '오늘', 'adm.bk.last7': '최근 7일', 'adm.bk.last30': '최근 30일',
+    'adm.bk.addManual': '+ 수동 예약',
+    'adm.bk.col.ref': '예약번호', 'adm.bk.col.customer': '고객',
+    'adm.bk.col.programPartner': '프로그램 · 파트너', 'adm.bk.col.dateTime': '날짜 · 시간',
+    'adm.bk.col.tier': 'Tier', 'adm.bk.col.source': '출처',
+    'adm.bk.col.total': '합계', 'adm.bk.col.status': '상태', 'adm.bk.col.actions': '관리',
   }
 };
 
