@@ -92,6 +92,9 @@ a { color: inherit; text-decoration: none; }
 .nav-search svg { color: var(--primary); flex-shrink: 0; }
 
 .nav-actions { display: flex; align-items: center; gap: 10px; }
+/* Hide language switcher on back-office pages (admin / partner portal) */
+body.back-office #langDropdown,
+body.back-office #mobileLangSection { display: none !important; }
 .province-select, .lang-select {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 12px; border: 1px solid var(--border);
@@ -4250,7 +4253,7 @@ a { color: inherit; text-decoration: none; }
     </div>
   </div>
 
-  <div class="mobile-drawer-section">
+  <div class="mobile-drawer-section" id="mobileLangSection">
     <h5 data-i18n="mob.lang.title">Language · ภาษา · 语言 · 언어</h5>
     <div class="mobile-drawer-lang-grid" id="mobileDrawerLangGrid"></div>
   </div>
@@ -12143,7 +12146,27 @@ function closeAllDropdowns() {
 }
 document.addEventListener('click', closeAllDropdowns);
 
+let _prevLangBeforeBackOffice = null;
+const _BACK_OFFICE_PAGES = new Set(['admin', 'portal']);
+
 function showPage(name) {
+  // Back-office (admin / portal) defaults to Thai and hides the language switcher.
+  // Restore previous language when leaving back-office.
+  const wasBackOffice = _BACK_OFFICE_PAGES.has(state.page);
+  const isBackOffice = _BACK_OFFICE_PAGES.has(name);
+  if (isBackOffice && !wasBackOffice) {
+    if (state.lang !== 'th') {
+      _prevLangBeforeBackOffice = state.lang;
+      setLang('th');
+    }
+  } else if (!isBackOffice && wasBackOffice) {
+    if (_prevLangBeforeBackOffice && _prevLangBeforeBackOffice !== state.lang) {
+      setLang(_prevLangBeforeBackOffice);
+    }
+    _prevLangBeforeBackOffice = null;
+  }
+  document.body.classList.toggle('back-office', isBackOffice);
+
   state.page = name;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelector(`[data-page="${name}"]`).classList.add('active');
@@ -17637,6 +17660,40 @@ const TH_MONTHS = ['มกราคม','กุมภาพันธ์','มี
 const TH_DOW_SHORT = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
 const TH_MO_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
+// Locale-aware month/dow arrays for the customer-facing calendar (mini-cal + date strip).
+// Keys: month full + short (3-letter), dow narrow (1-3 chars). Year shown as BE for TH, AD otherwise.
+const LOCALE_DATE = {
+  en: {
+    monthsFull: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    dowNarrow: ['S','M','T','W','T','F','S'],
+    dowShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    yearOffset: 0,
+  },
+  th: {
+    monthsFull: ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
+    monthsShort: ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
+    dowNarrow: ['อา','จ','อ','พ','พฤ','ศ','ส'],
+    dowShort: ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],
+    yearOffset: 543,
+  },
+  zh: {
+    monthsFull: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    dowNarrow: ['日','一','二','三','四','五','六'],
+    dowShort: ['周日','周一','周二','周三','周四','周五','周六'],
+    yearOffset: 0,
+  },
+  ko: {
+    monthsFull: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    monthsShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    dowNarrow: ['일','월','화','수','목','금','토'],
+    dowShort: ['일','월','화','수','목','금','토'],
+    yearOffset: 0,
+  },
+};
+function _loc() { return LOCALE_DATE[state.lang] || LOCALE_DATE.en; }
+
 function initAgdpPrograms() {
   if (!agdpState.selectedDate) agdpState.selectedDate = new Date(TODAY);
   if (!agdpState.bookingDate) agdpState.bookingDate = new Date(agdpState.selectedDate);
@@ -17655,6 +17712,7 @@ function renderAgdpDateStrip() {
   if (!strip) return;
   strip.innerHTML = '';
   const sel = agdpState.selectedDate;
+  const loc = _loc();
   for (let i = 0; i < 7; i++) {
     const d = new Date(TODAY);
     d.setDate(TODAY.getDate() + i);
@@ -17662,9 +17720,9 @@ function renderAgdpDateStrip() {
     const cell = document.createElement('div');
     cell.className = 'agdp-date-cell' + (isActive ? ' active' : '');
     cell.innerHTML =
-      '<div class="mo">' + TH_MO_SHORT[d.getMonth()] + '</div>' +
+      '<div class="mo">' + loc.monthsShort[d.getMonth()] + '</div>' +
       '<div class="day">' + d.getDate() + '</div>' +
-      '<div class="dow">' + TH_DOW_SHORT[d.getDay()] + '</div>';
+      '<div class="dow">' + loc.dowShort[d.getDay()] + '</div>';
     const dCopy = new Date(d);
     cell.onclick = () => selectAgdpDateFromStrip(dCopy);
     strip.appendChild(cell);
@@ -17896,7 +17954,8 @@ function buildAgdpMiniCalendar() {
   const year = agdpState.calYear;
   const month = agdpState.calMonth;
   const monthDate = new Date(year, month, 1);
-  const monthLabel = TH_MONTHS[month] + ' ' + (year + 543);
+  const loc = _loc();
+  const monthLabel = loc.monthsFull[month] + ' ' + (year + loc.yearOffset);
 
   let html =
     '<div class="agdp-mini-cal-head">' +
@@ -17908,7 +17967,7 @@ function buildAgdpMiniCalendar() {
     '</div>' +
     '<div class="agdp-mini-cal-grid">';
 
-  ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(d => {
+  loc.dowNarrow.forEach(d => {
     html += '<div class="dow-label">' + d + '</div>';
   });
 
@@ -17959,10 +18018,11 @@ function renderPartnerSidebar() {
   const thumbEl = document.getElementById('psbThumb');
   if (thumbEl) thumbEl.src = 'https://images.unsplash.com/' + p.img + '?w=300&q=80';
 
-  // Date — Thai format (BE year)
+  // Date — locale-aware (BE year for TH, AD for others)
   const dateEl = document.getElementById('psbDate');
   if (dateEl) {
-    dateEl.textContent = bd.getDate() + ' ' + TH_MO_SHORT[bd.getMonth()] + ' ' + (bd.getFullYear() + 543);
+    const loc = _loc();
+    dateEl.textContent = bd.getDate() + ' ' + loc.monthsShort[bd.getMonth()] + ' ' + (bd.getFullYear() + loc.yearOffset);
   }
 
   // Time
