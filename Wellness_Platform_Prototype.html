@@ -8886,31 +8886,31 @@ Since 2019, we've welcomed 5,000+ guests from 42 countries, each leaving with me
 
     <div style="text-align:center;margin-bottom:14px;">
       <div style="width:54px;height:54px;margin:0 auto 10px;background:linear-gradient(135deg,#0d2820,#2e5544);border-radius:14px;display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:800;">🔐</div>
-      <div style="display:inline-flex;align-items:center;gap:6px;background:#0d2820;color:#a7d9c4;padding:4px 12px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;margin-bottom:8px;letter-spacing:0.04em;">⚙️ ADMIN BACK-OFFICE</div>
-      <h2 style="font-size:22px;font-weight:800;">Admin Sign In</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:4px;">เข้าสู่ระบบหลังบ้าน · เฉพาะผู้ใช้งานที่ได้รับสิทธิ์</p>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#0d2820;color:#a7d9c4;padding:4px 12px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;margin-bottom:8px;letter-spacing:0.04em;" data-i18n="login.pill">⚙️ ADMIN BACK-OFFICE</div>
+      <h2 style="font-size:22px;font-weight:800;" data-i18n="login.title">Admin Sign In</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;" data-i18n="login.sub">Back-office access · Authorized users only</p>
     </div>
 
     <div class="auth-field">
-      <label>Username</label>
+      <label data-i18n="login.username">Username</label>
       <input type="text" id="adminLoginUser" placeholder="username" value="superadmin"/>
-      <div style="font-size:11px;color:var(--muted);margin-top:4px;">ทดสอบ: <strong>superadmin</strong> · <strong>krit</strong> · <strong>preeda</strong> · password: <strong>demo</strong></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;"><span data-i18n="login.demoHint">Demo:</span> <strong>superadmin</strong> · <strong>krit</strong> · <strong>preeda</strong> · <span data-i18n="login.password">password</span>: <strong>demo</strong></div>
     </div>
     <div class="auth-field">
-      <label>รหัสผ่าน</label>
+      <label data-i18n="login.password">Password</label>
       <input type="password" id="adminLoginPass" placeholder="••••••••" value="demo"/>
     </div>
-    <span class="auth-forgot">ลืมรหัสผ่าน? · ติดต่อ Super Admin</span>
-    <button class="btn btn-primary btn-lg btn-block" onclick="adminLoginSubmit()">เข้าสู่ระบบ Admin →</button>
+    <span class="auth-forgot" data-i18n="login.forgot">Forgot password? · Contact Super Admin</span>
+    <button class="btn btn-primary btn-lg btn-block" onclick="adminLoginSubmit()" data-i18n="login.submit">Sign in →</button>
 
     <div class="auth-info" style="background:var(--bg);border-color:var(--border-strong);">
-      🔒 <span>การเข้าสู่ระบบทุกครั้งบันทึกใน Audit Log · มี 2FA แนะนำใน Production · Session timeout 30 นาที</span>
+      🔒 <span data-i18n="login.audit">All sign-ins are logged in the Audit Log · 2FA recommended in Production · Session timeout 30 minutes</span>
     </div>
 
     <!-- Self-registration is NOT allowed -->
     <div style="margin-top:18px;padding:14px;background:#fff8f3;border:1px solid #ffd9c5;border-radius:10px;text-align:center;font-size:13px;color:var(--coral-dark);">
-      <strong>🚫 ไม่สามารถสมัครเองได้</strong><br/>
-      <span style="font-size:12px;color:var(--text-soft);">บัญชี Admin ต้องสร้างโดย Super Admin เท่านั้น · ติดต่อทีมระบบที่ <a href="mailto:super@wellnaya.app" style="color:var(--primary);">super@wellnaya.app</a></span>
+      <strong data-i18n="login.noSelfReg">🚫 Self-registration is disabled</strong><br/>
+      <span style="font-size:12px;color:var(--text-soft);"><span data-i18n="login.contactSuper">Admin accounts can only be created by a Super Admin · Contact the system team at</span> <a href="mailto:super@wellnaya.app" style="color:var(--primary);">super@wellnaya.app</a></span>
     </div>
   </div>
 </div>
@@ -9440,6 +9440,17 @@ const i18n = {
     'pcms.openPreview': '👁 Open preview', 'pcms.preview': '👁 Preview',
     'pcms.savePublish': '💾 Save & publish',
     'adm.close': 'Close',
+    'toast.filtersCleared': '↻ All filters cleared',
+    'toast.cancelReason': 'Please select a cancellation reason',
+    'toast.cancelConfirm': 'Please confirm the cancellation by checking the box',
+    'login.pill': '⚙️ ADMIN BACK-OFFICE', 'login.title': 'Admin Sign In',
+    'login.sub': 'Back-office access · Authorized users only',
+    'login.username': 'Username', 'login.password': 'Password', 'login.demoHint': 'Demo:',
+    'login.forgot': 'Forgot password? · Contact Super Admin',
+    'login.submit': 'Sign in →',
+    'login.audit': 'All sign-ins are logged in the Audit Log · 2FA recommended in Production · Session timeout 30 minutes',
+    'login.noSelfReg': '🚫 Self-registration is disabled',
+    'login.contactSuper': 'Admin accounts can only be created by a Super Admin · Contact the system team at',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9664,6 +9675,17 @@ const i18n = {
     'pcms.openPreview': '👁 เปิดตัวอย่าง', 'pcms.preview': '👁 ดูตัวอย่าง',
     'pcms.savePublish': '💾 บันทึก & เผยแพร่',
     'adm.close': 'ปิด',
+    'toast.filtersCleared': '↻ ล้างตัวกรองทั้งหมดแล้ว',
+    'toast.cancelReason': 'กรุณาเลือกเหตุผลที่ยกเลิก',
+    'toast.cancelConfirm': 'กรุณายืนยันการยกเลิกในกล่องเครื่องหมายถูก',
+    'login.pill': '⚙️ ADMIN BACK-OFFICE', 'login.title': 'เข้าสู่ระบบ Admin',
+    'login.sub': 'เข้าสู่ระบบหลังบ้าน · เฉพาะผู้ใช้งานที่ได้รับสิทธิ์',
+    'login.username': 'ชื่อผู้ใช้', 'login.password': 'รหัสผ่าน', 'login.demoHint': 'ทดสอบ:',
+    'login.forgot': 'ลืมรหัสผ่าน? · ติดต่อ Super Admin',
+    'login.submit': 'เข้าสู่ระบบ →',
+    'login.audit': 'การเข้าสู่ระบบทุกครั้งบันทึกใน Audit Log · มี 2FA แนะนำใน Production · Session timeout 30 นาที',
+    'login.noSelfReg': '🚫 ไม่สามารถสมัครเองได้',
+    'login.contactSuper': 'บัญชี Admin ต้องสร้างโดย Super Admin เท่านั้น · ติดต่อทีมระบบที่',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9885,6 +9907,17 @@ const i18n = {
     'pcms.openPreview': '👁 打开预览', 'pcms.preview': '👁 预览',
     'pcms.savePublish': '💾 保存并发布',
     'adm.close': '关闭',
+    'toast.filtersCleared': '↻ 已清除所有筛选',
+    'toast.cancelReason': '请选择取消原因',
+    'toast.cancelConfirm': '请勾选确认框以确认取消',
+    'login.pill': '⚙️ 管理后台', 'login.title': '管理员登录',
+    'login.sub': '后台访问 · 仅限授权用户',
+    'login.username': '用户名', 'login.password': '密码', 'login.demoHint': '演示:',
+    'login.forgot': '忘记密码？· 联系超级管理员',
+    'login.submit': '登录 →',
+    'login.audit': '所有登录均记录在审计日志 · 生产环境建议启用 2FA · 会话超时 30 分钟',
+    'login.noSelfReg': '🚫 禁止自助注册',
+    'login.contactSuper': '管理员账户只能由超级管理员创建 · 联系系统团队',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -10106,6 +10139,17 @@ const i18n = {
     'pcms.openPreview': '👁 미리보기 열기', 'pcms.preview': '👁 미리보기',
     'pcms.savePublish': '💾 저장 및 게시',
     'adm.close': '닫기',
+    'toast.filtersCleared': '↻ 모든 필터가 초기화되었습니다',
+    'toast.cancelReason': '취소 사유를 선택해주세요',
+    'toast.cancelConfirm': '체크박스를 선택하여 취소를 확인해주세요',
+    'login.pill': '⚙️ 관리자 백오피스', 'login.title': '관리자 로그인',
+    'login.sub': '백오피스 접근 · 권한이 있는 사용자만',
+    'login.username': '사용자명', 'login.password': '비밀번호', 'login.demoHint': '데모:',
+    'login.forgot': '비밀번호 찾기 · 슈퍼 관리자에게 문의',
+    'login.submit': '로그인 →',
+    'login.audit': '모든 로그인은 감사 로그에 기록됩니다 · 프로덕션에서는 2FA 권장 · 세션 만료 30분',
+    'login.noSelfReg': '🚫 자가 등록 불가',
+    'login.contactSuper': '관리자 계정은 슈퍼 관리자만 생성 가능 · 시스템 팀에 문의',
   }
 };
 
@@ -10534,7 +10578,7 @@ function clearBrowseFilters() {
   const sortSel = document.getElementById('browseSortSelect');
   if (sortSel) sortSel.value = 'ai';
   applyBrowseFilters();
-  showToast('↻ ล้างตัวกรองทั้งหมดแล้ว', 'info', 1500);
+  showToast(t('toast.filtersCleared','↻ All filters cleared'), 'info', 1500);
 }
 
 function openPartner(id) { showPage('partner'); }
@@ -10692,8 +10736,8 @@ function closeCancelBooking() {
 function confirmCancelBooking() {
   const reason = document.getElementById('cancelReason').value;
   const accept = document.getElementById('cancelAccept').checked;
-  if (!reason) { showToast('กรุณาเลือกเหตุผลที่ยกเลิก', 'warn', 2000); return; }
-  if (!accept) { showToast('กรุณายืนยันการยกเลิกในกล่องเครื่องหมายถูก', 'warn', 2200); return; }
+  if (!reason) { showToast(t('toast.cancelReason','Please select a cancellation reason'), 'warn', 2000); return; }
+  if (!accept) { showToast(t('toast.cancelConfirm','Please confirm the cancellation by checking the box'), 'warn', 2200); return; }
   closeCancelBooking();
   showToast('✓ ยกเลิกการจอง WLN-CM-2026-058391 แล้ว · กำลังคืน ฿2,780 กลับ QR/PromptPay · ส่งอีเมลยืนยันแล้ว', 'success', 4000);
 }
