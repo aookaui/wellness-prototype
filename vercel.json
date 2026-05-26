@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/Wellness_Platform_Prototype.html" }
+  ]
+}
