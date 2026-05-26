@@ -6051,32 +6051,32 @@ a { color: inherit; text-decoration: none; }
         <span class="adm-brand-role">SUPER ADMIN</span>
       </div>
 
-      <div class="adm-nav-section">ภาพรวม</div>
-      <div class="adm-nav-item active" onclick="showAdmin(this, 'dashboard', 'แดชบอร์ด', 'ภาพรวมระบบแบบเรียลไทม์')"><span class="ico">📊</span>แดชบอร์ด</div>
+      <div class="adm-nav-section" data-i18n="adm.sec.overview">Overview</div>
+      <div class="adm-nav-item active" onclick="showAdmin(this, 'dashboard')"><span class="ico">📊</span><span data-i18n="adm.nav.dashboard">Dashboard</span></div>
 
-      <div class="adm-nav-section">จัดการเนื้อหา</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'partners', 'พาร์ตเนอร์', 'จัดการพาร์ตเนอร์สุขภาพทุกจังหวัด')"><span class="ico">🏢</span>พาร์ตเนอร์ <span class="num">6</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'programs', 'โปรแกรม', 'โปรแกรมที่พาร์ตเนอร์ให้บริการ')"><span class="ico">🌿</span>โปรแกรม <span class="num">124</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'specialists', 'ผู้เชี่ยวชาญ', 'ประวัติและข้อมูลผู้เชี่ยวชาญ')"><span class="ico">👥</span>ผู้เชี่ยวชาญ</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'certs', 'การรับรอง', 'รางวัล ใบรับรอง และการติดตามวันหมดอายุ')"><span class="ico">🏆</span>การรับรอง <span class="num">2</span></div>
+      <div class="adm-nav-section" data-i18n="adm.sec.content">Content</div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'partners')"><span class="ico">🏢</span><span data-i18n="adm.nav.partners">Partners</span> <span class="num">6</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'programs')"><span class="ico">🌿</span><span data-i18n="adm.nav.programs">Programs</span> <span class="num">124</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'specialists')"><span class="ico">👥</span><span data-i18n="adm.nav.specialists">Specialists</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'certs')"><span class="ico">🏆</span><span data-i18n="adm.nav.certs">Certifications</span> <span class="num">2</span></div>
 
-      <div class="adm-nav-section">การดำเนินงาน</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'bookings', 'การจอง', 'การจองทั้งหมดในระบบ')"><span class="ico">📅</span>การจอง <span class="num">24</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'slots', 'จัดการรอบเวลา', 'ดูที่นั่ง · เพิ่มรอบ Override · Real-time · เฉพาะ Admin')"><span class="ico">🪑</span>จัดการรอบเวลา <span class="num" id="admSlotsBadge">--</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'taxInvoices', 'ใบกำกับภาษี', 'จัดการคำขอออกใบกำกับภาษี · VAT 7%')"><span class="ico">📄</span>ใบกำกับภาษี <span class="num" style="background:var(--coral);">2</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'reviews', 'ตรวจสอบรีวิว', 'รีวิวที่รอการตรวจสอบ')"><span class="ico">💬</span>รีวิว <span class="num">3</span></div>
+      <div class="adm-nav-section" data-i18n="adm.sec.ops">Operations</div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'bookings')"><span class="ico">📅</span><span data-i18n="adm.nav.bookings">Bookings</span> <span class="num">24</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'slots')"><span class="ico">🪑</span><span data-i18n="adm.nav.slots">Slot Manager</span> <span class="num" id="admSlotsBadge">--</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'taxInvoices')"><span class="ico">📄</span><span data-i18n="adm.nav.taxInvoices">Tax Invoices</span> <span class="num" style="background:var(--coral);">2</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'reviews')"><span class="ico">💬</span><span data-i18n="adm.nav.reviews">Reviews</span> <span class="num">3</span></div>
 
-      <div class="adm-nav-section">ตั้งค่าระบบ</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'languages', 'ภาษา', 'ระบบ Plug-in ของภาษา')"><span class="ico">🌐</span>ภาษา</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'payments', 'ช่องทางชำระเงิน', 'ตั้งค่า Provider และค่าธรรมเนียม')"><span class="ico">💳</span>ช่องทางชำระเงิน</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'notifications', 'เทมเพลตการแจ้งเตือน', 'เทมเพลตอีเมล/SMS หลายภาษา')"><span class="ico">📬</span>การแจ้งเตือน</div>
+      <div class="adm-nav-section" data-i18n="adm.sec.settings">Settings</div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'languages')"><span class="ico">🌐</span><span data-i18n="adm.nav.languages">Languages</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'payments')"><span class="ico">💳</span><span data-i18n="adm.nav.payments">Payment Gateways</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'notifications')"><span class="ico">📬</span><span data-i18n="adm.nav.notifications">Notifications</span></div>
 
-      <div class="adm-nav-section">ระบบ</div>
-      <div class="adm-nav-item" id="admNavAdminUsers" onclick="showAdmin(this, 'adminUsers', 'ผู้ใช้งาน Admin', 'จัดการผู้ใช้งานหลังบ้าน · เฉพาะ Super Admin')"><span class="ico">🔐</span>ผู้ใช้งาน <span class="num" id="admNavAdminUsersCount">5</span></div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'users', 'ข้อมูลลูกค้า', 'รายชื่อ · จำนวนจอง · ยอดใช้จ่าย')"><span class="ico">👤</span>ข้อมูลลูกค้า</div>
-      <div class="adm-nav-item" onclick="showAdmin(this, 'settings', 'ตั้งค่าระบบ', 'จังหวัด เวลาทำการ การเชื่อมต่อ')"><span class="ico">⚙️</span>ตั้งค่าระบบ</div>
+      <div class="adm-nav-section" data-i18n="adm.sec.system">System</div>
+      <div class="adm-nav-item" id="admNavAdminUsers" onclick="showAdmin(this, 'adminUsers')"><span class="ico">🔐</span><span data-i18n="adm.nav.adminUsers">Admin Users</span> <span class="num" id="admNavAdminUsersCount">5</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'users')"><span class="ico">👤</span><span data-i18n="adm.nav.users">Customers</span></div>
+      <div class="adm-nav-item" onclick="showAdmin(this, 'settings')"><span class="ico">⚙️</span><span data-i18n="adm.nav.settings">System Settings</span></div>
 
-      <div class="adm-nav-back" onclick="showPage('home')">↗ กลับสู่หน้าเว็บไซต์</div>
+      <div class="adm-nav-back" onclick="showPage('home')" data-i18n="adm.backToSite">↗ Back to website</div>
     </aside>
 
     <main class="adm-main">
@@ -6084,8 +6084,8 @@ a { color: inherit; text-decoration: none; }
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="adm-mobile-toggle" onclick="toggleAdmSidebar()" style="display:none;">☰</button>
           <div>
-            <div class="adm-page-title" id="admPageTitle">แดชบอร์ด</div>
-            <div class="adm-page-sub" id="admPageSub">ภาพรวมระบบแบบเรียลไทม์</div>
+            <div class="adm-page-title" id="admPageTitle" data-i18n="adm.dashboard.title">Dashboard</div>
+            <div class="adm-page-sub" id="admPageSub" data-i18n="adm.dashboard.sub">Real-time system overview</div>
           </div>
         </div>
         <div class="adm-user">
@@ -6100,15 +6100,15 @@ a { color: inherit; text-decoration: none; }
       <!-- ===== DASHBOARD ===== -->
       <div class="adm-page active" data-adm-page="dashboard">
         <div class="adm-kpi-grid">
-          <div class="adm-kpi-card"><div class="adm-kpi-icon">📅</div><div class="adm-kpi-label">การจอง · วันนี้</div><div class="adm-kpi-value">24</div></div>
-          <div class="adm-kpi-card"><div class="adm-kpi-icon gold">💰</div><div class="adm-kpi-label">รายได้ · วันนี้</div><div class="adm-kpi-value">฿78,420</div></div>
-          <div class="adm-kpi-card"><div class="adm-kpi-icon sky">🏢</div><div class="adm-kpi-label">พาร์ตเนอร์ใช้งาน</div><div class="adm-kpi-value">6 / 6</div></div>
-          <div class="adm-kpi-card"><div class="adm-kpi-icon">⭐</div><div class="adm-kpi-label">คะแนนเฉลี่ย · 30 วัน</div><div class="adm-kpi-value">4.89</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-icon">📅</div><div class="adm-kpi-label" data-i18n="adm.kpi.bookings">Bookings · Today</div><div class="adm-kpi-value">24</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-icon gold">💰</div><div class="adm-kpi-label" data-i18n="adm.kpi.revenue">Revenue · Today</div><div class="adm-kpi-value">฿78,420</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-icon sky">🏢</div><div class="adm-kpi-label" data-i18n="adm.kpi.activePartners">Active Partners</div><div class="adm-kpi-value">6 / 6</div></div>
+          <div class="adm-kpi-card"><div class="adm-kpi-icon">⭐</div><div class="adm-kpi-label" data-i18n="adm.kpi.avgRating">Avg Rating · 30d</div><div class="adm-kpi-value">4.89</div></div>
         </div>
 
         <div style="margin-bottom:20px;">
           <div class="adm-card">
-            <div class="adm-card-head"><div class="adm-card-title">📈 การจอง · 7 วันล่าสุด</div><div class="adm-card-link">ดูรายงาน →</div></div>
+            <div class="adm-card-head"><div class="adm-card-title">📈 <span data-i18n="adm.chart.bookings7d">Bookings · Last 7 days</span></div><div class="adm-card-link" data-i18n="adm.chart.viewReport">View report →</div></div>
             <div class="adm-card-body">
               <div class="adm-chart">
                 <div class="adm-chart-bar" style="height:55%"><span class="v">12</span><span class="l">พ. 7</span></div>
@@ -6125,7 +6125,7 @@ a { color: inherit; text-decoration: none; }
 
         <div class="adm-row-3">
           <div class="adm-card">
-            <div class="adm-card-head"><div class="adm-card-title">🏆 พาร์ตเนอร์ยอดเยี่ยม · เดือนนี้</div></div>
+            <div class="adm-card-head"><div class="adm-card-title">🏆 <span data-i18n="adm.dash.topPartners">Top Partners · This month</span></div></div>
             <div class="adm-card-body" style="padding:0;">
               <table class="adm-table">
                 <tr><td><strong>Saen Sabai Sanctuary</strong><br/><span style="font-size:11px;color:var(--muted);">เซาด์บาธ</span></td><td style="text-align:right;"><strong>฿128k</strong><br/><span style="font-size:11px;color:var(--primary);">⭐ 4.92</span></td></tr>
@@ -6136,7 +6136,7 @@ a { color: inherit; text-decoration: none; }
             </div>
           </div>
           <div class="adm-card">
-            <div class="adm-card-head"><div class="adm-card-title">🔔 กิจกรรมล่าสุด</div><div class="adm-card-link">ดูสด →</div></div>
+            <div class="adm-card-head"><div class="adm-card-title">🔔 <span data-i18n="adm.dash.recentActivity">Recent Activity</span></div><div class="adm-card-link" data-i18n="adm.dash.viewLive">View live →</div></div>
             <div class="adm-card-body">
               <div class="adm-feed-item"><div class="adm-feed-icon success">✓</div><div class="adm-feed-text">การจอง <strong>WLN-CM-058391</strong> ยืนยันแล้ว · Sarah K.<div class="adm-feed-time">2 นาทีที่แล้ว</div></div></div>
               <div class="adm-feed-item"><div class="adm-feed-icon success">⭐</div><div class="adm-feed-text">รีวิว 5 ดาวใหม่ · Wei L. (ZH)<div class="adm-feed-time">12 นาทีที่แล้ว</div></div></div>
@@ -9367,6 +9367,36 @@ const i18n = {
     'driver.pickup': 'Pickup', 'driver.arrives': 'Driver arrives',
     'driver.in': 'in', 'driver.min': 'min', 'driver.fare': 'Fare locked',
     'driver.call': '📞 Call driver', 'driver.openGrab': '↗ Open in Grab',
+    'adm.sec.overview': 'Overview', 'adm.sec.content': 'Content', 'adm.sec.ops': 'Operations',
+    'adm.sec.settings': 'Settings', 'adm.sec.system': 'System',
+    'adm.nav.dashboard': 'Dashboard', 'adm.nav.partners': 'Partners', 'adm.nav.programs': 'Programs',
+    'adm.nav.specialists': 'Specialists', 'adm.nav.certs': 'Certifications',
+    'adm.nav.bookings': 'Bookings', 'adm.nav.slots': 'Slot Manager',
+    'adm.nav.taxInvoices': 'Tax Invoices', 'adm.nav.reviews': 'Reviews',
+    'adm.nav.languages': 'Languages', 'adm.nav.payments': 'Payment Gateways',
+    'adm.nav.notifications': 'Notifications',
+    'adm.nav.adminUsers': 'Admin Users', 'adm.nav.users': 'Customers', 'adm.nav.settings': 'System Settings',
+    'adm.backToSite': '↗ Back to website',
+    'adm.dashboard.title': 'Dashboard', 'adm.dashboard.sub': 'Real-time system overview',
+    'adm.partners.title': 'Partners', 'adm.partners.sub': 'Manage wellness partners across all provinces',
+    'adm.programs.title': 'Programs', 'adm.programs.sub': 'Programs offered by partners',
+    'adm.specialists.title': 'Specialists', 'adm.specialists.sub': 'Specialist profiles and information',
+    'adm.certs.title': 'Certifications', 'adm.certs.sub': 'Awards, certifications, and expiry tracking',
+    'adm.bookings.title': 'Bookings', 'adm.bookings.sub': 'All bookings in the system',
+    'adm.slots.title': 'Slot Manager', 'adm.slots.sub': 'View seats · Add override slots · Real-time · Admin only',
+    'adm.taxInvoices.title': 'Tax Invoices', 'adm.taxInvoices.sub': 'Manage tax invoice requests · VAT 7%',
+    'adm.reviews.title': 'Review Moderation', 'adm.reviews.sub': 'Reviews awaiting moderation',
+    'adm.languages.title': 'Languages', 'adm.languages.sub': 'Plug-in language system',
+    'adm.payments.title': 'Payment Gateways', 'adm.payments.sub': 'Configure providers and fees',
+    'adm.notifications.title': 'Notification Templates', 'adm.notifications.sub': 'Email/SMS templates in multiple languages',
+    'adm.adminUsers.title': 'Admin Users', 'adm.adminUsers.sub': 'Manage back-office users · Super Admin only',
+    'adm.users.title': 'Customers', 'adm.users.sub': 'Names · booking count · total spend',
+    'adm.settings.title': 'System Settings', 'adm.settings.sub': 'Provinces, business hours, integrations',
+    'adm.kpi.bookings': 'Bookings · Today', 'adm.kpi.revenue': 'Revenue · Today',
+    'adm.kpi.activePartners': 'Active Partners', 'adm.kpi.avgRating': 'Avg Rating · 30d',
+    'adm.chart.bookings7d': 'Bookings · Last 7 days', 'adm.chart.viewReport': 'View report →',
+    'adm.dash.topPartners': 'Top Partners · This month',
+    'adm.dash.recentActivity': 'Recent Activity', 'adm.dash.viewLive': 'View live →',
   },
   th: {
     'nav.search': 'ค้นหาโปรแกรมเพื่อสุขภาพในเชียงใหม่',
@@ -9518,6 +9548,36 @@ const i18n = {
     'driver.pickup': 'รับ', 'driver.arrives': 'คนขับมาถึง',
     'driver.in': 'ใน', 'driver.min': 'นาที', 'driver.fare': 'ค่าโดยสารคงที่',
     'driver.call': '📞 โทรหาคนขับ', 'driver.openGrab': '↗ เปิดใน Grab',
+    'adm.sec.overview': 'ภาพรวม', 'adm.sec.content': 'จัดการเนื้อหา', 'adm.sec.ops': 'การดำเนินงาน',
+    'adm.sec.settings': 'ตั้งค่าระบบ', 'adm.sec.system': 'ระบบ',
+    'adm.nav.dashboard': 'แดชบอร์ด', 'adm.nav.partners': 'พาร์ตเนอร์', 'adm.nav.programs': 'โปรแกรม',
+    'adm.nav.specialists': 'ผู้เชี่ยวชาญ', 'adm.nav.certs': 'การรับรอง',
+    'adm.nav.bookings': 'การจอง', 'adm.nav.slots': 'จัดการรอบเวลา',
+    'adm.nav.taxInvoices': 'ใบกำกับภาษี', 'adm.nav.reviews': 'ตรวจสอบรีวิว',
+    'adm.nav.languages': 'ภาษา', 'adm.nav.payments': 'ช่องทางชำระเงิน',
+    'adm.nav.notifications': 'การแจ้งเตือน',
+    'adm.nav.adminUsers': 'ผู้ใช้งาน', 'adm.nav.users': 'ข้อมูลลูกค้า', 'adm.nav.settings': 'ตั้งค่าระบบ',
+    'adm.backToSite': '↗ กลับสู่หน้าเว็บไซต์',
+    'adm.dashboard.title': 'แดชบอร์ด', 'adm.dashboard.sub': 'ภาพรวมระบบแบบเรียลไทม์',
+    'adm.partners.title': 'พาร์ตเนอร์', 'adm.partners.sub': 'จัดการพาร์ตเนอร์สุขภาพทุกจังหวัด',
+    'adm.programs.title': 'โปรแกรม', 'adm.programs.sub': 'โปรแกรมที่พาร์ตเนอร์ให้บริการ',
+    'adm.specialists.title': 'ผู้เชี่ยวชาญ', 'adm.specialists.sub': 'ประวัติและข้อมูลผู้เชี่ยวชาญ',
+    'adm.certs.title': 'การรับรอง', 'adm.certs.sub': 'รางวัล ใบรับรอง และการติดตามวันหมดอายุ',
+    'adm.bookings.title': 'การจอง', 'adm.bookings.sub': 'การจองทั้งหมดในระบบ',
+    'adm.slots.title': 'จัดการรอบเวลา', 'adm.slots.sub': 'ดูที่นั่ง · เพิ่มรอบ Override · Real-time · เฉพาะ Admin',
+    'adm.taxInvoices.title': 'ใบกำกับภาษี', 'adm.taxInvoices.sub': 'จัดการคำขอออกใบกำกับภาษี · VAT 7%',
+    'adm.reviews.title': 'ตรวจสอบรีวิว', 'adm.reviews.sub': 'รีวิวที่รอการตรวจสอบ',
+    'adm.languages.title': 'ภาษา', 'adm.languages.sub': 'ระบบ Plug-in ของภาษา',
+    'adm.payments.title': 'ช่องทางชำระเงิน', 'adm.payments.sub': 'ตั้งค่า Provider และค่าธรรมเนียม',
+    'adm.notifications.title': 'เทมเพลตการแจ้งเตือน', 'adm.notifications.sub': 'เทมเพลตอีเมล/SMS หลายภาษา',
+    'adm.adminUsers.title': 'ผู้ใช้งาน Admin', 'adm.adminUsers.sub': 'จัดการผู้ใช้งานหลังบ้าน · เฉพาะ Super Admin',
+    'adm.users.title': 'ข้อมูลลูกค้า', 'adm.users.sub': 'รายชื่อ · จำนวนจอง · ยอดใช้จ่าย',
+    'adm.settings.title': 'ตั้งค่าระบบ', 'adm.settings.sub': 'จังหวัด เวลาทำการ การเชื่อมต่อ',
+    'adm.kpi.bookings': 'การจอง · วันนี้', 'adm.kpi.revenue': 'รายได้ · วันนี้',
+    'adm.kpi.activePartners': 'พาร์ตเนอร์ใช้งาน', 'adm.kpi.avgRating': 'คะแนนเฉลี่ย · 30 วัน',
+    'adm.chart.bookings7d': 'การจอง · 7 วันล่าสุด', 'adm.chart.viewReport': 'ดูรายงาน →',
+    'adm.dash.topPartners': 'พาร์ตเนอร์ยอดเยี่ยม · เดือนนี้',
+    'adm.dash.recentActivity': 'กิจกรรมล่าสุด', 'adm.dash.viewLive': 'ดูสด →',
   },
   zh: {
     'nav.search': '搜索清迈健康养生项目',
@@ -9666,6 +9726,36 @@ const i18n = {
     'driver.pickup': '上车时间', 'driver.arrives': '司机到达',
     'driver.in': '还有', 'driver.min': '分钟', 'driver.fare': '费用已锁定',
     'driver.call': '📞 联系司机', 'driver.openGrab': '↗ 在 Grab 打开',
+    'adm.sec.overview': '概览', 'adm.sec.content': '内容管理', 'adm.sec.ops': '运营',
+    'adm.sec.settings': '系统设置', 'adm.sec.system': '系统',
+    'adm.nav.dashboard': '仪表板', 'adm.nav.partners': '合作伙伴', 'adm.nav.programs': '项目',
+    'adm.nav.specialists': '专家', 'adm.nav.certs': '认证',
+    'adm.nav.bookings': '预订', 'adm.nav.slots': '时段管理',
+    'adm.nav.taxInvoices': '税务发票', 'adm.nav.reviews': '审核评价',
+    'adm.nav.languages': '语言', 'adm.nav.payments': '支付渠道',
+    'adm.nav.notifications': '通知',
+    'adm.nav.adminUsers': '管理员', 'adm.nav.users': '客户信息', 'adm.nav.settings': '系统设置',
+    'adm.backToSite': '↗ 返回网站',
+    'adm.dashboard.title': '仪表板', 'adm.dashboard.sub': '实时系统概览',
+    'adm.partners.title': '合作伙伴', 'adm.partners.sub': '管理所有省份的健康养生合作伙伴',
+    'adm.programs.title': '项目', 'adm.programs.sub': '合作伙伴提供的项目',
+    'adm.specialists.title': '专家', 'adm.specialists.sub': '专家档案和信息',
+    'adm.certs.title': '认证', 'adm.certs.sub': '奖项、证书和到期跟踪',
+    'adm.bookings.title': '预订', 'adm.bookings.sub': '系统中的所有预订',
+    'adm.slots.title': '时段管理', 'adm.slots.sub': '查看座位 · 添加 Override 时段 · 实时 · 仅管理员',
+    'adm.taxInvoices.title': '税务发票', 'adm.taxInvoices.sub': '管理税务发票申请 · VAT 7%',
+    'adm.reviews.title': '审核评价', 'adm.reviews.sub': '等待审核的评价',
+    'adm.languages.title': '语言', 'adm.languages.sub': '插件式语言系统',
+    'adm.payments.title': '支付渠道', 'adm.payments.sub': '设置提供商和手续费',
+    'adm.notifications.title': '通知模板', 'adm.notifications.sub': '多语言电子邮件/短信模板',
+    'adm.adminUsers.title': '管理员账户', 'adm.adminUsers.sub': '管理后台用户 · 仅超级管理员',
+    'adm.users.title': '客户信息', 'adm.users.sub': '姓名 · 预订次数 · 总消费',
+    'adm.settings.title': '系统设置', 'adm.settings.sub': '省份、营业时间、集成',
+    'adm.kpi.bookings': '预订 · 今日', 'adm.kpi.revenue': '收入 · 今日',
+    'adm.kpi.activePartners': '活跃合作伙伴', 'adm.kpi.avgRating': '平均评分 · 30 天',
+    'adm.chart.bookings7d': '预订 · 最近 7 天', 'adm.chart.viewReport': '查看报告 →',
+    'adm.dash.topPartners': '本月顶尖合作伙伴',
+    'adm.dash.recentActivity': '最新活动', 'adm.dash.viewLive': '查看实时 →',
   },
   ko: {
     'nav.search': '치앙마이 웰니스 프로그램 검색',
@@ -9814,6 +9904,36 @@ const i18n = {
     'driver.pickup': '픽업', 'driver.arrives': '기사 도착',
     'driver.in': '약', 'driver.min': '분', 'driver.fare': '요금 고정',
     'driver.call': '📞 기사에게 전화', 'driver.openGrab': '↗ Grab에서 열기',
+    'adm.sec.overview': '개요', 'adm.sec.content': '콘텐츠 관리', 'adm.sec.ops': '운영',
+    'adm.sec.settings': '시스템 설정', 'adm.sec.system': '시스템',
+    'adm.nav.dashboard': '대시보드', 'adm.nav.partners': '파트너', 'adm.nav.programs': '프로그램',
+    'adm.nav.specialists': '전문가', 'adm.nav.certs': '인증',
+    'adm.nav.bookings': '예약', 'adm.nav.slots': '시간대 관리',
+    'adm.nav.taxInvoices': '세금 계산서', 'adm.nav.reviews': '리뷰 검토',
+    'adm.nav.languages': '언어', 'adm.nav.payments': '결제 채널',
+    'adm.nav.notifications': '알림',
+    'adm.nav.adminUsers': '관리자', 'adm.nav.users': '고객 정보', 'adm.nav.settings': '시스템 설정',
+    'adm.backToSite': '↗ 웹사이트로 돌아가기',
+    'adm.dashboard.title': '대시보드', 'adm.dashboard.sub': '실시간 시스템 개요',
+    'adm.partners.title': '파트너', 'adm.partners.sub': '모든 지역의 웰니스 파트너 관리',
+    'adm.programs.title': '프로그램', 'adm.programs.sub': '파트너가 제공하는 프로그램',
+    'adm.specialists.title': '전문가', 'adm.specialists.sub': '전문가 프로필 및 정보',
+    'adm.certs.title': '인증', 'adm.certs.sub': '수상, 인증 및 만료 추적',
+    'adm.bookings.title': '예약', 'adm.bookings.sub': '시스템의 모든 예약',
+    'adm.slots.title': '시간대 관리', 'adm.slots.sub': '좌석 보기 · Override 시간대 추가 · 실시간 · 관리자 전용',
+    'adm.taxInvoices.title': '세금 계산서', 'adm.taxInvoices.sub': '세금 계산서 요청 관리 · VAT 7%',
+    'adm.reviews.title': '리뷰 검토', 'adm.reviews.sub': '검토 대기 중인 리뷰',
+    'adm.languages.title': '언어', 'adm.languages.sub': '플러그인 언어 시스템',
+    'adm.payments.title': '결제 채널', 'adm.payments.sub': '제공업체 및 수수료 설정',
+    'adm.notifications.title': '알림 템플릿', 'adm.notifications.sub': '다국어 이메일/SMS 템플릿',
+    'adm.adminUsers.title': '관리자 계정', 'adm.adminUsers.sub': '백오피스 사용자 관리 · 슈퍼 관리자만',
+    'adm.users.title': '고객 정보', 'adm.users.sub': '이름 · 예약 수 · 총 지출',
+    'adm.settings.title': '시스템 설정', 'adm.settings.sub': '지역, 운영 시간, 연동',
+    'adm.kpi.bookings': '예약 · 오늘', 'adm.kpi.revenue': '매출 · 오늘',
+    'adm.kpi.activePartners': '활성 파트너', 'adm.kpi.avgRating': '평균 평점 · 30일',
+    'adm.chart.bookings7d': '예약 · 최근 7일', 'adm.chart.viewReport': '리포트 보기 →',
+    'adm.dash.topPartners': '이달의 우수 파트너',
+    'adm.dash.recentActivity': '최근 활동', 'adm.dash.viewLive': '실시간 보기 →',
   }
 };
 
@@ -10101,6 +10221,14 @@ function renderGrids() {
   updateBrowseFilterCounts();
 }
 registerI18nRerender(renderGrids);
+// Re-translate admin topbar title/sub on lang switch
+registerI18nRerender(() => {
+  if (typeof _admCurrentKey === 'undefined') return;
+  const titleEl = document.getElementById('admPageTitle');
+  const subEl = document.getElementById('admPageSub');
+  if (titleEl) titleEl.textContent = t(`adm.${_admCurrentKey}.title`, titleEl.textContent);
+  if (subEl) subEl.textContent = t(`adm.${_admCurrentKey}.sub`, subEl.textContent);
+});
 
 /* ===== BROWSE FILTERS — real-time filtering on ticked checkboxes ===== */
 function getCheckedFilters() {
@@ -14459,7 +14587,11 @@ function admAct(entity, action, name, el) {
   }
 }
 
+// Track current admin page so we can re-translate title/sub on lang switch
+let _admCurrentKey = 'dashboard';
+
 function showAdmin(el, key, title, sub) {
+  _admCurrentKey = key;
   document.querySelectorAll('.adm-nav-item').forEach(n => n.classList.remove('active'));
   if (el) el.classList.add('active');
   document.querySelectorAll('.adm-page').forEach(p => p.classList.remove('active'));
@@ -14467,8 +14599,9 @@ function showAdmin(el, key, title, sub) {
   if (target) target.classList.add('active');
   const titleEl = document.getElementById('admPageTitle');
   const subEl = document.getElementById('admPageSub');
-  if (titleEl) titleEl.textContent = title;
-  if (subEl) subEl.textContent = sub;
+  // Prefer i18n keys (adm.{key}.title/.sub); fall back to legacy title/sub args for backwards compat
+  if (titleEl) titleEl.textContent = t(`adm.${key}.title`, title || key);
+  if (subEl) subEl.textContent = t(`adm.${key}.sub`, sub || '');
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   // Slot Manager lifecycle — populate + start auto-refresh on enter, stop on leave
